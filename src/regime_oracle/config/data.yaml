@@ -1,0 +1,73 @@
+# Market Regime Oracle - data sources (edit to add or swap series; `regime-oracle data fetch` reads this file).
+#
+# Every series has:
+#   source   yahoo | fred | french | synthetic
+#   symbol   the provider's identifier
+#   field    for yahoo: adjclose (total-return price) or close
+#   kind     price (log returns are taken) | level (differences are taken) | return_pct (already a return, in %)
+#   license  open (public domain, row-level export allowed) | vendor (derived analytics only) |
+#            research (free for research; derived analytics only)
+#   lag      availability rule, see regime_oracle/data/pit.py:
+#              same_day  - a closing value known at the close of its own date
+#              next_day  - published the following business day
+#              weekly_mon / weekly_wed - weekly releases (value for any day of week w is first known on the Monday /
+#                          Wednesday of week w+1)
+#   start    earliest date requested
+#
+# Decisions in the research code are always executed one trading day after the information date, on top of
+# these publication lags.
+
+store: data
+calendar_series: SPY        # trading days = days with a SPY close (from 1993-01-29)
+
+series:
+  # ---- US equity ETFs and indices (Yahoo; adjclose includes dividends)
+  SPY:   {source: yahoo, symbol: SPY,      field: adjclose, kind: price, license: vendor, lag: same_day, group: equity, name: "SPDR S&P 500 ETF"}
+  QQQ:   {source: yahoo, symbol: QQQ,      field: adjclose, kind: price, license: vendor, lag: same_day, group: equity, name: "Invesco QQQ (Nasdaq-100)"}
+  IWM:   {source: yahoo, symbol: IWM,      field: adjclose, kind: price, license: vendor, lag: same_day, group: equity, name: "iShares Russell 2000 ETF"}
+  DIA:   {source: yahoo, symbol: DIA,      field: adjclose, kind: price, license: vendor, lag: same_day, group: equity, name: "SPDR Dow Jones ETF"}
+  RSP:   {source: yahoo, symbol: RSP,      field: adjclose, kind: price, license: vendor, lag: same_day, group: breadth, name: "Equal-weight S&P 500 ETF"}
+  GSPC:  {source: yahoo, symbol: "^GSPC", field: close,    kind: price, license: vendor, lag: same_day, group: index, name: "S&P 500 index (price)"}
+  IXIC:  {source: yahoo, symbol: "^IXIC", field: close,    kind: price, license: vendor, lag: same_day, group: index, name: "Nasdaq Composite (price)"}
+  RUT:   {source: yahoo, symbol: "^RUT",  field: close,    kind: price, license: vendor, lag: same_day, group: index, name: "Russell 2000 index (price)"}
+  # ---- Select Sector SPDRs
+  XLB:   {source: yahoo, symbol: XLB,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Materials"}
+  XLE:   {source: yahoo, symbol: XLE,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Energy"}
+  XLF:   {source: yahoo, symbol: XLF,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Financials"}
+  XLI:   {source: yahoo, symbol: XLI,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Industrials"}
+  XLK:   {source: yahoo, symbol: XLK,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Technology"}
+  XLP:   {source: yahoo, symbol: XLP,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Consumer staples"}
+  XLU:   {source: yahoo, symbol: XLU,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Utilities"}
+  XLV:   {source: yahoo, symbol: XLV,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Health care"}
+  XLY:   {source: yahoo, symbol: XLY,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Consumer discretionary"}
+  XLRE:  {source: yahoo, symbol: XLRE, field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Real estate"}
+  XLC:   {source: yahoo, symbol: XLC,  field: adjclose, kind: price, license: vendor, lag: same_day, group: sector, name: "Communication services"}
+  # ---- Bonds, credit, commodities, dollar (ETFs)
+  TLT:   {source: yahoo, symbol: TLT, field: adjclose, kind: price, license: vendor, lag: same_day, group: rates, name: "20+ year Treasury ETF"}
+  IEF:   {source: yahoo, symbol: IEF, field: adjclose, kind: price, license: vendor, lag: same_day, group: rates, name: "7-10 year Treasury ETF"}
+  SHY:   {source: yahoo, symbol: SHY, field: adjclose, kind: price, license: vendor, lag: same_day, group: rates, name: "1-3 year Treasury ETF"}
+  LQD:   {source: yahoo, symbol: LQD, field: adjclose, kind: price, license: vendor, lag: same_day, group: credit, name: "Investment-grade corporate bond ETF"}
+  HYG:   {source: yahoo, symbol: HYG, field: adjclose, kind: price, license: vendor, lag: same_day, group: credit, name: "High-yield corporate bond ETF"}
+  GLD:   {source: yahoo, symbol: GLD, field: adjclose, kind: price, license: vendor, lag: same_day, group: commodity, name: "Gold ETF"}
+  SLV:   {source: yahoo, symbol: SLV, field: adjclose, kind: price, license: vendor, lag: same_day, group: commodity, name: "Silver ETF"}
+  USO:   {source: yahoo, symbol: USO, field: adjclose, kind: price, license: vendor, lag: same_day, group: commodity, name: "US Oil Fund (WTI futures)"}
+  DBC:   {source: yahoo, symbol: DBC, field: adjclose, kind: price, license: vendor, lag: same_day, group: commodity, name: "Commodity index ETF"}
+  UUP:   {source: yahoo, symbol: UUP, field: adjclose, kind: price, license: vendor, lag: same_day, group: fx, name: "US dollar bullish ETF"}
+  DXY:   {source: yahoo, symbol: "DX-Y.NYB", field: close, kind: level_log, license: vendor, lag: same_day, group: fx, name: "ICE US Dollar Index"}
+  # ---- Volatility, rates, spreads (FRED)
+  VIX:     {source: fred, symbol: VIXCLS,   kind: level_log, license: vendor,  lag: same_day, group: vol, name: "Cboe VIX close (via FRED)"}
+  UST3M:   {source: fred, symbol: DGS3MO,   kind: level, license: open,    lag: same_day, group: rates, name: "3-month Treasury CMT yield (%)"}
+  UST2Y:   {source: fred, symbol: DGS2,     kind: level, license: open,    lag: same_day, group: rates, name: "2-year Treasury CMT yield (%)"}
+  UST10Y:  {source: fred, symbol: DGS10,    kind: level, license: open,    lag: same_day, group: rates, name: "10-year Treasury CMT yield (%)"}
+  UST30Y:  {source: fred, symbol: DGS30,    kind: level, license: open,    lag: same_day, group: rates, name: "30-year Treasury CMT yield (%)"}
+  TBILL3M: {source: fred, symbol: DTB3,     kind: level, license: open,    lag: same_day, group: rates, name: "3-month T-bill, secondary market (%)"}
+  BAA10Y:  {source: fred, symbol: BAA10Y,   kind: level, license: vendor,  lag: next_day, group: credit, name: "Moody's Baa yield minus 10-year Treasury (pp)"}
+  AAA10Y:  {source: fred, symbol: AAA10Y,   kind: level, license: vendor,  lag: next_day, group: credit, name: "Moody's Aaa yield minus 10-year Treasury (pp)"}
+  USD_BROAD: {source: fred, symbol: DTWEXBGS, kind: level_log, license: open, lag: weekly_mon, group: fx, name: "Fed nominal broad dollar index (H.10, weekly release)"}
+  BRENT:   {source: fred, symbol: DCOILBRENTEU, kind: level_log, license: open, lag: weekly_wed, group: commodity, name: "Brent spot (EIA, weekly release)"}
+  NFCI:    {source: fred, symbol: NFCI,     kind: level, license: open,    lag: weekly_wed, group: stress, name: "Chicago Fed National Financial Conditions Index (weekly)"}
+  STLFSI:  {source: fred, symbol: STLFSI4,  kind: level, license: open,    lag: weekly_wed, group: stress, name: "St. Louis Fed Financial Stress Index (weekly)"}
+  USREC:   {source: fred, symbol: USRECD,   kind: level, license: open,    lag: none, group: macro, name: "NBER recession indicator (daily; dated after the fact - descriptive only)"}
+  # ---- Long history (Ken French data library, daily, %)
+  FF_MKT:  {source: french, symbol: F-F_Research_Data_Factors_daily, column: Mkt-RF, add_rf: true, kind: return_pct, license: research, lag: same_day, group: equity, name: "US total market return (Fama-French Mkt-RF + RF)"}
+  FF_RF:   {source: french, symbol: F-F_Research_Data_Factors_daily, column: RF, kind: return_pct, license: research, lag: same_day, group: rates, name: "Fama-French risk-free rate (daily %)"}

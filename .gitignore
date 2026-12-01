@@ -1,0 +1,17 @@
+# environments and caches
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/build/
+/dist/
+
+# market data (vendor rows are never committed) and run artefacts
+/data/
+/results/cache/
+/results/*/E3_returns_*.parquet
+/logs/
+/scratch/
+/pip_install.log
+/pip_install.err

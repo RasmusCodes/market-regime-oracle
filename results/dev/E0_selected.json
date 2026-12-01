@@ -1,0 +1,57 @@
+{
+ "experiment_id": "E0-dev",
+ "experiment": "E0",
+ "phase": "dev",
+ "generated_at": "2026-11-27T20:20:00+00:00",
+ "package_version": "1.0.0",
+ "model_version": "regime-oracle-1.0.0",
+ "data_last_date": {
+  "daily": "2026-11-25",
+  "french": "2026-09-30"
+ },
+ "data_fetched_at": {
+  "BAA10Y": "2026-11-27T14:47:38+00:00",
+  "FF_MKT": "2026-11-27T14:47:53+00:00",
+  "SPY": "2026-11-27T14:49:19+00:00",
+  "UST10Y": "2026-11-27T14:47:32+00:00",
+  "VIX": "2026-11-27T14:47:26+00:00"
+ },
+ "periods": {
+  "daily": {
+   "fit_end": "2004-12-31",
+   "eval_start": "2005-01-01",
+   "eval_end": "2012-12-31"
+  },
+  "french": {
+   "fit_end": "1969-12-31",
+   "eval_start": "1970-01-01",
+   "eval_end": "1994-12-31"
+  }
+ },
+ "stress_vol_ann": 25.0,
+ "selected": {
+  "EQ1": 6,
+  "CORE4": 6,
+  "FF1": 6
+ },
+ "detail": {
+  "EQ1": {
+   "by_wf_oos": 6,
+   "by_bic": 3,
+   "by_aic": 6,
+   "by_fixed_oos": 8
+  },
+  "CORE4": {
+   "by_wf_oos": 6,
+   "by_bic": 4,
+   "by_aic": 10,
+   "by_fixed_oos": 10
+  },
+  "FF1": {
+   "by_wf_oos": 6,
+   "by_bic": 6,
+   "by_aic": 9,
+   "by_fixed_oos": 9
+  }
+ }
+}

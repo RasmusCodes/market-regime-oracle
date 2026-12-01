@@ -1,0 +1,1022 @@
+{
+ "experiment_id": "E5-dev",
+ "experiment": "E5",
+ "phase": "dev",
+ "generated_at": "2026-12-01T01:11:35+00:00",
+ "package_version": "1.0.0",
+ "model_version": "regime-oracle-1.0.0",
+ "data_last_date": {
+  "daily": "2026-11-25",
+  "french": "2026-09-30"
+ },
+ "data_fetched_at": {
+  "BAA10Y": "2026-11-27T14:47:38+00:00",
+  "FF_MKT": "2026-11-27T14:47:53+00:00",
+  "SPY": "2026-11-27T14:49:19+00:00",
+  "UST10Y": "2026-11-27T14:47:32+00:00",
+  "VIX": "2026-11-27T14:47:26+00:00"
+ },
+ "periods": {
+  "daily": {
+   "fit_end": "2004-12-31",
+   "eval_start": "2005-01-01",
+   "eval_end": "2012-12-31"
+  },
+  "french": {
+   "fit_end": "1969-12-31",
+   "eval_start": "1970-01-01",
+   "eval_end": "1994-12-31"
+  }
+ },
+ "stress_vol_ann": 25.0,
+ "episodes": {
+  "daily-CORE4-G6": [
+   {
+    "peak": "2007-10-09",
+    "breach_10": "2008-01-08",
+    "breach_thr": "2008-01-18",
+    "trough": "2009-03-09",
+    "recovery": "2012-08-16",
+    "depth": -0.5518946034885666,
+    "recovered": true
+   }
+  ],
+  "daily-EQ1-G6": [
+   {
+    "peak": "2007-10-09",
+    "breach_10": "2008-01-08",
+    "breach_thr": "2008-01-18",
+    "trough": "2009-03-09",
+    "recovery": "2012-08-16",
+    "depth": -0.5518946034885666,
+    "recovered": true
+   }
+  ],
+  "daily-CORE4-G4": [
+   {
+    "peak": "2007-10-09",
+    "breach_10": "2008-01-08",
+    "breach_thr": "2008-01-18",
+    "trough": "2009-03-09",
+    "recovery": "2012-08-16",
+    "depth": -0.5518946034885666,
+    "recovered": true
+   }
+  ],
+  "french-FF1-G6": [
+   {
+    "peak": "1969-05-14",
+    "breach_10": "1969-06-23",
+    "breach_thr": "1969-07-28",
+    "trough": "1970-05-26",
+    "recovery": "1971-04-07",
+    "depth": -0.3537975659366086,
+    "recovered": true
+   },
+   {
+    "peak": "1973-01-11",
+    "breach_10": "1973-03-21",
+    "breach_thr": "1973-05-17",
+    "trough": "1974-10-03",
+    "recovery": "1976-12-28",
+    "depth": -0.4815948240000809,
+    "recovered": true
+   },
+   {
+    "peak": "1978-09-12",
+    "breach_10": "1978-10-24",
+    "breach_thr": "1978-10-31",
+    "trough": "1978-11-14",
+    "recovery": "1979-06-12",
+    "depth": -0.15159326218592162,
+    "recovered": true
+   },
+   {
+    "peak": "1980-02-13",
+    "breach_10": "1980-03-10",
+    "breach_thr": "1980-03-24",
+    "trough": "1980-03-27",
+    "recovery": "1980-06-25",
+    "depth": -0.18661378337182566,
+    "recovered": true
+   },
+   {
+    "peak": "1981-08-11",
+    "breach_10": "1981-09-04",
+    "breach_thr": "1981-09-25",
+    "trough": "1982-08-12",
+    "recovery": "1982-10-07",
+    "depth": -0.20167033701406056,
+    "recovered": true
+   },
+   {
+    "peak": "1987-08-25",
+    "breach_10": "1987-10-15",
+    "breach_thr": "1987-10-19",
+    "trough": "1987-12-04",
+    "recovery": "1989-05-15",
+    "depth": -0.33114245552626886,
+    "recovered": true
+   },
+   {
+    "peak": "1990-07-16",
+    "breach_10": "1990-08-16",
+    "breach_thr": "1990-08-23",
+    "trough": "1990-10-11",
+    "recovery": "1991-02-11",
+    "depth": -0.20795377547095728,
+    "recovered": true
+   }
+  ]
+ },
+ "timing": {
+  "daily-CORE4-G6": [
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2007-07-27",
+    "days_vs_peak": -51,
+    "days_vs_breach10": -113,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2007-07-27",
+    "days_vs_peak": -51,
+    "days_vs_breach10": -113,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2007-11-28",
+    "days_vs_peak": 35,
+    "days_vs_breach10": -27,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "below_200d_ma",
+    "first_on": "2007-08-03",
+    "days_vs_peak": -46,
+    "days_vs_breach10": -108,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "vix_ge_30",
+    "first_on": "2007-08-15",
+    "days_vs_peak": -38,
+    "days_vs_breach10": -100,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ],
+  "daily-EQ1-G6": [
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2007-08-09",
+    "days_vs_peak": -42,
+    "days_vs_breach10": -104,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2008-03-07",
+    "days_vs_peak": 103,
+    "days_vs_breach10": 41,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2007-11-28",
+    "days_vs_peak": 35,
+    "days_vs_breach10": -27,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "below_200d_ma",
+    "first_on": "2007-08-03",
+    "days_vs_peak": -46,
+    "days_vs_breach10": -108,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "vix_ge_30",
+    "first_on": "2007-08-15",
+    "days_vs_peak": -38,
+    "days_vs_breach10": -100,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ],
+  "daily-CORE4-G4": [
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2007-07-27",
+    "days_vs_peak": -51,
+    "days_vs_breach10": -113,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2007-07-26",
+    "days_vs_peak": -52,
+    "days_vs_breach10": -114,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2007-11-28",
+    "days_vs_peak": 35,
+    "days_vs_breach10": -27,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "below_200d_ma",
+    "first_on": "2007-08-03",
+    "days_vs_peak": -46,
+    "days_vs_breach10": -108,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5518946034885666,
+    "signal": "vix_ge_30",
+    "first_on": "2007-08-15",
+    "days_vs_peak": -38,
+    "days_vs_breach10": -100,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ],
+  "french-FF1-G6": [
+   {
+    "peak": "1969-05-14",
+    "trough": "1970-05-26",
+    "breach_10": "1969-06-23",
+    "depth": -0.3537975659366086,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1969-05-14",
+    "trough": "1970-05-26",
+    "breach_10": "1969-06-23",
+    "depth": -0.3537975659366086,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "1970-05-20",
+    "days_vs_peak": 256,
+    "days_vs_breach10": 229,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1969-05-14",
+    "trough": "1970-05-26",
+    "breach_10": "1969-06-23",
+    "depth": -0.3537975659366086,
+    "signal": "rv21_ge_25pct",
+    "first_on": "1970-05-25",
+    "days_vs_peak": 259,
+    "days_vs_breach10": 232,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1969-05-14",
+    "trough": "1970-05-26",
+    "breach_10": "1969-06-23",
+    "depth": -0.3537975659366086,
+    "signal": "below_200d_ma",
+    "first_on": "1969-02-24",
+    "days_vs_peak": -55,
+    "days_vs_breach10": -82,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1973-01-11",
+    "trough": "1974-10-03",
+    "breach_10": "1973-03-21",
+    "depth": -0.4815948240000809,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "1974-07-12",
+    "days_vs_peak": 378,
+    "days_vs_breach10": 331,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1973-01-11",
+    "trough": "1974-10-03",
+    "breach_10": "1973-03-21",
+    "depth": -0.4815948240000809,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1973-01-11",
+    "trough": "1974-10-03",
+    "breach_10": "1973-03-21",
+    "depth": -0.4815948240000809,
+    "signal": "rv21_ge_25pct",
+    "first_on": "1973-12-06",
+    "days_vs_peak": 228,
+    "days_vs_breach10": 181,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1973-01-11",
+    "trough": "1974-10-03",
+    "breach_10": "1973-03-21",
+    "depth": -0.4815948240000809,
+    "signal": "below_200d_ma",
+    "first_on": "1972-10-13",
+    "days_vs_peak": -59,
+    "days_vs_breach10": -106,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1978-09-12",
+    "trough": "1978-11-14",
+    "breach_10": "1978-10-24",
+    "depth": -0.15159326218592162,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "1978-11-01",
+    "days_vs_peak": 36,
+    "days_vs_breach10": 6,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1978-09-12",
+    "trough": "1978-11-14",
+    "breach_10": "1978-10-24",
+    "depth": -0.15159326218592162,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1978-09-12",
+    "trough": "1978-11-14",
+    "breach_10": "1978-10-24",
+    "depth": -0.15159326218592162,
+    "signal": "rv21_ge_25pct",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1978-09-12",
+    "trough": "1978-11-14",
+    "breach_10": "1978-10-24",
+    "depth": -0.15159326218592162,
+    "signal": "below_200d_ma",
+    "first_on": "1978-03-14",
+    "days_vs_peak": -126,
+    "days_vs_breach10": -156,
+    "already_on_at_window_start": true,
+    "covered": true
+   },
+   {
+    "peak": "1980-02-13",
+    "trough": "1980-03-27",
+    "breach_10": "1980-03-10",
+    "depth": -0.18661378337182566,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1980-02-13",
+    "trough": "1980-03-27",
+    "breach_10": "1980-03-10",
+    "depth": -0.18661378337182566,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1980-02-13",
+    "trough": "1980-03-27",
+    "breach_10": "1980-03-10",
+    "depth": -0.18661378337182566,
+    "signal": "rv21_ge_25pct",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1980-02-13",
+    "trough": "1980-03-27",
+    "breach_10": "1980-03-10",
+    "depth": -0.18661378337182566,
+    "signal": "below_200d_ma",
+    "first_on": "1979-10-22",
+    "days_vs_peak": -79,
+    "days_vs_breach10": -96,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1981-08-11",
+    "trough": "1982-08-12",
+    "breach_10": "1981-09-04",
+    "depth": -0.20167033701406056,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1981-08-11",
+    "trough": "1982-08-12",
+    "breach_10": "1981-09-04",
+    "depth": -0.20167033701406056,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1981-08-11",
+    "trough": "1982-08-12",
+    "breach_10": "1981-09-04",
+    "depth": -0.20167033701406056,
+    "signal": "rv21_ge_25pct",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1981-08-11",
+    "trough": "1982-08-12",
+    "breach_10": "1981-09-04",
+    "depth": -0.20167033701406056,
+    "signal": "below_200d_ma",
+    "first_on": "1981-07-06",
+    "days_vs_peak": -26,
+    "days_vs_breach10": -44,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1987-08-25",
+    "trough": "1987-12-04",
+    "breach_10": "1987-10-15",
+    "depth": -0.33114245552626886,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "1987-10-16",
+    "days_vs_peak": 37,
+    "days_vs_breach10": 1,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1987-08-25",
+    "trough": "1987-12-04",
+    "breach_10": "1987-10-15",
+    "depth": -0.33114245552626886,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "1987-10-14",
+    "days_vs_peak": 35,
+    "days_vs_breach10": -1,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1987-08-25",
+    "trough": "1987-12-04",
+    "breach_10": "1987-10-15",
+    "depth": -0.33114245552626886,
+    "signal": "rv21_ge_25pct",
+    "first_on": "1987-10-16",
+    "days_vs_peak": 37,
+    "days_vs_breach10": 1,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1987-08-25",
+    "trough": "1987-12-04",
+    "breach_10": "1987-10-15",
+    "depth": -0.33114245552626886,
+    "signal": "below_200d_ma",
+    "first_on": "1987-10-16",
+    "days_vs_peak": 37,
+    "days_vs_breach10": 1,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1990-07-16",
+    "trough": "1990-10-11",
+    "breach_10": "1990-08-16",
+    "depth": -0.20795377547095728,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1990-07-16",
+    "trough": "1990-10-11",
+    "breach_10": "1990-08-16",
+    "depth": -0.20795377547095728,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1990-07-16",
+    "trough": "1990-10-11",
+    "breach_10": "1990-08-16",
+    "depth": -0.20795377547095728,
+    "signal": "rv21_ge_25pct",
+    "first_on": "1990-08-27",
+    "days_vs_peak": 30,
+    "days_vs_breach10": 7,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1990-07-16",
+    "trough": "1990-10-11",
+    "breach_10": "1990-08-16",
+    "depth": -0.20795377547095728,
+    "signal": "below_200d_ma",
+    "first_on": "1990-01-22",
+    "days_vs_peak": -121,
+    "days_vs_breach10": -144,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ]
+ },
+ "auc": {
+  "daily-CORE4-G6": {
+   "hmm_filtered_realtime": {
+    "auc": 0.7394173994307803,
+    "ci90": [
+     0.5901892608819589,
+     0.8573964700099865
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "rv21": {
+    "auc": 0.7223160301884655,
+    "ci90": [
+     0.5599979648956357,
+     0.8439195329344354
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "ma200_gap": {
+    "auc": 0.749626538096654,
+    "ci90": [
+     0.5782326885701083,
+     0.8776196888874199
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "vix": {
+    "auc": 0.7192893958058989,
+    "ci90": [
+     0.5622169703312617,
+     0.8417085076204524
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   }
+  },
+  "daily-EQ1-G6": {
+   "hmm_filtered_realtime": {
+    "auc": 0.7443609022556391,
+    "ci90": [
+     0.6034433005526049,
+     0.8534286079234918
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "rv21": {
+    "auc": 0.7223160301884655,
+    "ci90": [
+     0.5599979648956357,
+     0.8439195329344354
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "ma200_gap": {
+    "auc": 0.749626538096654,
+    "ci90": [
+     0.5782326885701083,
+     0.8776196888874199
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "vix": {
+    "auc": 0.7192893958058989,
+    "ci90": [
+     0.5622169703312617,
+     0.8417085076204524
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   }
+  },
+  "daily-CORE4-G4": {
+   "hmm_filtered_realtime": {
+    "auc": 0.7386828653554791,
+    "ci90": [
+     0.5866640678165165,
+     0.8523409983893118
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "rv21": {
+    "auc": 0.7223160301884655,
+    "ci90": [
+     0.5599979648956357,
+     0.8439195329344354
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "ma200_gap": {
+    "auc": 0.749626538096654,
+    "ci90": [
+     0.5782326885701083,
+     0.8776196888874199
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   },
+   "vix": {
+    "auc": 0.7192893958058989,
+    "ci90": [
+     0.5622169703312617,
+     0.8417085076204524
+    ],
+    "n": 1950,
+    "base_rate": 0.18153846153846154
+   }
+  },
+  "french-FF1-G6": {
+   "hmm_filtered_realtime": {
+    "auc": 0.5948493049656598,
+    "ci90": [
+     0.5199434975573761,
+     0.664870951423699
+    ],
+    "n": 6256,
+    "base_rate": 0.10885549872122763
+   },
+   "rv21": {
+    "auc": 0.6068466973522187,
+    "ci90": [
+     0.5310768843794242,
+     0.6777008850081108
+    ],
+    "n": 6256,
+    "base_rate": 0.10885549872122763
+   },
+   "ma200_gap": {
+    "auc": 0.6148404812232078,
+    "ci90": [
+     0.4976732229399049,
+     0.7140769442582042
+    ],
+    "n": 6256,
+    "base_rate": 0.10885549872122763
+   }
+  }
+ },
+ "auc_vs_rv21": {
+  "daily-CORE4-G6": {
+   "auc_diff": 0.017101369242314868,
+   "p_one_sided": 0.3786213786213786,
+   "ci90": [
+    -0.051446749416013834,
+    0.10523175373669796
+   ],
+   "n": 1950
+  },
+  "daily-EQ1-G6": {
+   "auc_diff": 0.02204487206717365,
+   "p_one_sided": 0.18681318681318682,
+   "ci90": [
+    -0.010997607378469892,
+    0.062097229546487415
+   ],
+   "n": 1950
+  },
+  "daily-CORE4-G4": {
+   "auc_diff": 0.01636683516701365,
+   "p_one_sided": 0.36163836163836166,
+   "ci90": [
+    -0.04624557253702753,
+    0.09843084923542218
+   ],
+   "n": 1950
+  },
+  "french-FF1-G6": {
+   "auc_diff": -0.011997392386558947,
+   "p_one_sided": 0.7162837162837162,
+   "ci90": [
+    -0.04671576195313161,
+    0.018006503943148792
+   ],
+   "n": 6256
+  }
+ },
+ "anticipation": {
+  "daily-CORE4-G6": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -51.0,
+    "median_days_vs_breach10": -113.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -51.0,
+    "median_days_vs_breach10": -113.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 1,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 35.0,
+    "median_days_vs_breach10": -27.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -46.0,
+    "median_days_vs_breach10": -108.0
+   },
+   {
+    "signal": "vix_ge_30",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -38.0,
+    "median_days_vs_breach10": -100.0
+   }
+  ],
+  "daily-EQ1-G6": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -42.0,
+    "median_days_vs_breach10": -104.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 1,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 103.0,
+    "median_days_vs_breach10": 41.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 1,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 35.0,
+    "median_days_vs_breach10": -27.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -46.0,
+    "median_days_vs_breach10": -108.0
+   },
+   {
+    "signal": "vix_ge_30",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -38.0,
+    "median_days_vs_breach10": -100.0
+   }
+  ],
+  "daily-CORE4-G4": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -51.0,
+    "median_days_vs_breach10": -113.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -52.0,
+    "median_days_vs_breach10": -114.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 1,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 35.0,
+    "median_days_vs_breach10": -27.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -46.0,
+    "median_days_vs_breach10": -108.0
+   },
+   {
+    "signal": "vix_ge_30",
+    "episodes": 1,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -38.0,
+    "median_days_vs_breach10": -100.0
+   }
+  ],
+  "french-FF1-G6": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 7,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 4,
+    "median_days_vs_peak": 37.0,
+    "median_days_vs_breach10": 6.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 7,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 5,
+    "median_days_vs_peak": 145.5,
+    "median_days_vs_breach10": 114.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 7,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 3,
+    "median_days_vs_peak": 132.5,
+    "median_days_vs_breach10": 94.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 7,
+    "anticipated": 5,
+    "already_on": 1,
+    "never_on": 0,
+    "median_days_vs_peak": -57.0,
+    "median_days_vs_breach10": -89.0
+   }
+  ]
+ }
+}
