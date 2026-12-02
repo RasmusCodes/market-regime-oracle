@@ -6,7 +6,7 @@
    "t_stat": 8.504967274544796,
    "p_value": 3.632936501369297e-17
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -22,7 +22,7 @@
    "t_stat": 4.981492413919653,
    "p_value": 3.154787913714276e-07
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -38,7 +38,7 @@
    "t_stat": 10.845553857489717,
    "p_value": 6.2809171694380026e-27
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -54,7 +54,7 @@
    "t_stat": 6.217661357140154,
    "p_value": 7.569287130631793e-10
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -70,7 +70,7 @@
    "t_stat": 9.976928084637244,
    "p_value": 4.808227986073047e-23
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -86,7 +86,7 @@
    "t_stat": 5.370190185959836,
    "p_value": 7.865364875509762e-08
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -102,7 +102,7 @@
    "t_stat": -1.2647702297635055,
    "p_value": 0.10301906489649351
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -118,7 +118,7 @@
    "t_stat": -3.375632093337128,
    "p_value": 0.00148901962555679
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -134,7 +134,7 @@
    "t_stat": -1.8045364751233295,
    "p_value": 0.07123378963439014
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -150,7 +150,7 @@
    "t_stat": -2.5156186025183604,
    "p_value": 0.01789066583197755
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -165,7 +165,7 @@
    "estimate": 0.07011627699073686,
    "p_value": 0.5757121439280359
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": "stated",
   "result_kind": "pre-registered test",
@@ -180,7 +180,7 @@
    "estimate": 0.03669348391358129,
    "p_value": 0.5757121439280359
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": "stated",
   "result_kind": "pre-registered test",
@@ -195,7 +195,7 @@
    "estimate": -0.3936395236650311,
    "p_value": 0.9780109945027486
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": "stated",
   "result_kind": "pre-registered test",
@@ -209,7 +209,7 @@
   "metrics": {
    "estimate": 2
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -223,7 +223,7 @@
   "metrics": {
    "estimate": 0
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -237,7 +237,7 @@
   "metrics": {
    "estimate": 1
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",
@@ -251,7 +251,7 @@
   "metrics": {
    "estimate": 1
   },
-  "logged": "2026-12-02T01:35:45+00:00",
+  "logged": "2026-12-02T19:52:19+00:00",
   "oos": true,
   "costs": null,
   "result_kind": "pre-registered test",

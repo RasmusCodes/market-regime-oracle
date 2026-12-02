@@ -1,9 +1,9 @@
 {
  "schema": "regime-oracle.model/1",
- "generated_at": "2026-12-02T01:35:45+00:00",
+ "generated_at": "2026-12-02T19:52:19+00:00",
  "package_version": "1.0.0",
  "model_version": "regime-oracle-1.0.0",
- "code_commit": "6224a56c23d7a819a42627da50b2f052ecfbc7db",
+ "code_commit": "58e9663be34badeb1a7a2c28bc7e19796321c087",
  "repository": "https://github.com/RasmusCodes/market-regime-oracle",
  "spec_id": "EQ1-G6",
  "fitted_through": "2026-11-25",

@@ -21,7 +21,7 @@
  "code": {
   "repo": "https://github.com/RasmusCodes/market-regime-oracle",
   "language": "python",
-  "commit": "6224a56c23d7a819a42627da50b2f052ecfbc7db",
+  "commit": "58e9663be34badeb1a7a2c28bc7e19796321c087",
   "entry_point": "regime_oracle.research.run",
   "command": [
    "python",
