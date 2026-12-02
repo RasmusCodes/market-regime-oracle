@@ -247,10 +247,10 @@ def export_all(root: Path | None = None) -> dict:
     # ---- RTS quant terminal: rts.yaml + results/rts_experiments.json
     rts = ["# RTS quant terminal manifest (see quant-terminal/sdk/rts_sdk.py). Written by regime_oracle.export.",
            'name: "Market Regime Oracle"', 'category: "quant_trading"',
-           'summary: ' + json.dumps("Hidden Markov regime models from scratch (forward-backward, Viterbi, Baum-Welch, '
-                                   "Markov-switching AR, Gibbs sampling) on point-in-time market data; pre-registered "
-                                   "tests of persistence, volatility forecasting, regime-aware allocation, stability and "
-                                   "crisis timing."),
+           "summary: " + json.dumps("Hidden Markov regime models from scratch (forward-backward, Viterbi, Baum-Welch, "
+                                    "Markov-switching AR, Gibbs sampling) on point-in-time market data; pre-registered "
+                                    "tests of persistence, volatility forecasting, regime-aware allocation, stability "
+                                    "and crisis timing."),
            "data_sources: " + _yaml_list(["Yahoo Finance (ETFs, indices)", "FRED (VIX, Treasury yields, Moody's spreads)",
                                           "Kenneth French data library"]),
            "outputs: " + _yaml_list(["results/exports/regime_state_latest.json", "results/exports/experiments.json",

@@ -1,0 +1,7 @@
+{
+  "name": "market-regime-oracle-terminal",
+  "private": true,
+  "type": "module",
+  "description": "Static research terminal (no build step). Node is only used in CI to run web/test/run_node.mjs.",
+  "license": "MIT"
+}

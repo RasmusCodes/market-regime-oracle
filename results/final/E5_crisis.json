@@ -1,0 +1,1700 @@
+{
+ "experiment_id": "E5-final",
+ "experiment": "E5",
+ "phase": "final",
+ "generated_at": "2026-12-01T16:14:33+00:00",
+ "package_version": "1.0.0",
+ "model_version": "regime-oracle-1.0.0",
+ "data_last_date": {
+  "daily": "2026-11-25",
+  "french": "2026-09-30"
+ },
+ "data_fetched_at": {
+  "BAA10Y": "2026-11-27T14:47:38+00:00",
+  "FF_MKT": "2026-11-27T14:47:53+00:00",
+  "SPY": "2026-11-27T14:49:19+00:00",
+  "UST10Y": "2026-11-27T14:47:32+00:00",
+  "VIX": "2026-11-27T14:47:26+00:00"
+ },
+ "periods": {
+  "daily": {
+   "fit_end": "2012-12-31",
+   "eval_start": "2013-01-01",
+   "eval_end": "2099-12-31"
+  },
+  "french": {
+   "fit_end": "1994-12-31",
+   "eval_start": "1995-01-01",
+   "eval_end": "2099-12-31"
+  }
+ },
+ "stress_vol_ann": 25.0,
+ "episodes": {
+  "daily-CORE4-G6": [
+   {
+    "peak": "2018-09-20",
+    "breach_10": "2018-12-14",
+    "breach_thr": "2018-12-20",
+    "trough": "2018-12-24",
+    "recovery": "2019-04-12",
+    "depth": -0.19348886757756079,
+    "recovered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "breach_10": "2020-02-27",
+    "breach_thr": "2020-03-09",
+    "trough": "2020-03-23",
+    "recovery": "2020-08-10",
+    "depth": -0.3371726378600285,
+    "recovered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "breach_10": "2022-02-22",
+    "breach_thr": "2022-05-09",
+    "trough": "2022-10-12",
+    "recovery": "2023-12-13",
+    "depth": -0.24496399131789648,
+    "recovered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "breach_10": "2025-03-13",
+    "breach_thr": "2025-04-04",
+    "trough": "2025-04-08",
+    "recovery": "2025-06-26",
+    "depth": -0.18755232257133603,
+    "recovered": true
+   }
+  ],
+  "daily-EQ1-G6": [
+   {
+    "peak": "2018-09-20",
+    "breach_10": "2018-12-14",
+    "breach_thr": "2018-12-20",
+    "trough": "2018-12-24",
+    "recovery": "2019-04-12",
+    "depth": -0.19348886757756079,
+    "recovered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "breach_10": "2020-02-27",
+    "breach_thr": "2020-03-09",
+    "trough": "2020-03-23",
+    "recovery": "2020-08-10",
+    "depth": -0.3371726378600285,
+    "recovered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "breach_10": "2022-02-22",
+    "breach_thr": "2022-05-09",
+    "trough": "2022-10-12",
+    "recovery": "2023-12-13",
+    "depth": -0.24496399131789648,
+    "recovered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "breach_10": "2025-03-13",
+    "breach_thr": "2025-04-04",
+    "trough": "2025-04-08",
+    "recovery": "2025-06-26",
+    "depth": -0.18755232257133603,
+    "recovered": true
+   }
+  ],
+  "daily-CORE4-G4": [
+   {
+    "peak": "2018-09-20",
+    "breach_10": "2018-12-14",
+    "breach_thr": "2018-12-20",
+    "trough": "2018-12-24",
+    "recovery": "2019-04-12",
+    "depth": -0.19348886757756079,
+    "recovered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "breach_10": "2020-02-27",
+    "breach_thr": "2020-03-09",
+    "trough": "2020-03-23",
+    "recovery": "2020-08-10",
+    "depth": -0.3371726378600285,
+    "recovered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "breach_10": "2022-02-22",
+    "breach_thr": "2022-05-09",
+    "trough": "2022-10-12",
+    "recovery": "2023-12-13",
+    "depth": -0.24496399131789648,
+    "recovered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "breach_10": "2025-03-13",
+    "breach_thr": "2025-04-04",
+    "trough": "2025-04-08",
+    "recovery": "2025-06-26",
+    "depth": -0.18755232257133603,
+    "recovered": true
+   }
+  ],
+  "french-FF1-G6": [
+   {
+    "peak": "1998-07-17",
+    "breach_10": "1998-08-04",
+    "breach_thr": "1998-08-28",
+    "trough": "1998-10-08",
+    "recovery": "1998-12-23",
+    "depth": -0.2191990062283531,
+    "recovered": true
+   },
+   {
+    "peak": "2000-03-24",
+    "breach_10": "2000-04-13",
+    "breach_thr": "2000-04-14",
+    "trough": "2002-10-09",
+    "recovery": "2006-10-23",
+    "depth": -0.4922560493880147,
+    "recovered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "breach_10": "2008-01-08",
+    "breach_thr": "2008-01-18",
+    "trough": "2009-03-09",
+    "recovery": "2012-02-28",
+    "depth": -0.5456553593385334,
+    "recovered": true
+   },
+   {
+    "peak": "2015-06-23",
+    "breach_10": "2015-08-24",
+    "breach_thr": "2016-02-11",
+    "trough": "2016-02-11",
+    "recovery": "2016-07-08",
+    "depth": -0.15527445300139464,
+    "recovered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "breach_10": "2018-10-24",
+    "breach_thr": "2018-12-19",
+    "trough": "2018-12-24",
+    "recovery": "2019-04-23",
+    "depth": -0.20446131952210644,
+    "recovered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "breach_10": "2020-02-27",
+    "breach_thr": "2020-03-09",
+    "trough": "2020-03-23",
+    "recovery": "2020-08-05",
+    "depth": -0.34216280934892884,
+    "recovered": true
+   },
+   {
+    "peak": "2021-11-08",
+    "breach_10": "2022-01-25",
+    "breach_thr": "2022-04-29",
+    "trough": "2022-10-14",
+    "recovery": "2023-12-19",
+    "depth": -0.25555942874443394,
+    "recovered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "breach_10": "2025-03-11",
+    "breach_thr": "2025-04-04",
+    "trough": "2025-04-08",
+    "recovery": "2025-06-26",
+    "depth": -0.19557597035866092,
+    "recovered": true
+   }
+  ]
+ },
+ "timing": {
+  "daily-CORE4-G6": [
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2018-05-30",
+    "days_vs_peak": -79,
+    "days_vs_breach10": -138,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "rv21_ge_25pct",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "below_200d_ma",
+    "first_on": "2018-10-11",
+    "days_vs_peak": 15,
+    "days_vs_breach10": -44,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "vix_ge_30",
+    "first_on": "2018-12-21",
+    "days_vs_peak": 64,
+    "days_vs_breach10": 5,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2020-02-25",
+    "days_vs_peak": 4,
+    "days_vs_breach10": -2,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "below_200d_ma",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "vix_ge_30",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2021-11-29",
+    "days_vs_peak": -24,
+    "days_vs_breach10": -58,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2022-02-25",
+    "days_vs_peak": 37,
+    "days_vs_breach10": 3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2022-03-09",
+    "days_vs_peak": 45,
+    "days_vs_breach10": 11,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "below_200d_ma",
+    "first_on": "2022-01-21",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -21,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "vix_ge_30",
+    "first_on": "2021-12-01",
+    "days_vs_peak": -22,
+    "days_vs_breach10": -56,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2025-04-04",
+    "days_vs_peak": 32,
+    "days_vs_breach10": 16,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "below_200d_ma",
+    "first_on": "2025-03-10",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "vix_ge_30",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ],
+  "daily-EQ1-G6": [
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "rv21_ge_25pct",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "below_200d_ma",
+    "first_on": "2018-10-11",
+    "days_vs_peak": 15,
+    "days_vs_breach10": -44,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "vix_ge_30",
+    "first_on": "2018-12-21",
+    "days_vs_peak": 64,
+    "days_vs_breach10": 5,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2020-02-25",
+    "days_vs_peak": 4,
+    "days_vs_breach10": -2,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2020-02-24",
+    "days_vs_peak": 3,
+    "days_vs_breach10": -3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "below_200d_ma",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "vix_ge_30",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2022-03-09",
+    "days_vs_peak": 45,
+    "days_vs_breach10": 11,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "below_200d_ma",
+    "first_on": "2022-01-21",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -21,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "vix_ge_30",
+    "first_on": "2021-12-01",
+    "days_vs_peak": -22,
+    "days_vs_breach10": -56,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2025-04-04",
+    "days_vs_peak": 32,
+    "days_vs_breach10": 16,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "below_200d_ma",
+    "first_on": "2025-03-10",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "vix_ge_30",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ],
+  "daily-CORE4-G4": [
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2018-05-29",
+    "days_vs_peak": -80,
+    "days_vs_breach10": -139,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2018-03-22",
+    "days_vs_peak": -126,
+    "days_vs_breach10": -185,
+    "already_on_at_window_start": true,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "rv21_ge_25pct",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "below_200d_ma",
+    "first_on": "2018-10-11",
+    "days_vs_peak": 15,
+    "days_vs_breach10": -44,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-12-14",
+    "depth": -0.19348886757756079,
+    "signal": "vix_ge_30",
+    "first_on": "2018-12-21",
+    "days_vs_peak": 64,
+    "days_vs_breach10": 5,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2020-02-28",
+    "days_vs_peak": 7,
+    "days_vs_breach10": 1,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2020-02-24",
+    "days_vs_peak": 3,
+    "days_vs_breach10": -3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "below_200d_ma",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.3371726378600285,
+    "signal": "vix_ge_30",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2022-02-25",
+    "days_vs_peak": 37,
+    "days_vs_breach10": 3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2021-11-26",
+    "days_vs_peak": -25,
+    "days_vs_breach10": -59,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2022-03-09",
+    "days_vs_peak": 45,
+    "days_vs_breach10": 11,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "below_200d_ma",
+    "first_on": "2022-01-21",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -21,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "breach_10": "2022-02-22",
+    "depth": -0.24496399131789648,
+    "signal": "vix_ge_30",
+    "first_on": "2021-12-01",
+    "days_vs_peak": -22,
+    "days_vs_breach10": -56,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2024-11-06",
+    "days_vs_peak": -69,
+    "days_vs_breach10": -85,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "below_200d_ma",
+    "first_on": "2025-03-10",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-13",
+    "depth": -0.18755232257133603,
+    "signal": "vix_ge_30",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 15,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ],
+  "french-FF1-G6": [
+   {
+    "peak": "1998-07-17",
+    "trough": "1998-10-08",
+    "breach_10": "1998-08-04",
+    "depth": -0.2191990062283531,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "1998-08-31",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 19,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1998-07-17",
+    "trough": "1998-10-08",
+    "breach_10": "1998-08-04",
+    "depth": -0.2191990062283531,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "1998-08-27",
+    "days_vs_peak": 29,
+    "days_vs_breach10": 17,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1998-07-17",
+    "trough": "1998-10-08",
+    "breach_10": "1998-08-04",
+    "depth": -0.2191990062283531,
+    "signal": "rv21_ge_25pct",
+    "first_on": "1998-08-28",
+    "days_vs_peak": 30,
+    "days_vs_breach10": 18,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "1998-07-17",
+    "trough": "1998-10-08",
+    "breach_10": "1998-08-04",
+    "depth": -0.2191990062283531,
+    "signal": "below_200d_ma",
+    "first_on": "1998-08-27",
+    "days_vs_peak": 29,
+    "days_vs_breach10": 17,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2000-03-24",
+    "trough": "2002-10-09",
+    "breach_10": "2000-04-13",
+    "depth": -0.4922560493880147,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2000-01-07",
+    "days_vs_peak": -53,
+    "days_vs_breach10": -67,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2000-03-24",
+    "trough": "2002-10-09",
+    "breach_10": "2000-04-13",
+    "depth": -0.4922560493880147,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2000-04-11",
+    "days_vs_peak": 12,
+    "days_vs_breach10": -2,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2000-03-24",
+    "trough": "2002-10-09",
+    "breach_10": "2000-04-13",
+    "depth": -0.4922560493880147,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2000-01-28",
+    "days_vs_peak": -39,
+    "days_vs_breach10": -53,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2000-03-24",
+    "trough": "2002-10-09",
+    "breach_10": "2000-04-13",
+    "depth": -0.4922560493880147,
+    "signal": "below_200d_ma",
+    "first_on": "1999-09-24",
+    "days_vs_peak": -126,
+    "days_vs_breach10": -140,
+    "already_on_at_window_start": true,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5456553593385334,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2008-03-18",
+    "days_vs_peak": 110,
+    "days_vs_breach10": 48,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5456553593385334,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2008-09-08",
+    "days_vs_peak": 230,
+    "days_vs_breach10": 168,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5456553593385334,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2007-11-28",
+    "days_vs_peak": 35,
+    "days_vs_breach10": -27,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "breach_10": "2008-01-08",
+    "depth": -0.5456553593385334,
+    "signal": "below_200d_ma",
+    "first_on": "2007-08-03",
+    "days_vs_peak": -46,
+    "days_vs_breach10": -108,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2015-06-23",
+    "trough": "2016-02-11",
+    "breach_10": "2015-08-24",
+    "depth": -0.15527445300139464,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2015-08-24",
+    "days_vs_peak": 43,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2015-06-23",
+    "trough": "2016-02-11",
+    "breach_10": "2015-08-24",
+    "depth": -0.15527445300139464,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2015-08-21",
+    "days_vs_peak": 42,
+    "days_vs_breach10": -1,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2015-06-23",
+    "trough": "2016-02-11",
+    "breach_10": "2015-08-24",
+    "depth": -0.15527445300139464,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2015-08-27",
+    "days_vs_peak": 46,
+    "days_vs_breach10": 3,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2015-06-23",
+    "trough": "2016-02-11",
+    "breach_10": "2015-08-24",
+    "depth": -0.15527445300139464,
+    "signal": "below_200d_ma",
+    "first_on": "2015-08-20",
+    "days_vs_peak": 41,
+    "days_vs_breach10": -2,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-10-24",
+    "depth": -0.20446131952210644,
+    "signal": "hmm_filtered_realtime",
+    "first_on": null,
+    "days_vs_peak": null,
+    "days_vs_breach10": null,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-10-24",
+    "depth": -0.20446131952210644,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2018-12-21",
+    "days_vs_peak": 64,
+    "days_vs_breach10": 40,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-10-24",
+    "depth": -0.20446131952210644,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2018-11-07",
+    "days_vs_peak": 34,
+    "days_vs_breach10": 10,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2018-09-20",
+    "trough": "2018-12-24",
+    "breach_10": "2018-10-24",
+    "depth": -0.20446131952210644,
+    "signal": "below_200d_ma",
+    "first_on": "2018-10-11",
+    "days_vs_peak": 15,
+    "days_vs_breach10": -9,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.34216280934892884,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.34216280934892884,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2020-02-21",
+    "days_vs_peak": 2,
+    "days_vs_breach10": -4,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.34216280934892884,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2020-03-02",
+    "days_vs_peak": 8,
+    "days_vs_breach10": 2,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "breach_10": "2020-02-27",
+    "depth": -0.34216280934892884,
+    "signal": "below_200d_ma",
+    "first_on": "2020-02-27",
+    "days_vs_peak": 6,
+    "days_vs_breach10": 0,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2021-11-08",
+    "trough": "2022-10-14",
+    "breach_10": "2022-01-25",
+    "depth": -0.25555942874443394,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2022-04-29",
+    "days_vs_peak": 119,
+    "days_vs_breach10": 66,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2021-11-08",
+    "trough": "2022-10-14",
+    "breach_10": "2022-01-25",
+    "depth": -0.25555942874443394,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2022-04-22",
+    "days_vs_peak": 114,
+    "days_vs_breach10": 61,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2021-11-08",
+    "trough": "2022-10-14",
+    "breach_10": "2022-01-25",
+    "depth": -0.25555942874443394,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2022-02-25",
+    "days_vs_peak": 75,
+    "days_vs_breach10": 22,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2021-11-08",
+    "trough": "2022-10-14",
+    "breach_10": "2022-01-25",
+    "depth": -0.25555942874443394,
+    "signal": "below_200d_ma",
+    "first_on": "2022-01-19",
+    "days_vs_peak": 49,
+    "days_vs_breach10": -4,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-11",
+    "depth": -0.19557597035866092,
+    "signal": "hmm_filtered_realtime",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 17,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-11",
+    "depth": -0.19557597035866092,
+    "signal": "hmm_smoothed_hindsight",
+    "first_on": "2025-04-02",
+    "days_vs_peak": 30,
+    "days_vs_breach10": 16,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-11",
+    "depth": -0.19557597035866092,
+    "signal": "rv21_ge_25pct",
+    "first_on": "2025-04-03",
+    "days_vs_peak": 31,
+    "days_vs_breach10": 17,
+    "already_on_at_window_start": false,
+    "covered": true
+   },
+   {
+    "peak": "2025-02-19",
+    "trough": "2025-04-08",
+    "breach_10": "2025-03-11",
+    "depth": -0.19557597035866092,
+    "signal": "below_200d_ma",
+    "first_on": "2025-03-10",
+    "days_vs_peak": 13,
+    "days_vs_breach10": -1,
+    "already_on_at_window_start": false,
+    "covered": true
+   }
+  ]
+ },
+ "auc": {
+  "daily-CORE4-G6": {
+   "hmm_filtered_realtime": {
+    "auc": 0.5686581084046521,
+    "ci90": [
+     0.48138737490283534,
+     0.6595130378332901
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "rv21": {
+    "auc": 0.6384375353269363,
+    "ci90": [
+     0.5298138033360379,
+     0.740620655844192
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "ma200_gap": {
+    "auc": 0.6923946509199965,
+    "ci90": [
+     0.5716336818390572,
+     0.8014617433435877
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "vix": {
+    "auc": 0.6010545713886728,
+    "ci90": [
+     0.4956930697690742,
+     0.6967507897922832
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   }
+  },
+  "daily-EQ1-G6": {
+   "hmm_filtered_realtime": {
+    "auc": 0.609923294831129,
+    "ci90": [
+     0.5130088576437707,
+     0.7006025343629613
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "rv21": {
+    "auc": 0.6384375353269363,
+    "ci90": [
+     0.5298138033360379,
+     0.740620655844192
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "ma200_gap": {
+    "auc": 0.6923946509199965,
+    "ci90": [
+     0.5716336818390572,
+     0.8014617433435877
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "vix": {
+    "auc": 0.6010545713886728,
+    "ci90": [
+     0.4956930697690742,
+     0.6967507897922832
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   }
+  },
+  "daily-CORE4-G4": {
+   "hmm_filtered_realtime": {
+    "auc": 0.5813317506865894,
+    "ci90": [
+     0.48181069682974165,
+     0.6789104884794677
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "rv21": {
+    "auc": 0.6384375353269363,
+    "ci90": [
+     0.5298138033360379,
+     0.740620655844192
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "ma200_gap": {
+    "auc": 0.6923946509199965,
+    "ci90": [
+     0.5716336818390572,
+     0.8014617433435877
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   },
+   "vix": {
+    "auc": 0.6010545713886728,
+    "ci90": [
+     0.4956930697690742,
+     0.6967507897922832
+    ],
+    "n": 3434,
+    "base_rate": 0.11531741409435062
+   }
+  },
+  "french-FF1-G6": {
+   "hmm_filtered_realtime": {
+    "auc": 0.689161893349311,
+    "ci90": [
+     0.6235845283348783,
+     0.7442882868445987
+    ],
+    "n": 7926,
+    "base_rate": 0.15770880645975272
+   },
+   "rv21": {
+    "auc": 0.6841682444577591,
+    "ci90": [
+     0.611998013746698,
+     0.7451862202613961
+    ],
+    "n": 7926,
+    "base_rate": 0.15770880645975272
+   },
+   "ma200_gap": {
+    "auc": 0.7377143199520672,
+    "ci90": [
+     0.6645067267083303,
+     0.7997911746468016
+    ],
+    "n": 7926,
+    "base_rate": 0.15770880645975272
+   }
+  }
+ },
+ "auc_vs_rv21": {
+  "daily-CORE4-G6": {
+   "auc_diff": -0.06977942692228412,
+   "p_one_sided": 0.9440559440559441,
+   "ci90": [
+    -0.14207196535199468,
+    0.009601998086804654
+   ],
+   "n": 3434
+  },
+  "daily-EQ1-G6": {
+   "auc_diff": -0.028514240495807308,
+   "p_one_sided": 0.8771228771228772,
+   "ci90": [
+    -0.07061089147131419,
+    0.01397229613788896
+   ],
+   "n": 3434
+  },
+  "daily-CORE4-G4": {
+   "auc_diff": -0.05710578464034688,
+   "p_one_sided": 0.8971028971028971,
+   "ci90": [
+    -0.13304008514541912,
+    0.01792807729824163
+   ],
+   "n": 3434
+  },
+  "french-FF1-G6": {
+   "auc_diff": 0.0049936488915518495,
+   "p_one_sided": 0.2867132867132867,
+   "ci90": [
+    -0.009086972200812948,
+    0.01878061338260503
+   ],
+   "n": 7926
+  }
+ },
+ "anticipation": {
+  "daily-CORE4-G6": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 4,
+    "anticipated": 2,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": -9.0,
+    "median_days_vs_breach10": -29.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 1,
+    "median_days_vs_peak": 31.0,
+    "median_days_vs_breach10": 3.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 1,
+    "median_days_vs_peak": 31.0,
+    "median_days_vs_breach10": 11.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 13.0,
+    "median_days_vs_breach10": -12.0
+   },
+   {
+    "signal": "vix_ge_30",
+    "episodes": 4,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 18.5,
+    "median_days_vs_breach10": 2.5
+   }
+  ],
+  "daily-EQ1-G6": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 2,
+    "median_days_vs_peak": 18.0,
+    "median_days_vs_breach10": 7.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 2,
+    "median_days_vs_peak": 17.0,
+    "median_days_vs_breach10": 6.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 1,
+    "median_days_vs_peak": 31.0,
+    "median_days_vs_breach10": 11.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 13.0,
+    "median_days_vs_breach10": -12.0
+   },
+   {
+    "signal": "vix_ge_30",
+    "episodes": 4,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 18.5,
+    "median_days_vs_breach10": 2.5
+   }
+  ],
+  "daily-CORE4-G4": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 4,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 19.0,
+    "median_days_vs_breach10": 2.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 4,
+    "anticipated": 2,
+    "already_on": 1,
+    "never_on": 0,
+    "median_days_vs_peak": -25.0,
+    "median_days_vs_breach10": -59.0
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 1,
+    "median_days_vs_peak": 31.0,
+    "median_days_vs_breach10": 11.0
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 4,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 13.0,
+    "median_days_vs_breach10": -12.0
+   },
+   {
+    "signal": "vix_ge_30",
+    "episodes": 4,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 18.5,
+    "median_days_vs_breach10": 2.5
+   }
+  ],
+  "french-FF1-G6": [
+   {
+    "signal": "hmm_filtered_realtime",
+    "episodes": 8,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 1,
+    "median_days_vs_peak": 31.0,
+    "median_days_vs_breach10": 17.0
+   },
+   {
+    "signal": "hmm_smoothed_hindsight",
+    "episodes": 8,
+    "anticipated": 0,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 36.0,
+    "median_days_vs_breach10": 16.5
+   },
+   {
+    "signal": "rv21_ge_25pct",
+    "episodes": 8,
+    "anticipated": 1,
+    "already_on": 0,
+    "never_on": 0,
+    "median_days_vs_peak": 32.5,
+    "median_days_vs_breach10": 6.5
+   },
+   {
+    "signal": "below_200d_ma",
+    "episodes": 8,
+    "anticipated": 1,
+    "already_on": 1,
+    "never_on": 0,
+    "median_days_vs_peak": 15.0,
+    "median_days_vs_breach10": -2.0
+   }
+  ]
+ }
+}

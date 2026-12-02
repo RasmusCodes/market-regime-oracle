@@ -110,11 +110,13 @@ class HiddenMarkovModel:
         free_pi = self.K - 1 if self.startprob_mode == "fit" else 0
         return free_pi + self.K * (self.K - 1) + self.emission.n_parameters()
 
-    def _log_prior(self, A) -> float:
+    def _log_prior_transitions(self, A) -> float:
+        """Dirichlet pseudo-count term sum_ij a_ij log A_ij (0 when no transition prior is used)."""
         a = self.prior_counts
+        if not np.any(a > 0):
+            return 0.0
         with np.errstate(divide="ignore", invalid="ignore"):
-            lp = float(np.where(a > 0, a * np.log(A), 0.0).sum())
-        return lp + self.emission.log_prior()
+            return float(np.where(a > 0, a * np.log(A), 0.0).sum())
 
     def _initial_transmat(self, rng, jitter: bool) -> np.ndarray:
         K = self.K
@@ -185,9 +187,14 @@ class HiddenMarkovModel:
                     w = np.bincount(labels, minlength=self.K) + 1.0
                     A = np.tile(w / w.sum(), (self.K, 1))
                     pi = A[0].copy()
+            # Bookkeeping. The M-step below is the exact MAP update, so EM never decreases the penalised objective
+            #   log L + log Dirichlet(A) + emission log prior          (recorded in ``history``).
+            # Stopping and the choice among restarts use  log L + log Dirichlet(A)  ("crit"): the variance
+            # regulariser only bounds degenerate solutions and is left out of model comparison.
             history = []
             converged = False
             prev = -np.inf
+            crit = -np.inf
             it = 0
             for it in range(1, self.max_iter + 1):
                 try:
@@ -195,12 +202,12 @@ class HiddenMarkovModel:
                 except (FloatingPointError, np.linalg.LinAlgError):
                     ll = -np.inf
                     break
-                obj = ll + self._log_prior(A)
-                history.append(obj)
-                if np.isfinite(prev) and abs(obj - prev) <= self.tol * max(1.0, abs(obj)):
+                crit = ll + self._log_prior_transitions(A)
+                history.append(crit + em.log_prior())
+                if np.isfinite(prev) and abs(crit - prev) <= self.tol * max(1.0, abs(crit)):
                     converged = True
                     break
-                prev = obj
+                prev = crit
                 # ---- M-step
                 if self.iid:
                     w = np.maximum(gamma.mean(axis=0), 1e-300)
@@ -220,16 +227,17 @@ class HiddenMarkovModel:
             if not converged and np.isfinite(ll):          # evaluate the final parameters
                 try:
                     ll, *_ = self._estep(X, segs, A, pi, em)
-                    obj = ll + self._log_prior(A)
-                    history.append(obj)
+                    crit = ll + self._log_prior_transitions(A)
+                    history.append(crit + em.log_prior())
                 except (FloatingPointError, np.linalg.LinAlgError):
                     ll = -np.inf
-            objectives.append(obj if np.isfinite(ll) else -np.inf)
-            if np.isfinite(ll) and (best is None or obj > best[0]):
-                best = (obj, ll, A.copy(), pi.copy(), em, it, converged, history)
+            objectives.append(crit if np.isfinite(ll) else -np.inf)
+            if np.isfinite(ll) and (best is None or crit > best[0]):
+                best = (crit, ll, A.copy(), pi.copy(), em, it, converged, history)
         if best is None:
             raise RuntimeError("every EM restart failed")
-        obj, ll, A, pi, em, it, converged, history = best
+        crit, ll, A, pi, em, it, converged, history = best
+        obj = history[-1]
         self.transmat_, self.startprob_, self.emission = A, pi, em
         if self.order_by is not None and self.K > 1:
             self.canonicalize(*self.order_by)

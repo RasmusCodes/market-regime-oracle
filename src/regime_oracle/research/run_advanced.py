@@ -105,6 +105,12 @@ def main(argv=None) -> int:
         res = advanced.bayesian(ctx.daily, bic_spec)
         ctx.save("ADV_bayes", {**ctx.header("ADV_bayes"), **res})
         log("bayes done")
+    if want("bayes_pivot"):
+        # exploratory follow-up (not pre-registered): the variance-ordering constraint could not tell apart two calm
+        # states with similar volatility; relabel each draw against the EM solution instead
+        res = advanced.bayesian(ctx.daily, bic_spec, relabel="pivot")
+        ctx.save("ADV_bayes_pivot", {**ctx.header("ADV_bayes_pivot", {"exploratory": True}), **res})
+        log("bayes (pivot relabelling) done")
     if want("disagreement"):
         ids = [f"EQ1-G2", f"EQ1-G{Kb.get('EQ1', 3)}", f"EQ1-G{Ks.get('EQ1', 6)}", "CORE4-G2", bic_spec, main_spec,
                "EQ1-GMM2", "EQ1-MSAR2"]

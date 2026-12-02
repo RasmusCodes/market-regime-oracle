@@ -108,11 +108,12 @@ def current_state(panel: pd.DataFrame, spec_id: str, wf_run=None, n_init: int = 
 
 
 def bayesian(panel: pd.DataFrame, spec_id: str, n_iter: int = 1500, burn: int = 500, thin: int = 2,
-             n_chains: int = 4, last_days: int = 504, seed: int = 11) -> dict:
+             n_chains: int = 4, last_days: int = 504, seed: int = 11, relabel: str = "variance") -> dict:
     spec = get_spec(spec_id)
     X = feature_matrix(panel, spec.features)
     Xc = X.dropna()
-    b = BayesianGaussianHMM(spec.K, n_iter=n_iter, burn=burn, thin=thin, n_chains=n_chains, random_state=seed)
+    b = BayesianGaussianHMM(spec.K, n_iter=n_iter, burn=burn, thin=thin, n_chains=n_chains, random_state=seed,
+                            relabel=relabel)
     b.fit(Xc.to_numpy(float))
     summ = b.summary()
     tail = X.iloc[-last_days:]
@@ -121,7 +122,7 @@ def bayesian(panel: pd.DataFrame, spec_id: str, n_iter: int = 1500, burn: int = 
     em_dur = b.em_fit_.expected_durations().tolist()
     return {"spec": spec.to_dict(), "n_draws": int(b.draws["A"].shape[0] * b.draws["A"].shape[1]),
             "settings": {"n_iter": n_iter, "burn": burn, "thin": thin, "n_chains": n_chains, "seed": seed,
-                         "prior": b.prior.to_dict()},
+                         "relabel": relabel, "prior": b.prior.to_dict()},
             "summary": summ, "em_expected_durations": em_dur,
             "filtered_bands": {"dates": [str(d.date()) for d in tail.index], **q},
             "today_quantiles": {k: v[-1] for k, v in q.items()}}

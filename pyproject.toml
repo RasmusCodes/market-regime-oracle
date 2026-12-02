@@ -43,4 +43,5 @@ markers = [
     "slow: long-running statistical checks (deselect with -m 'not slow')",
     "data: needs the local data store (skipped when it is missing)",
 ]
-filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::pytest.PytestUnknownMarkWarning",
+                  "ignore:Using `httpx` with `starlette.testclient`"]

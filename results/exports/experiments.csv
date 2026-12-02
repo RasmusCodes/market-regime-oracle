@@ -1,0 +1,199 @@
+experiment_id,question,primary,metric,estimate,t_stat,p_value,verdict,period,oos
+E1-EQ1-G6-vs-iid_mixture,Q1 persistence,True,mean daily predictive log-likelihood gain,0.11926316944789538,8.504967274544796,3.632936501369297e-17,supported,test,True
+E1-EQ1-G6-vs-single_gaussian,Q1 persistence,True,mean daily predictive log-likelihood gain,0.284943845743967,4.981492413919653,3.154787913714276e-07,supported,test,True
+E1-EQ1-G3-vs-iid_mixture,Q1 persistence,False,mean daily predictive log-likelihood gain,0.09205442587905693,7.660064154901306,9.292011286698002e-15,supported,test,True
+E1-EQ1-G3-vs-single_gaussian,Q1 persistence,False,mean daily predictive log-likelihood gain,0.25592662812660477,4.703069825550691,1.2813936223448323e-06,supported,test,True
+E1-EQ1-G2-vs-iid_mixture,Q1 persistence,False,mean daily predictive log-likelihood gain,0.06249402464204365,7.703093510394829,6.640554848744032e-15,supported,test,True
+E1-EQ1-G2-vs-single_gaussian,Q1 persistence,False,mean daily predictive log-likelihood gain,0.20943404230491736,5.391795185072914,3.487862562885533e-08,supported,test,True
+E1-CORE4-G6-vs-iid_mixture,Q1 persistence,True,mean daily predictive log-likelihood gain,0.2490518787737222,10.845553857489717,6.2809171694380026e-27,supported,test,True
+E1-CORE4-G6-vs-single_gaussian,Q1 persistence,True,mean daily predictive log-likelihood gain,0.893482503237401,6.217661357140154,7.569287130631793e-10,supported,test,True
+E1-CORE4-G4-vs-iid_mixture,Q1 persistence,False,mean daily predictive log-likelihood gain,0.184297973546353,10.14523739972781,1.7396571326766734e-24,supported,test,True
+E1-CORE4-G4-vs-single_gaussian,Q1 persistence,False,mean daily predictive log-likelihood gain,0.8133703570053556,5.916711529558504,1.6422099658911573e-09,supported,test,True
+E1-CORE4-G2-vs-iid_mixture,Q1 persistence,False,mean daily predictive log-likelihood gain,0.056633498677389364,4.1355617522389885,1.7704368886287014e-05,supported,test,True
+E1-CORE4-G2-vs-single_gaussian,Q1 persistence,False,mean daily predictive log-likelihood gain,0.5759104397303458,5.445796446158658,2.578704477859497e-08,supported,test,True
+E1-FF1-G6-vs-iid_mixture,Q1 persistence,True,mean daily predictive log-likelihood gain,0.1188355486796413,9.976928084637244,4.808227986073047e-23,supported,test,True
+E1-FF1-G6-vs-single_gaussian,Q1 persistence,True,mean daily predictive log-likelihood gain,0.24940942085916776,5.370190185959836,7.865364875509762e-08,supported,test,True
+E1-FF1-G2-vs-iid_mixture,Q1 persistence,False,mean daily predictive log-likelihood gain,0.07780803166397463,8.078727452204733,3.2723056532098054e-16,supported,test,True
+E1-FF1-G2-vs-single_gaussian,Q1 persistence,False,mean daily predictive log-likelihood gain,0.19012593067025574,4.850991331308954,6.142295802971741e-07,supported,test,True
+E2-daily-HMM-CORE4-G6-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.031017719049821722,-1.3167494160054394,0.1880091897862307,HMM better (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.0041865257671788135,-0.26507998473881517,0.7909635186451061,HMM better (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.39033983182241166,-14.773931716890662,5.912387962397004e-48,HMM better (significant),test,True
+E2-daily-HMM-CORE4-G6-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.03433678664090215,2.297924771154089,0.02162501279440258,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G6-vs-VIX-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.25668551451796545,-8.805057051767994,2.0220316238098133e-18,HMM better (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.03023184301877279,1.0215345912078364,0.30707211431718656,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G4-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.05706303630141569,2.644505436128325,0.008217720891088324,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.32909026975381717,-11.161537550218638,1.8983453377632997e-28,HMM better (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.09558634870949666,4.590225931223228,4.583872607625877e-06,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-VIX-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.19543595244937095,-6.048253698800254,1.6189893646720636e-09,HMM better (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.11876036298136515,2.60094814122033,0.00933593479775643,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.14559155626400808,3.4993476553133847,0.00047223604009251596,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.2405617497912248,-4.845127553467041,1.3204328908214047e-06,HMM better (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.18411486867208907,4.314494918948137,1.6440788716102444e-05,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-VIX-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.10690743248677856,-2.1151364194930116,0.03448908463624164,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.09192971809783257,-4.274566922854711,1.9663711936437827e-05,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.06509852481518967,-4.85129996525432,1.2802569180153426e-06,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.4512518308704226,-17.664871938411256,5.954702084237433e-67,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.02657521240710871,-2.532287884270451,0.011375632550456167,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-VIX-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.3175975135659763,-11.297378360748718,4.305589643580884e-29,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G3-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.05372467286019291,-2.4686425020593044,0.013610291423657994,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G3-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.026893479577550002,-1.892145677377994,0.05855436610474441,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.41304678563278285,-15.16815228083459,2.2533224047934715e-50,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G3-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.01162983283053096,0.967006012127643,0.3336081093197742,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-VIX-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.2793924683283367,-9.275105737380699,3.027620205319391e-20,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G2-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.021768992011899937,0.46820066826192436,0.6396703657613548,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.04860018529454284,1.0797491790547395,0.2803285858254458,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.33755312076069,-6.2414594161525505,4.856231506267837e-10,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G2-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0871234977026238,1.9268083313921935,0.054084712424564106,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-VIX-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.2038988034562438,-3.705018024615298,0.00021465582294578558,HMM better (significant),test,True
+E2-daily-HMM-CORE4-G6-vs-EWMA-h5,Q2 volatility forecasting,True,QLIKE difference (HMM - benchmark),-0.04258656463860202,-1.2647702297635055,0.10301906489649351,HMM better (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.02642585158221375,1.7017432295327917,0.08889255333773025,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0003376731183577974,0.01544549015385159,0.9876776544607981,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.03556566045758078,1.78333426207971,0.07461876083180063,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-VIX-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.11856626880463902,5.8304483202283075,6.030389319068897e-09,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-EWMA-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.01749814683678452,0.4381684737669555,0.6612912706936633,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G4-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.08651056305760028,3.631421673529475,0.00028591347608415875,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.06042238459374434,2.0607385234167928,0.03940191298506241,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.09565037193296731,3.3740831813077703,0.0007486979464386319,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-VIX-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.17865098028002555,6.10249742574254,1.1585273051175062e-09,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-EWMA-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.12880058825908794,2.1149647980611035,0.03450361949597829,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.1978130044799037,3.855336993814252,0.00011765234084932263,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.17172482601604774,3.169509468519346,0.0015401708828512686,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.20695281335527071,3.7688202101820085,0.00016673213076230236,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-VIX-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.28995342170232896,5.365461569522022,8.599941968966718e-08,HMM worse (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-EWMA-h5,Q2 volatility forecasting,True,QLIKE difference (HMM - benchmark),-0.10036378356962335,-3.375632093337128,0.00148901962555679,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.03135136734880756,-3.503538257633449,0.00046488514332027167,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.05743954581266351,-3.6283874680800707,0.00028928128041672853,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.02221155847344053,-2.088156472485001,0.036856020859417506,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-VIX-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0607890498736177,3.6885122856134056,0.0002290060262568946,HMM worse (significant),test,True
+E2-daily-HMM-EQ1-G3-vs-EWMA-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.05831343905478105,-2.090269097384806,0.03666580537695814,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G3-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.010698977166034719,0.9762036178035004,0.32903121035159816,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.015389201297821231,-0.9949859845629853,0.3198120403649775,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.019838786041401744,1.710558392330334,0.08725151209876404,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-VIX-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.10283939438846,6.07706579979114,1.355712746703767e-09,HMM worse (significant),test,True
+E2-daily-HMM-EQ1-G2-vs-EWMA-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.0017206276756483597,-0.03450289245328813,0.9724781084304193,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0672917885451674,1.5395358322978858,0.12376416752357865,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.041203610081311445,0.9287167780497884,0.35310009159519073,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.07643159742053444,1.6808683572540177,0.09287794436050766,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-VIX-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.15943220576759268,3.4870540701078605,0.0004943969262649337,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G6-vs-EWMA-h21,Q2 volatility forecasting,True,QLIKE difference (HMM - benchmark),-0.10920420421095126,-1.8045364751233295,0.07123378963439014,HMM better (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.04193859810014511,1.4991101546418593,0.13393589381554727,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.02334611721735767,0.7752012965836051,0.43827346901538294,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.04597356256439669,1.621681875862378,0.1049622008922991,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G6-vs-VIX-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.05490446651923098,1.5531314191185246,0.12048280454015592,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G4-vs-EWMA-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.058779362591948534,-0.9277996398990116,0.3535759469956787,HMM better (not significant),test,True
+E2-daily-HMM-CORE4-G4-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.09236343971914784,2.7122956126327344,0.006714806663015391,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0737709588363604,1.9886335664996386,0.046819971560008604,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.09639840418339943,2.7378587225436224,0.006215566025192454,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G4-vs-VIX-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.1053293081382337,2.667114845913514,0.007686028671685463,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-EWMA-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.016747900404855645,0.1827157669258668,0.855031702354326,HMM worse (not significant),test,True
+E2-daily-HMM-CORE4-G2-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.16789070271595202,3.6128707847770696,0.0003071126676531815,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.1492982218331646,2.785066263453194,0.005380673963583828,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.1719256671802036,3.185397780909108,0.0014583453678442544,HMM worse (significant),test,True
+E2-daily-HMM-CORE4-G2-vs-VIX-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.1808565711350379,2.679130706283607,0.007416141268159482,HMM worse (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-EWMA-h21,Q2 volatility forecasting,True,QLIKE difference (HMM - benchmark),-0.1574991719083317,-2.5156186025183604,0.01789066583197755,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G6-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.00635636959723532,-0.47652043669941496,0.6337336118017793,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G6-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.024948850480022766,-1.1400985102350978,0.2543238359513213,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G6-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.0023214051329837463,-0.15766660179708988,0.8747286795810655,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G6-vs-VIX-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.00660949882185054,0.20774545135498104,0.8354399003606773,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-EWMA-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.14070253355203796,-2.054662649868505,0.03998621588646643,HMM better (significant),test,True
+E2-daily-HMM-EQ1-G3-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.010440268759058418,1.3095291237114492,0.19044175117287265,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.00815221212372903,-0.3861389568669683,0.6994173987776565,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.014475233223309994,0.9028596435884394,0.3666629694493492,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G3-vs-VIX-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.023406137178144278,0.6147012522202874,0.5387922785788976,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-EWMA-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.11188545009386376,-1.4970174726730139,0.13447953012385247,HMM better (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.03925735221723262,1.342796439916913,0.17942559733644822,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.02066487133444516,0.6030406522575837,0.546520999697208,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.04329231668148419,1.2616143721911368,0.2071722601863136,HMM worse (not significant),test,True
+E2-daily-HMM-EQ1-G2-vs-VIX-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.05222322063631847,1.0540181678366718,0.2919478783197258,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G6-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.028632127843351767,-2.6605615538364464,0.00781674671750589,HMM better (significant),test,True
+E2-french-HMM-FF1-G6-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.015303710961642725,-1.9021936823502683,0.057182024402475946,HMM better (not significant),test,True
+E2-french-HMM-FF1-G6-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.3105968048366406,-18.57956137685556,1.8489389809612858e-75,HMM better (significant),test,True
+E2-french-HMM-FF1-G6-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.00657126046805354,0.9584988429277159,0.33784048858140625,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G2-vs-EWMA-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.06758195660523905,2.765172477882183,0.0057024207142692416,HMM worse (significant),test,True
+E2-french-HMM-FF1-G2-vs-HAR-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0809103734869481,3.533264869855944,0.00041279676289556014,HMM worse (significant),test,True
+E2-french-HMM-FF1-G2-vs-HAR-log-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.21438272038804976,-7.434314754894049,1.1608201678118867e-13,HMM better (significant),test,True
+E2-french-HMM-FF1-G2-vs-GARCH-h1,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.10278534491664436,4.358877934010227,1.3237987493176636e-05,HMM worse (significant),test,True
+E2-french-HMM-FF1-G6-vs-EWMA-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.031130082967262433,-2.5590412592623437,0.010514400259960394,HMM better (significant),test,True
+E2-french-HMM-FF1-G6-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.00898793998981039,-1.017516322399358,0.3089387074176674,HMM better (not significant),test,True
+E2-french-HMM-FF1-G6-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.011740997034505218,-1.6091581373030865,0.10762130853051441,HMM better (not significant),test,True
+E2-french-HMM-FF1-G6-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.008319570814352336,1.2508028770205202,0.21104306255567043,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G2-vs-EWMA-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.039173016700629,1.515346748524853,0.12972420753267216,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G2-vs-HAR-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.06131515967808104,2.6326147709004046,0.008489355082919314,HMM worse (significant),test,True
+E2-french-HMM-FF1-G2-vs-HAR-log-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.058562102633386216,2.5440350224332615,0.010976691800163117,HMM worse (significant),test,True
+E2-french-HMM-FF1-G2-vs-GARCH-h5,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.07862267048224376,3.207879829995233,0.001342453039520832,HMM worse (significant),test,True
+E2-french-HMM-FF1-G6-vs-EWMA-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.0573289639892176,-2.5945467079177313,0.009488925171602153,HMM better (significant),test,True
+E2-french-HMM-FF1-G6-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.0013579602356049122,0.08818575375472464,0.9297312564799072,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G6-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),1.997025682285516e-05,0.0017911995306042065,0.9985708751593743,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G6-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.012297875176633787,1.3074042044963874,0.19111319850756453,HMM worse (not significant),test,True
+E2-french-HMM-FF1-G2-vs-EWMA-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),-0.008802649042399965,-0.23879607217707086,0.8112698580527998,HMM better (not significant),test,True
+E2-french-HMM-FF1-G2-vs-HAR-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.04988427518242255,2.3024896063691416,0.021333228022603883,HMM worse (significant),test,True
+E2-french-HMM-FF1-G2-vs-HAR-log-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.048546285203640495,1.997913594971307,0.045759964030062106,HMM worse (significant),test,True
+E2-french-HMM-FF1-G2-vs-GARCH-h21,Q2 volatility forecasting,False,QLIKE difference (HMM - benchmark),0.060824190123451416,2.327200571155909,0.019979522508535925,HMM worse (significant),test,True
+E3-daily-CORE4-G6-R-RISK-vs-STATIC,Q3 regime-aware allocation,True,"net Sharpe difference (excess of cash, base costs)",0.07011627699073686,,0.5757121439280359,not supported,test,True
+E3-daily-CORE4-G6-R-RISK-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.03579767688337687,,0.28835582208895555,not supported,test,True
+E3-daily-CORE4-G6-R-RISK-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.04750032016176864,,0.2993503248375812,not supported,test,True
+E3-daily-CORE4-G6-R-RISK-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.10866743804195533,,0.25237381309345325,not supported,test,True
+E3-daily-CORE4-G6-R-VOLTGT-vs-STATIC,Q3 regime-aware allocation,True,"net Sharpe difference (excess of cash, base costs)",0.03669348391358129,,0.5757121439280359,not supported,test,True
+E3-daily-CORE4-G6-R-VOLTGT-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.0023748838062213062,,0.5027486256871564,not supported,test,True
+E3-daily-CORE4-G6-R-VOLTGT-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.014077527084613073,,0.40429785107446276,not supported,test,True
+E3-daily-CORE4-G6-R-VOLTGT-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.07524464496479977,,0.30634682658670664,not supported,test,True
+E3-daily-CORE4-G6-R-MV-vs-STATIC,Q3 regime-aware allocation,True,"net Sharpe difference (excess of cash, base costs)",-0.3936395236650311,,0.9780109945027486,not supported,test,True
+E3-daily-CORE4-G6-R-MV-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.42795812377239106,,0.9950024987506247,not supported,test,True
+E3-daily-CORE4-G6-R-MV-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.4162554804939993,,0.9740129935032483,not supported,test,True
+E3-daily-CORE4-G6-R-MV-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.3550883626138126,,0.9445277361319341,not supported,test,True
+E3-daily-CORE4-G4-R-RISK-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.08988529781645638,,0.12693653173413294,not supported,test,True
+E3-daily-CORE4-G4-R-RISK-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.05556669770909639,,0.20389805097451275,not supported,test,True
+E3-daily-CORE4-G4-R-RISK-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.06726934098748816,,0.272863568215892,not supported,test,True
+E3-daily-CORE4-G4-R-RISK-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.12843645886767485,,0.22688655672163918,not supported,test,True
+E3-daily-CORE4-G4-R-VOLTGT-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.027675255681885003,,0.24887556221889057,not supported,test,True
+E3-daily-CORE4-G4-R-VOLTGT-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.006643344425474984,,0.5612193903048476,not supported,test,True
+E3-daily-CORE4-G4-R-VOLTGT-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.005059298852916783,,0.4472763618190905,not supported,test,True
+E3-daily-CORE4-G4-R-VOLTGT-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.06622641673310348,,0.29985007496251875,not supported,test,True
+E3-daily-CORE4-G4-R-MV-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.60355987901143,,1.0,not supported,test,True
+E3-daily-CORE4-G4-R-MV-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.63787847911879,,1.0,not supported,test,True
+E3-daily-CORE4-G4-R-MV-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.6261758358403983,,0.9995002498750625,not supported,test,True
+E3-daily-CORE4-G4-R-MV-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.5650087179602116,,0.9945027486256871,not supported,test,True
+E3-daily-EQ1-G6-R-RISK-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.06384962513517367,,0.19990004997501248,not supported,test,True
+E3-daily-EQ1-G6-R-RISK-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.029531025027813684,,0.30334832583708143,not supported,test,True
+E3-daily-EQ1-G6-R-RISK-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.04123366830620545,,0.3503248375812094,not supported,test,True
+E3-daily-EQ1-G6-R-RISK-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.10240078618639215,,0.24537731134432783,not supported,test,True
+E3-daily-EQ1-G6-R-VOLTGT-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.04224154920990486,,0.24537731134432783,not supported,test,True
+E3-daily-EQ1-G6-R-VOLTGT-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.007922949102544874,,0.4197901049475262,not supported,test,True
+E3-daily-EQ1-G6-R-VOLTGT-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.01962559238093664,,0.3893053473263368,not supported,test,True
+E3-daily-EQ1-G6-R-VOLTGT-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.08079271026112333,,0.2898550724637681,not supported,test,True
+E3-daily-EQ1-G6-R-MV-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.436504275384259,,0.9780109945027486,not supported,test,True
+E3-daily-EQ1-G6-R-MV-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.470822875491619,,0.9970014992503748,not supported,test,True
+E3-daily-EQ1-G6-R-MV-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.45912023221322723,,0.9850074962518741,not supported,test,True
+E3-daily-EQ1-G6-R-MV-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.39795311433304054,,0.9400299850074962,not supported,test,True
+E3-daily-EQ1-G3-R-RISK-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.046788674839429945,,0.24087956021989004,not supported,test,True
+E3-daily-EQ1-G3-R-RISK-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.012470074732069958,,0.38580709645177413,not supported,test,True
+E3-daily-EQ1-G3-R-RISK-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.024172718010461725,,0.38580709645177413,not supported,test,True
+E3-daily-EQ1-G3-R-RISK-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.08533983589064842,,0.2888555722138931,not supported,test,True
+E3-daily-EQ1-G3-R-VOLTGT-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.026159992448040126,,0.29035482258870565,not supported,test,True
+E3-daily-EQ1-G3-R-VOLTGT-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.008158607659319861,,0.5837081459270365,not supported,test,True
+E3-daily-EQ1-G3-R-VOLTGT-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.003544035619071906,,0.4407796101949025,not supported,test,True
+E3-daily-EQ1-G3-R-VOLTGT-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.0647111534992586,,0.2978510744627686,not supported,test,True
+E3-daily-EQ1-G3-R-MV-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.743708951954536,,0.9985007496251874,not supported,test,True
+E3-daily-EQ1-G3-R-MV-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.778027552061896,,1.0,not supported,test,True
+E3-daily-EQ1-G3-R-MV-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.7663249087835042,,1.0,not supported,test,True
+E3-daily-EQ1-G3-R-MV-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.7051577909033175,,0.9955022488755623,not supported,test,True
+E3-french-FF1-G6-R-RISK-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.031923343479323796,,0.23338330834582707,not supported,test,True
+E3-french-FF1-G6-R-RISK-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.01760867343348682,,0.617191404297851,not supported,test,True
+E3-french-FF1-G6-R-RISK-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.03459316142367186,,0.2283858070964518,not supported,test,True
+E3-french-FF1-G6-R-RISK-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.0015251135228040447,,0.4942528735632184,not supported,test,True
+E3-french-FF1-G6-R-VOLTGT-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.0264625602770433,,0.32033983008495753,not supported,test,True
+E3-french-FF1-G6-R-VOLTGT-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.023069456635767316,,0.7831084457771115,not supported,test,True
+E3-french-FF1-G6-R-VOLTGT-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",0.029132378221391364,,0.30484757621189407,not supported,test,True
+E3-french-FF1-G6-R-VOLTGT-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.006985896725084539,,0.49825087456271866,not supported,test,True
+E3-french-FF1-G6-R-MV-vs-STATIC,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.06382728690408074,,0.6516741629185407,not supported,test,True
+E3-french-FF1-G6-R-MV-vs-VOLTGT,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.11335930381689135,,0.841079460269865,not supported,test,True
+E3-french-FF1-G6-R-MV-vs-BH,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.061157468959732675,,0.6241879060469765,not supported,test,True
+E3-french-FF1-G6-R-MV-vs-MOM,Q3 regime-aware allocation,False,"net Sharpe difference (excess of cash, base costs)",-0.09727574390620858,,0.7211394302848576,not supported,test,True
+E5-daily-CORE4-G6-anticipation,Q5 crisis timing,True,episodes where the real-time signal turned on by the peak,2,,,anticipated 2 of 4 episodes (not a majority),test,True
+E5-daily-EQ1-G6-anticipation,Q5 crisis timing,True,episodes where the real-time signal turned on by the peak,0,,,anticipated 0 of 4 episodes (not a majority),test,True
+E5-daily-CORE4-G4-anticipation,Q5 crisis timing,True,episodes where the real-time signal turned on by the peak,1,,,anticipated 1 of 4 episodes (not a majority),test,True
+E5-french-FF1-G6-anticipation,Q5 crisis timing,True,episodes where the real-time signal turned on by the peak,1,,,anticipated 1 of 8 episodes (not a majority),test,True
+E5-daily-CORE4-G6-auc-vs-rv21,Q5 crisis timing,False,"AUC(stress) - AUC(rv21), forward 10% drawdown in 63 days",-0.06977942692228412,,0.9440559440559441,no significant difference,test,True
+E5-daily-EQ1-G6-auc-vs-rv21,Q5 crisis timing,False,"AUC(stress) - AUC(rv21), forward 10% drawdown in 63 days",-0.028514240495807308,,0.8771228771228772,no significant difference,test,True
+E5-daily-CORE4-G4-auc-vs-rv21,Q5 crisis timing,False,"AUC(stress) - AUC(rv21), forward 10% drawdown in 63 days",-0.05710578464034688,,0.8971028971028971,no significant difference,test,True
+E5-french-FF1-G6-auc-vs-rv21,Q5 crisis timing,False,"AUC(stress) - AUC(rv21), forward 10% drawdown in 63 days",0.0049936488915518495,,0.2867132867132867,no significant difference,test,True

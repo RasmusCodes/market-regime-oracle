@@ -1,0 +1,100 @@
+/* Market Regime Oracle terminal. Uses the host site's tokens (--surface, --ink, --rule, --accent, --sans ...)
+   with fallbacks so it also works standalone. Series colours: the validated reference palette (fixed slot order),
+   stepped separately for dark mode; regime bands: a validated 4-step ordinal blue ramp. */
+
+.mro {
+  --mro-surface: var(--surface, #ffffff);
+  --mro-surface-2: var(--surface-2, #f3f1ea);
+  --mro-ink: var(--ink, #1a1a18);
+  --mro-ink-2: var(--ink-2, #2f2e2a);
+  --mro-muted: var(--muted, #6b6963);
+  --mro-rule: var(--rule, #e6e2d8);
+  --mro-rule-strong: var(--rule-strong, #d3cec1);
+  --mro-accent: var(--accent, #14594b);
+  --mro-accent-soft: var(--accent-soft, #e3efea);
+  --mro-sans: var(--sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --mro-mono: var(--mono, ui-monospace, Consolas, monospace);
+  --mro-grid: #e1e0d9; --mro-axis: #c3c2b7;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --band1: #86b6ef; --band2: #3987e5; --band3: #1c5cab; --band4: #0d366b;
+  --div-neg: #2a78d6; --div-mid: #f0efec; --div-pos: #e34948;
+  --seq0: #f0efec; --seq1: #b7d3f6; --seq2: #5598e7; --seq3: #1c5cab; --seq4: #0d366b;
+  --good: #006300; --bad: #b42318;
+  font: 400 14px/1.45 var(--mro-sans);
+  color: var(--mro-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .mro {
+    --mro-grid: #2c2c2a; --mro-axis: #383835;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767;
+    --band1: #184f95; --band2: #2a78d6; --band3: #6da7ec; --band4: #cde2fb;
+    --div-neg: #3987e5; --div-mid: #383835; --div-pos: #e66767;
+    --seq0: #383835; --seq1: #184f95; --seq2: #2a78d6; --seq3: #6da7ec; --seq4: #cde2fb;
+    --good: #0ca30c; --bad: #f47b6e;
+  }
+}
+:root[data-theme="dark"] .mro {
+  --mro-grid: #2c2c2a; --mro-axis: #383835;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767;
+  --band1: #184f95; --band2: #2a78d6; --band3: #6da7ec; --band4: #cde2fb;
+  --div-neg: #3987e5; --div-mid: #383835; --div-pos: #e66767;
+  --seq0: #383835; --seq1: #184f95; --seq2: #2a78d6; --seq3: #6da7ec; --seq4: #cde2fb;
+  --good: #0ca30c; --bad: #f47b6e;
+}
+
+.mro * { box-sizing: border-box; }
+.mro .mro-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
+  border-bottom: 1px solid var(--mro-rule); padding: 0 0 8px; margin: 0 0 10px; }
+.mro .mro-title { font-weight: 650; font-size: 15px; color: var(--mro-ink); letter-spacing: .01em; }
+.mro .mro-asof { color: var(--mro-muted); font-size: 12.5px; }
+.mro .mro-tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 14px; border-bottom: 1px solid var(--mro-rule); }
+.mro .mro-tabs button { appearance: none; border: 0; background: none; padding: 7px 11px; font: inherit; font-size: 13.5px;
+  color: var(--mro-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.mro .mro-tabs button[aria-selected="true"] { color: var(--mro-ink); border-bottom-color: var(--mro-accent); font-weight: 600; }
+.mro .mro-tabs button:focus-visible, .mro button:focus-visible, .mro select:focus-visible, .mro input:focus-visible {
+  outline: 2px solid var(--mro-accent); outline-offset: 2px; }
+.mro .panel[hidden] { display: none; }
+.mro .grid { display: grid; gap: 14px; }
+.mro .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mro .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mro .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .mro .g2, .mro .g3 { grid-template-columns: minmax(0, 1fr); } .mro .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mro .card { background: var(--mro-surface); border: 1px solid var(--mro-rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.mro .card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 650; color: var(--mro-ink); }
+.mro .card p { margin: 4px 0; }
+.mro .note { color: var(--mro-muted); font-size: 12.5px; }
+.mro .hero { font-size: 34px; font-weight: 650; color: var(--mro-ink); line-height: 1.1; font-variant-numeric: normal; }
+.mro .tile .lab { color: var(--mro-muted); font-size: 12px; }
+.mro .tile .val { font-size: 20px; font-weight: 650; color: var(--mro-ink); font-variant-numeric: normal; }
+.mro .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 0 0 12px; }
+.mro .controls label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mro-ink-2); }
+.mro select, .mro input[type="number"] { font: inherit; font-size: 13px; color: var(--mro-ink); background: var(--mro-surface);
+  border: 1px solid var(--mro-rule-strong); border-radius: 6px; padding: 3px 6px; }
+.mro input[type="range"] { accent-color: var(--mro-accent); width: 150px; }
+.mro button.btn { font: inherit; font-size: 13px; padding: 4px 11px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--mro-rule-strong); background: var(--mro-surface); color: var(--mro-ink); }
+.mro button.btn.primary { background: var(--mro-accent); border-color: var(--mro-accent); color: var(--accent-ink, #f6f3ea); }
+.mro .chart { width: 100%; height: 300px; }
+.mro .chart.tall { height: 380px; }
+.mro .chart.short { height: 220px; }
+.mro table.t { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+.mro table.t th { text-align: left; font-weight: 600; color: var(--mro-muted); border-bottom: 1px solid var(--mro-rule-strong); padding: 4px 6px; }
+.mro table.t td { border-bottom: 1px solid var(--mro-rule); padding: 4px 6px; vertical-align: top; }
+.mro table.t td.n, .mro table.t th.n { text-align: right; }
+.mro .tablewrap { overflow-x: auto; }
+.mro .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.mro .pill { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--mro-rule-strong); color: var(--mro-ink-2); }
+.mro .pill.yes::before { content: "\2713  "; color: var(--good); font-weight: 700; }
+.mro .pill.no::before { content: "\2715  "; color: var(--bad); font-weight: 700; }
+.mro .verdict { font-weight: 600; color: var(--mro-ink); }
+.mro details summary { cursor: pointer; color: var(--mro-ink-2); font-size: 13px; }
+.mro .math { font-family: var(--mro-mono); font-size: 12.5px; color: var(--mro-ink-2); background: var(--mro-surface-2);
+  border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: pre; }
+.mro .loading { color: var(--mro-muted); padding: 30px 0; }
+.mro .bars { display: grid; gap: 6px; }
+.mro .bar { display: grid; grid-template-columns: minmax(120px, 1.4fr) minmax(0, 2fr) 54px; gap: 8px; align-items: center; font-size: 12.8px; }
+.mro .bar .track { height: 10px; background: var(--mro-surface-2); border-radius: 4px; overflow: hidden; }
+.mro .bar .fill { height: 100%; border-radius: 4px; }
+.mro .bar .v { text-align: right; }
+.mro .kbd { font-family: var(--mro-mono); font-size: 12px; }

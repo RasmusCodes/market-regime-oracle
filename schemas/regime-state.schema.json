@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RasmusCodes/market-regime-oracle/schemas/regime-state.schema.json",
+  "title": "regime-oracle.regime-state/1",
+  "description": "Latest regime probabilities for each exported model (results/exports/regime_state_latest.json, GET /v1/regime/current).",
+  "type": "object",
+  "required": ["schema", "generated_at", "package_version", "model_version", "experiment_id", "main_spec", "as_of", "states", "data_provenance"],
+  "properties": {
+    "schema": {"const": "regime-oracle.regime-state/1"},
+    "generated_at": {"type": "string", "description": "UTC ISO-8601 time the file was written"},
+    "package_version": {"type": "string"},
+    "model_version": {"type": "string"},
+    "code_commit": {"type": ["string", "null"]},
+    "repository": {"type": "string"},
+    "experiment_id": {"type": "string"},
+    "main_spec": {"type": "string", "description": "pre-registered primary model id, e.g. CORE4-G6"},
+    "as_of": {"type": "string", "description": "last trading day in the data (YYYY-MM-DD)"},
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["spec_id", "as_of", "n_states", "probabilities", "stress_probability", "forecast_state_probabilities", "transmat"],
+        "properties": {
+          "spec_id": {"type": "string"},
+          "as_of": {"type": "string"},
+          "n_states": {"type": "integer", "minimum": 1},
+          "kind": {"type": "string"},
+          "probabilities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["state", "probability", "equity_vol_ann_pct", "is_stress"],
+              "properties": {
+                "state": {"type": "integer"},
+                "label": {"type": ["string", "null"]},
+                "probability": {"type": "number", "minimum": 0, "maximum": 1},
+                "equity_vol_ann_pct": {"type": "number"},
+                "equity_mean_ann_pct": {"type": "number"},
+                "expected_duration_days": {"type": "number"},
+                "is_stress": {"type": "boolean"}
+              }
+            }
+          },
+          "stress_probability": {"type": "number", "minimum": 0, "maximum": 1},
+          "forecast_state_probabilities": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "number"}}},
+          "transmat": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+          "inputs_missing_on_last_day": {"type": "array", "items": {"type": "string"}},
+          "realtime_walkforward_last": {"type": ["object", "null"]}
+        }
+      }
+    },
+    "data_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["series", "source", "license", "fetched_at", "sha256"],
+        "properties": {
+          "series": {"type": "string"}, "source": {"type": "string"}, "symbol": {"type": "string"},
+          "license": {"enum": ["open", "vendor", "research"]}, "availability_rule": {"type": ["string", "null"]},
+          "first": {"type": ["string", "null"]}, "last": {"type": ["string", "null"]},
+          "fetched_at": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "name": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "disclaimer": {"type": "string"}
+  }
+}

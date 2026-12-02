@@ -29,6 +29,15 @@ try:  # pragma: no cover - optional dependency
 except ImportError:  # pragma: no cover
     FastAPI = None
 
+if FastAPI is not None:
+    class FilterRequest(BaseModel):
+        """Body of POST /v1/filter (module level so FastAPI can resolve the annotation)."""
+        spec_id: str = Field(..., description="e.g. CORE4-G6 (see /v1/meta)")
+        observations: list[list[float | None]] = Field(..., description="rows of model inputs in feature-set units; "
+                                                       "null marks a missing input (marginalised out)")
+        prior: list[float] | None = Field(None, description="state probabilities before the first row (default: the "
+                                                            "stationary distribution of the fitted chain)")
+
 EXPORTS = project_root() / "results" / "exports"
 
 
@@ -48,14 +57,6 @@ def create_app(exports_dir: Path | None = None):
         EXPORTS = Path(exports_dir)
     app = FastAPI(title="Market Regime Oracle API", version="1.0.0",
                   description="Hidden-regime probabilities, experiments and online filtering. Not investment advice.")
-
-    class FilterRequest(BaseModel):
-        spec_id: str = Field(..., description="e.g. CORE4-G6 (see /v1/meta)")
-        observations: list[list[float | None]] = Field(..., description="rows of model inputs in feature-set units; "
-                                                       "null marks a missing input (marginalised out)")
-        prior: list[float] | None = Field(None, description="state probabilities before the first row; default: "
-                                                            "the model's last filtered state is not stored, so the "
-                                                            "stationary distribution is used")
 
     @app.get("/health")
     def health():

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RasmusCodes/market-regime-oracle/schemas/experiments.schema.json",
+  "title": "regime-oracle.experiments/1",
+  "description": "One row per pre-registered test with its verdict (results/exports/experiments.json and .csv, GET /v1/experiments).",
+  "type": "object",
+  "required": ["schema", "generated_at", "model_version", "phase", "preregistration", "rows"],
+  "properties": {
+    "schema": {"const": "regime-oracle.experiments/1"},
+    "generated_at": {"type": "string"},
+    "package_version": {"type": "string"},
+    "model_version": {"type": "string"},
+    "code_commit": {"type": ["string", "null"]},
+    "repository": {"type": "string"},
+    "phase": {"enum": ["dev", "final"]},
+    "preregistration": {"type": "string"},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["experiment_id", "question", "primary", "metric", "estimate", "verdict", "period", "oos"],
+        "properties": {
+          "experiment_id": {"type": "string"},
+          "question": {"type": "string"},
+          "primary": {"type": "boolean", "description": "part of a pre-registered primary family (p-values Holm-adjusted)"},
+          "metric": {"type": "string"},
+          "estimate": {"type": ["number", "null"]},
+          "t_stat": {"type": ["number", "null"]},
+          "p_value": {"type": ["number", "null"]},
+          "verdict": {"type": "string"},
+          "period": {"type": "string"},
+          "oos": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

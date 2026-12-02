@@ -1,0 +1,163 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "market-regime-oracle",
+ "experiment": {
+  "name": "E1_persistence",
+  "family": "market-regime-oracle/E1",
+  "model": "hmm",
+  "model_version": "regime-oracle-1.0.0",
+  "tags": [
+   "regimes",
+   "hmm",
+   "pre-registered"
+  ],
+  "hypothesis": {
+   "title": "E1_persistence",
+   "statement": "see docs/PREREGISTRATION.md",
+   "registered_at_claimed": "commit of docs/PREREGISTRATION.md",
+   "register": false
+  }
+ },
+ "code": {
+  "repo": "https://github.com/RasmusCodes/market-regime-oracle",
+  "language": "python",
+  "commit": "6224a56c23d7a819a42627da50b2f052ecfbc7db",
+  "entry_point": "regime_oracle.research.run",
+  "command": [
+   "python",
+   "-m",
+   "regime_oracle.research.run",
+   "--phase",
+   "final",
+   "--only",
+   "E1"
+  ]
+ },
+ "params": {
+  "periods": {
+   "daily": {
+    "fit_end": "2012-12-31",
+    "eval_start": "2013-01-01",
+    "eval_end": "2099-12-31"
+   },
+   "french": {
+    "fit_end": "1994-12-31",
+    "eval_start": "1995-01-01",
+    "eval_end": "2099-12-31"
+   }
+  },
+  "stress_vol_ann": 25.0
+ },
+ "seed": 0,
+ "periods": {
+  "train": [
+   "1993-02-01",
+   "2012-12-31"
+  ],
+  "test": [
+   "2013-01-01",
+   "2026-11-25"
+  ]
+ },
+ "periods_per_year": 252,
+ "data": [
+  {
+   "dataset": "SPY",
+   "role": "input",
+   "sha256": "e144cb70168ec5df02bb3108c128ed47e96dec7c175e2e71a51f3b59594c9d64",
+   "source": "yahoo",
+   "license": "vendor",
+   "licensed": true,
+   "knowledge_time": "2026-11-27T14:49:19+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "VIX",
+   "role": "input",
+   "sha256": "7cba2816bfd072866801029379c2cae96b2b7d13dadbec50e59364edd199bfc9",
+   "source": "fred",
+   "license": "vendor",
+   "licensed": true,
+   "knowledge_time": "2026-11-27T14:47:26+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "UST10Y",
+   "role": "input",
+   "sha256": "5e30a8adcf45d4f52d52fd512807995a93b36412fd8d15bbcda7524af395b517",
+   "source": "fred",
+   "license": "open",
+   "licensed": false,
+   "knowledge_time": "2026-11-27T14:47:32+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "BAA10Y",
+   "role": "input",
+   "sha256": "360e921537b009a9a8c982caf77c35eb5ab4fb539125867567e50fa149c3985a",
+   "source": "fred",
+   "license": "vendor",
+   "licensed": true,
+   "knowledge_time": "2026-11-27T14:47:38+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "FF_MKT",
+   "role": "input",
+   "sha256": "8fa2bf32870d9773f928f73ee481d7106514264032631f5920ef503afd7d4e44",
+   "source": "french",
+   "license": "research",
+   "licensed": true,
+   "knowledge_time": "2026-11-27T14:47:53+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "FF_RF",
+   "role": "input",
+   "sha256": "8fa2bf32870d9773f928f73ee481d7106514264032631f5920ef503afd7d4e44",
+   "source": "french",
+   "license": "research",
+   "licensed": true,
+   "knowledge_time": "2026-11-27T14:47:53+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "IEF",
+   "role": "input",
+   "sha256": "f67d01b8530dbdd794e92045bf805e394aaec4253e13f2a7c3be87b05881296c",
+   "source": "yahoo",
+   "license": "vendor",
+   "licensed": true,
+   "knowledge_time": "2026-11-27T14:50:14+00:00",
+   "kind": "raw download"
+  },
+  {
+   "dataset": "TBILL3M",
+   "role": "input",
+   "sha256": "56e1b99582f6a64e346aeca6551769bedc4f9d00d912201fc601916e89d9d5bf",
+   "source": "fred",
+   "license": "open",
+   "licensed": false,
+   "knowledge_time": "2026-11-27T14:47:36+00:00",
+   "kind": "raw download"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "n_rows": 198.0
+  },
+  "meta": {
+   "result_file": "results/final/E1_persistence.json"
+  }
+ },
+ "artifacts": [
+  {
+   "name": "E1_persistence",
+   "path": "../final/E1_persistence.json",
+   "sha256": "337cb9a36c1b0d195c4c7c70f716fc8c8a419adfa8b7a22c88966528fc5a571b",
+   "kind": "result"
+  }
+ ],
+ "started_at": "2026-12-01T15:29:08+00:00",
+ "finished_at": "2026-12-01T15:29:08+00:00"
+}

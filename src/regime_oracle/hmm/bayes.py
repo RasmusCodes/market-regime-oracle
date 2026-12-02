@@ -134,7 +134,11 @@ class BayesianGaussianHMM:
 
     def __init__(self, n_states: int, prior: GaussianHMMPrior | None = None, n_iter: int = 3000, burn: int = 1000,
                  thin: int = 2, n_chains: int = 4, order_feature: int = 0, random_state=None,
-                 keep_state_probs: bool = True):
+                 keep_state_probs: bool = True, relabel: str = "variance"):
+        """``relabel``: "variance" sorts states by the variance of ``order_feature`` after every sweep (an
+        identifiability constraint); "pivot" permutes them to best match the EM solution (Hungarian assignment on
+        standardised means and log variances; Marin, Mengersen and Robert 2005), which also separates regimes with
+        similar volatility."""
         self.K = int(n_states)
         self.prior = prior
         self.n_iter, self.burn, self.thin = int(n_iter), int(burn), int(thin)
@@ -142,6 +146,10 @@ class BayesianGaussianHMM:
         self.order_feature = int(order_feature)
         self.random_state = random_state
         self.keep_state_probs = keep_state_probs
+        if relabel not in ("variance", "pivot"):
+            raise ValueError("relabel must be 'variance' or 'pivot'")
+        self.relabel = relabel
+        self._pivot = None
         self.draws: dict | None = None
 
     # ---------------------------------------------------------------------------------------------- one sweep
@@ -172,8 +180,17 @@ class BayesianGaussianHMM:
             means[k] = rng.multivariate_normal(mn, Vn)
             D = xk - means[k]
             covs[k] = sample_invwishart(pr.nu0 + nk, pr.S0 + D.T @ D, rng)
-        # identifiability: order states by the variance of the chosen feature
-        perm = np.argsort(covs[:, self.order_feature, self.order_feature], kind="stable")
+        # identifiability: order states by the variance of the chosen feature, or match them to the EM pivot
+        if self.relabel == "pivot" and self._pivot is not None:
+            from scipy.optimize import linear_sum_assignment
+            pm, plv, scale = self._pivot
+            lv = np.log(np.maximum(np.diagonal(covs, axis1=1, axis2=2), 1e-300))
+            cost = (((means[:, None, :] - pm[None, :, :]) / scale) ** 2).sum(axis=2) + ((lv[:, None, :] - plv[None, :, :]) ** 2).sum(axis=2)
+            rows, cols = linear_sum_assignment(cost)          # draw state rows[i] plays pivot state cols[i]
+            perm = np.empty(K, int)
+            perm[cols] = rows
+        else:
+            perm = np.argsort(covs[:, self.order_feature, self.order_feature], kind="stable")
         if np.any(perm != np.arange(K)):
             inv = np.empty(K, int)
             inv[perm] = np.arange(K)
@@ -202,6 +219,8 @@ class BayesianGaussianHMM:
         rng = np.random.default_rng(self.random_state)
         em = HiddenMarkovModel(GaussianEmission(self.K, d, "full"), n_init=3, random_state=rng.integers(1 << 31),
                                order_by=(self.order_feature, "var")).fit(X)
+        pm, pc = em.emission.moments()
+        self._pivot = (pm, np.log(np.maximum(np.diagonal(pc, axis1=1, axis2=2), 1e-300)), X.std(axis=0) / np.sqrt(len(X)) * 10)
         keep = list(range(self.burn, self.n_iter, self.thin))
         S = len(keep)
         out = {"A": np.empty((self.n_chains, S, self.K, self.K)), "pi": np.empty((self.n_chains, S, self.K)),

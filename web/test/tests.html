@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Engine parity checks</title>
+<style>body{font:14px system-ui,sans-serif;margin:24px}td,th{padding:2px 10px;text-align:left}.bad{color:#b42318}</style></head>
+<body>
+<h1>Browser engine vs Python</h1>
+<p id="summary">running...</p>
+<table id="t"><thead><tr><th>check</th><th>result</th><th>max |diff|</th><th>tolerance</th></tr></thead><tbody></tbody></table>
+<script type="module">
+import { runChecks } from "./checks.js";
+const G = await (await fetch("golden.json")).json();
+const res = runChecks(G);
+const tb = document.querySelector("#t tbody");
+for (const r of res) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${r.name}</td><td class="${r.ok ? "" : "bad"}">${r.ok ? "ok" : "FAIL"}</td><td>${r.maxAbsDiff.toExponential(2)}</td><td>${r.tol}</td>`;
+  tb.appendChild(tr);
+}
+const n = res.filter((r) => r.ok).length;
+document.getElementById("summary").textContent = `${n}/${res.length} checks pass`;
+document.body.dataset.result = n === res.length ? "pass" : "fail";
+</script>
+</body>
+</html>
