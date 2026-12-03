@@ -1,8 +1,8 @@
 // Market Regime Oracle - research terminal (vanilla ES module; Plotly for charts; no build step).
-import * as H from "./hmm.js?v=20261201d";
-import { BANDS, bandOf, baseLayout, fmt, fmtPct, live, plot, theme, watchTheme } from "./charts.js?v=20261201d";
+import * as H from "./hmm.js?v=20261202a";
+import { BANDS, bandOf, baseLayout, fmt, fmtPct, live, plot, theme, watchTheme } from "./charts.js?v=20261202a";
 
-const VERSION = "20261201d";
+const VERSION = "20261202a";
 const STRATS = ["BH", "STATIC", "VOLTGT", "MOM", "R-RISK", "R-VOLTGT", "R-MV"];        // fixed colour slots 1..7
 const STRAT_INFO = {
   BH: "Buy and hold 100% equity", STATIC: "Static 60/40 (equity/bonds; long history: 60% market, 40% cash)",
@@ -291,7 +291,7 @@ function buildReplay(el) {
   el.innerHTML = `
     <div class="controls">
       <label>Model <select id="rp-spec">${ids.map((s) => `<option value="${s}">${esc(specLabel(s))}</option>`).join("")}</select></label>
-      <label>Date <input id="rp-d" type="range" min="0" value="0" style="width:260px"><span id="rp-dv" class="kbd"></span></label>
+      <label>Date <input id="rp-d" class="wide" type="range" min="0" value="0"><span id="rp-dv" class="kbd"></span></label>
       <button class="btn primary" id="rp-play">Play</button>
     </div>
     <div class="card"><h3>What the model knew then vs what it says with hindsight</h3><div id="rp-chart" class="chart tall"></div>

@@ -71,7 +71,10 @@
 .mro .controls label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mro-ink-2); }
 .mro select, .mro input[type="number"] { font: inherit; font-size: 13px; color: var(--mro-ink); background: var(--mro-surface);
   border: 1px solid var(--mro-rule-strong); border-radius: 6px; padding: 3px 6px; }
-.mro input[type="range"] { accent-color: var(--mro-accent); width: 150px; }
+.mro input[type="range"] { accent-color: var(--mro-accent); width: min(150px, 40vw); }
+.mro input[type="range"].wide { width: min(260px, 52vw); }
+.mro select { max-width: 100%; }
+.mro .controls label { flex-wrap: wrap; max-width: 100%; }
 .mro button.btn { font: inherit; font-size: 13px; padding: 4px 11px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--mro-rule-strong); background: var(--mro-surface); color: var(--mro-ink); }
 .mro button.btn.primary { background: var(--mro-accent); border-color: var(--mro-accent); color: var(--accent-ink, #f6f3ea); }
