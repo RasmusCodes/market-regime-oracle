@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "regime-oracle"
 version = "1.0.0"
 description = "Market Regime Oracle: Markov chains, hidden Markov models and Bayesian regime inference implemented from scratch, with point-in-time market data, pre-registered experiments and a research terminal"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "RasmusCodes" }]
 requires-python = ">=3.11"
 dependencies = [
