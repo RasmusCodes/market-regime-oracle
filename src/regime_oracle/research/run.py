@@ -22,7 +22,7 @@ from .. import MODEL_VERSION, __version__
 from ..data import DataStore, feature_matrix
 from ..data.store import project_root
 from . import crisis, portfolio, stability, stats, volforecast
-from .specs import SPLITS, STRESS_VOL_ANN, get_spec
+from .specs import REGISTERED_END, SPLITS, STRESS_VOL_ANN, get_spec
 from .walkforward import run_walkforward, variance_forecast
 
 PHASES = {
@@ -63,8 +63,9 @@ class Ctx:
         self.out.mkdir(parents=True, exist_ok=True)
         self.cache = self.root / "results" / "cache"
         self.store = DataStore()
-        self.daily = self.store.load_processed("panel_daily")
-        self.french = self.store.load_processed("panel_french")
+        # the registered samples end at REGISTERED_END even if the data store holds later rows
+        self.daily = self.store.load_processed("panel_daily").loc[:REGISTERED_END["daily"]]
+        self.french = self.store.load_processed("panel_french").loc[:REGISTERED_END["french"]]
         self.log = log
         self.selected, self.robust = self._load_selected()
 

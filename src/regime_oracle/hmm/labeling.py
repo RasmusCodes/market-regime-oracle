@@ -10,23 +10,33 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-__all__ = ["profile_regimes", "label_regimes", "LABEL_RULES"]
+__all__ = ["profile_regimes", "label_regimes", "LABEL_RULES", "VOL_BANDS"]
 
 ANN = 252.0
 
+# Volatility tiers (annualised equity volatility, %). The stress tiers start at the pre-registered stress threshold
+# (research.specs.STRESS_VOL_ANN = 25%), so a name that sounds like stress always belongs to a state that counts in
+# the stress probability. (Revised 2026-12-07: the first table used 20% and 30% cut-offs, so a 23%-volatility state
+# could be called "Credit stress" while contributing nothing to the stress probability.)
+VOL_BANDS = {"calm": 13.0, "elevated": 21.0, "stress": 25.0, "crisis": 40.0}
+SHORT_SPELL_DAYS = 3.0      # expected stay below this: the name says "(N-day spells)"
+
 LABEL_RULES = [
-    ("Liquidity crisis", "equity vol >= 30% and mean < 0 and credit spreads widening > 100 bp/yr"),
-    ("Crash / risk-off", "equity vol >= 30% and mean < 0"),
-    ("Volatile recovery", "equity vol >= 30% and mean >= 0"),
-    ("Credit stress", "equity vol 20-30%, mean < 0, credit spreads widening"),
-    ("Risk-off", "equity vol 20-30%, mean < 0"),
-    ("Recovery", "equity vol 20-30%, mean >= 0, credit spreads tightening"),
-    ("High-volatility expansion", "equity vol 20-30%, mean >= 0"),
-    ("Inflation / rates shock", "equity vol 13-20%, 10y yield rising > 50 bp/yr, stocks fall when yields rise"),
-    ("Momentum-driven rally", "equity vol 13-20%, mean > 15%/yr"),
-    ("Normal / transitional", "equity vol 13-20%"),
-    ("Low-volatility expansion", "equity vol < 13% and mean >= 0"),
-    ("Quiet drift lower", "equity vol < 13% and mean < 0"),
+    ("Liquidity crisis", "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"),
+    ("Crash / risk-off", "equity vol >= 40%, mean < 0"),
+    ("Volatile rebound", "equity vol >= 40%, mean >= 0"),
+    ("Credit stress", "equity vol 25-40%, mean < 0, credit spreads widening"),
+    ("Risk-off", "equity vol 25-40%, mean < 0"),
+    ("Volatile recovery", "equity vol 25-40%, mean >= 0"),
+    ("Recovery", "equity vol 21-25%, mean >= 0, credit spreads tightening"),
+    ("Choppy advance", "equity vol 21-25%, mean >= 0"),
+    ("Choppy, credit widening", "equity vol 21-25%, mean < 0, credit spreads widening"),
+    ("Choppy decline", "equity vol 21-25%, mean < 0"),
+    ("Inflation / rates shock", "equity vol 13-21%, 10y yield rising > 50 bp/yr, stocks fall when yields rise"),
+    ("Momentum-driven rally", "equity vol 13-21%, mean > 15%/yr"),
+    ("Normal / transitional", "equity vol 13-21%"),
+    ("Low-volatility expansion", "equity vol < 13%, mean >= 0"),
+    ("Quiet drift lower", "equity vol < 13%, mean < 0"),
 ]
 
 
@@ -86,44 +96,53 @@ def profile_regimes(prob, descriptors: pd.DataFrame, transmat=None, units: dict 
     return out
 
 
+def _base_name(p: dict) -> str:
+    vol = p.get("equity_vol_ann", np.nan)
+    mu = p.get("equity_mean_ann", np.nan)
+    cred = p.get("credit_mean_ann", 0.0)
+    y10 = p.get("y10_mean_ann", 0.0)
+    c_eq_y = p.get("corr_equity_y10", np.nan)
+    cred = 0.0 if not np.isfinite(cred) else cred
+    y10 = 0.0 if not np.isfinite(y10) else y10
+    b = VOL_BANDS
+    if vol >= b["crisis"]:
+        return ("Liquidity crisis" if cred > 100 else "Crash / risk-off") if mu < 0 else "Volatile rebound"
+    if vol >= b["stress"]:
+        return ("Credit stress" if cred > 0 else "Risk-off") if mu < 0 else "Volatile recovery"
+    if vol >= b["elevated"]:
+        if mu >= 0:
+            return "Recovery" if cred < 0 else "Choppy advance"
+        return "Choppy, credit widening" if cred > 0 else "Choppy decline"
+    if vol >= b["calm"]:
+        if y10 > 50 and np.isfinite(c_eq_y) and c_eq_y < 0:
+            return "Inflation / rates shock"
+        return "Momentum-driven rally" if mu > 15 else "Normal / transitional"
+    return "Low-volatility expansion" if mu >= 0 else "Quiet drift lower"
+
+
 def label_regimes(profiles: list[dict]) -> list[dict]:
-    """Apply :data:`LABEL_RULES` (first match wins) and de-duplicate names with ordinal suffixes."""
-    names = []
-    for p in profiles:
-        vol = p.get("equity_vol_ann", np.nan)
-        mu = p.get("equity_mean_ann", np.nan)
-        cred = p.get("credit_mean_ann", 0.0)
-        y10 = p.get("y10_mean_ann", 0.0)
-        c_eq_y = p.get("corr_equity_y10", np.nan)
-        cred = 0.0 if not np.isfinite(cred) else cred
-        y10 = 0.0 if not np.isfinite(y10) else y10
-        if vol >= 30:
-            name = ("Liquidity crisis" if (mu < 0 and cred > 100) else "Crash / risk-off") if mu < 0 else "Volatile recovery"
-        elif vol >= 20:
-            if mu < 0:
-                name = "Credit stress" if cred > 0 else "Risk-off"
-            else:
-                name = "Recovery" if cred < 0 else "High-volatility expansion"
-        elif vol >= 13:
-            if y10 > 50 and np.isfinite(c_eq_y) and c_eq_y < 0:
-                name = "Inflation / rates shock"
-            elif mu > 15:
-                name = "Momentum-driven rally"
-            else:
-                name = "Normal / transitional"
-        else:
-            name = "Low-volatility expansion" if mu >= 0 else "Quiet drift lower"
-        names.append(name)
-    counts: dict = {}
-    for n in names:
-        counts[n] = counts.get(n, 0) + 1
-    seen: dict = {}
-    out = []
+    """Apply :data:`LABEL_RULES` (first match wins). When two states get the same name, each name carries its
+    state's annualised equity volatility, e.g. "Normal / transitional (18% vol)" and "(19% vol)"; one decimal is
+    used if the rounded values tie, the state number as a last resort. States with an expected stay under
+    :data:`SHORT_SPELL_DAYS` days are marked "(N-day spells)"."""
+    names = [_base_name(p) for p in profiles]
+    vols = [p.get("equity_vol_ann", np.nan) for p in profiles]
+    labels = list(names)
+    for fmt in ("{:.0f}", "{:.1f}"):
+        dup = {n for n in names if names.count(n) > 1}
+        for i, n in enumerate(names):
+            if n in dup and np.isfinite(vols[i]):
+                labels[i] = f"{n} ({fmt.format(vols[i])}% vol)"
+        if len(set(labels)) == len(labels):
+            break
+    if len(set(labels)) < len(labels):
+        labels = [f"{l} [S{p['state']}]" if labels.count(l) > 1 else l for l, p in zip(labels, profiles)]
+    # states the chain leaves almost at once are mixture components for unusual days, not lasting regimes
+    for i, p in enumerate(profiles):
+        dur = p.get("expected_duration_days", np.inf)
+        if dur is not None and np.isfinite(dur) and dur < SHORT_SPELL_DAYS:
+            tag = f"{max(1, int(round(dur)))}-day spells"
+            labels[i] = labels[i][:-1] + f", {tag})" if labels[i].endswith(")") else f"{labels[i]} ({tag})"
     rules = dict(LABEL_RULES)
-    for p, n in zip(profiles, names):
-        label = n
-        if counts[n] > 1:
-            seen[n] = seen.get(n, 0) + 1
-            label = f"{n} ({seen[n]})"
-        out.append({"state": p["state"], "label": label, "base_label": n, "rule": rules.get(n, "")})
-    return out
+    return [{"state": p["state"], "label": l, "base_label": n, "rule": rules.get(n, "")}
+            for p, l, n in zip(profiles, labels, names)]

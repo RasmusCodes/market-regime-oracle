@@ -11,7 +11,7 @@ import pandas as pd
 
 from ..hmm import (AutoregressiveEmission, GaussianEmission, GaussianMixtureEmission, HiddenMarkovModel, lag_matrix)
 
-__all__ = ["ModelSpec", "SPLITS", "STRESS_VOL_ANN", "split_of", "SPEC_LIBRARY", "get_spec"]
+__all__ = ["ModelSpec", "SPLITS", "REGISTERED_END", "STRESS_VOL_ANN", "split_of", "SPEC_LIBRARY", "get_spec"]
 
 # chronological splits: train (estimation + development), validation (development), test (sealed until the
 # pre-registration was committed)
@@ -21,6 +21,11 @@ SPLITS = {
     "french": {"train": ("1926-07-01", "1969-12-31"), "validation": ("1970-01-01", "1994-12-31"),
                "test": ("1995-01-01", "2099-12-31")},
 }
+
+# Last observation of the registered test samples (the data snapshot fetched on 2026-11-27). The experiment runner
+# never sees later rows, so re-fetching data cannot move a registered number; readings after these dates come from
+# regime_oracle.live, which continues the same walk-forward protocol on a separate data store.
+REGISTERED_END = {"daily": "2026-11-25", "french": "2026-09-30"}
 
 STRESS_VOL_ANN = 25.0       # a regime is "stress" if its annualised equity volatility is at least 25%
 # (fixed during development: 20% sat on top of a "normal" regime's volatility in the 2012 CORE4 fit, 20.0%)

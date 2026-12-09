@@ -3,6 +3,11 @@ name: tests
 on:
   push:
     branches: [main]
+    # the daily live-reading commit (regime_oracle.live.commit_and_push) touches only these files
+    paths-ignore:
+      - "results/live/**"
+      - "results/exports/regime_state_latest.json"
+      - "web/data/live.json"
   pull_request:
 
 jobs:

@@ -1,6 +1,6 @@
 // Market Regime Oracle - research terminal (vanilla ES module; Plotly for charts; no build step).
-import * as H from "./hmm.js?v=20261202a";
-import { BANDS, bandOf, baseLayout, fmt, fmtPct, live, plot, theme, watchTheme } from "./charts.js?v=20261202a";
+import * as H from "./hmm.js?v=20261208a";
+import { BANDS, bandOf, baseLayout, fmt, fmtPct, live, plot, theme, watchTheme } from "./charts.js?v=20261208a";
 
 const VERSION = "20261202a";
 const STRATS = ["BH", "STATIC", "VOLTGT", "MOM", "R-RISK", "R-VOLTGT", "R-MV"];        // fixed colour slots 1..7
@@ -13,13 +13,40 @@ const STRAT_INFO = {
 const TABS = [["overview", "Overview"], ["regimes", "Regimes"], ["replay", "Replay"], ["portfolio", "Portfolio"],
   ["experiments", "Experiments"], ["math", "Math lab"], ["data", "Data"]];
 
-let B = null, BASE = "./";
+let B = null, L = null, BASE = "./";
+// live readings after the registered test: committed daily to the repository (fallback: the copy shipped with the page)
+const LIVE_URL = "https://raw.githubusercontent.com/RasmusCodes/market-regime-oracle/main/results/live/live.json";
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const milli = (a) => a.map((v) => v / 1000);
 
 function loadScript(src) {
   return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+function getJSON(url, ms) {
+  return Promise.race([fetch(url, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+}
+async function loadLive() {
+  const ok = (d) => d && d.schema === "regime-oracle.live/1" && d.specs ? d : null;
+  const [remote, local] = await Promise.all([getJSON(LIVE_URL, 6000).then(ok, () => null),
+    getJSON(`${BASE}data/live.json`, 6000).then(ok, () => null)]);
+  if (remote && local) return remote.as_of >= local.as_of ? remote : local;
+  return remote || local;
+}
+const INPUT_NAMES = { SPY_ret: "SPY return", VIX_dlog: "VIX close", UST10Y_bp: "10-year Treasury yield", BAA10Y_bp: "Baa credit spread" };
+// a regime name with its volatility, unless the name already carries it (duplicate names are told apart by volatility)
+function labVol(label, vol) { return /% vol/.test(label) ? label : `${label} (${fmt(vol, 0)}% vol)`; }
+// the reading shown as "today": the live walk-forward when available, else the registered full-sample fit
+function currentView(sid) {
+  const l = L && L.specs[sid];
+  if (l) return { live: true, as_of: l.as_of, probs: l.probabilities, stress: l.stress_probability, labels: l.labels,
+    vol: l.equity_vol_ann_pct, dur: l.expected_duration_days, mask: l.stress_mask, fc: l.forecast_state_probabilities,
+    missing: l.inputs_missing_on_last_day || [], fit: l.fit };
+  const st = B.current[sid];
+  return { live: false, as_of: st.as_of, probs: st.probabilities_today, stress: st.stress_probability_today,
+    labels: st.labels.map((x) => x.label), vol: st.equity_vol_ann_pct, dur: st.expected_duration_days, mask: st.stress_mask,
+    fc: st.forecast_state_probabilities, missing: st.inputs_missing_on_last_day || [], fit: null };
 }
 
 // --------------------------------------------------------------------------------------------- shell & tabs
@@ -30,16 +57,18 @@ async function main() {
   host.classList.add("mro");
   host.innerHTML = `<p class="loading">Loading the terminal...</p>`;
   try {
-    const [bundle] = await Promise.all([
+    const [bundle, live] = await Promise.all([
       fetch(`${BASE}data/bundle.json?v=${VERSION}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      loadLive(),
       window.Plotly ? Promise.resolve() : loadScript(`${BASE}vendor/plotly.min.js?v=${VERSION}`),
     ]);
     B = bundle;
+    L = live;
   } catch (e) {
     host.innerHTML = `<p class="loading">Could not load the terminal data (${esc(e.message)}).</p>`;
     return;
   }
-  const asof = B.meta.as_of ? `Data to the close of ${B.meta.as_of}` : "";
+  const asof = L ? `Live reading at the close of ${L.as_of} (registered test to ${B.meta.as_of})` : B.meta.as_of ? `Data to the close of ${B.meta.as_of}` : "";
   host.innerHTML = `
     <div class="mro-head"><span class="mro-title">Market Regime Oracle</span>
       <span class="mro-asof">${esc(asof)} · model ${esc(B.meta.model_version)} · pre-registered ${esc(B.meta.preregistration.commit)}</span></div>
@@ -115,53 +144,68 @@ function verdicts() {
 function buildOverview(el) {
   const specs = Object.keys(B.current || {});
   const main = mainSpec();
+  const views = Object.fromEntries(specs.map((s) => [s, currentView(s)]));
+  const st0 = specs.map((s) => views[s].stress);
+  const split = st0.some((x) => x >= 0.5) && st0.some((x) => x < 0.5);
+  const spread = Math.max(...st0) - Math.min(...st0);
+  const regEnd = B.meta.as_of;
   el.innerHTML = `
     <div class="grid g2">
-      <div class="card"><h3>Regime probabilities today</h3>
+      <div class="card"><h3>Regime probabilities at the close of ${esc(views[main].as_of)}</h3>
         <div class="controls"><label>Model <select id="ov-spec">${specs.map((s) => `<option value="${s}" ${s === main ? "selected" : ""}>${esc(specLabel(s))}</option>`).join("")}</select></label></div>
         <div id="ov-hero"></div></div>
       <div class="card"><h3>What the pre-registered tests found (test period)</h3><div id="ov-verdicts"></div>
-        <p class="note">Test periods: 2013-2026 for SPY-based models, 1995-2026 for the 1926+ market series. Hypotheses and rules were pushed to GitHub before these numbers existed.</p></div>
+        <p class="note">Test periods: 2013 to ${esc(regEnd)} for SPY-based models, 1995-2026 for the 1926+ market series. Hypotheses and rules were pushed to GitHub before these numbers existed. Readings after ${esc(regEnd)} are live and take no part in the tests.</p></div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>Today across models: they disagree</h3><div id="ov-models"></div>
-      <p class="note">Full-sample: parameters fitted on all data to the last close, filtered to that day. Real-time: the walk-forward model in force on that day (re-estimated monthly on past data). The SPY-only models read recent price swings as a volatile regime; the four-input CORE4 models weigh calmer moves in volatility, rates and credit.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Today across models: ${split ? "they disagree" : spread > 0.25 ? "they differ in degree" : "they agree"}</h3><div id="ov-models"></div>
+      <p class="note">${L ? `Live: the walk-forward continued after the registered test, one close at a time (model re-estimated on the first trading day of each month on earlier data; inputs not yet published at a close are marginalised out). ` : ""}${esc(regEnd)}: the last day of the registered test, from the walk-forward model in force that day (real-time) and from a fit on all data to that day (full-sample).</p></div>
     <div class="card" style="margin-top:14px"><h3>Real-time stress probability since 2013 (walk-forward, no look-ahead)</h3>
       <div id="ov-chart" class="chart"></div>
-      <p class="note">Probability mass on regimes with annualised equity volatility of 25% or more, computed each day with parameters re-estimated monthly on past data only. Shaded: drawdowns of 15% or more (peak to trough).</p></div>`;
+      <p class="note">Probability mass on regimes with annualised equity volatility of 25% or more, computed each day with parameters re-estimated monthly on past data only. Shaded: drawdowns of 15% or more (peak to trough).${L ? ` After the dotted line (${esc(regEnd)}): live readings, recorded daily in <a href="https://github.com/RasmusCodes/market-regime-oracle/blob/main/results/live/ledger.csv">the ledger</a>.` : ""}</p></div>`;
   $("#ov-verdicts", el).innerHTML = verdicts().map(([q, ok, txt]) => `<p>${pill(ok, ok === null ? "descriptive" : ok ? "supported" : "not supported")} <span class="verdict">${esc(q)}</span><br><span class="note">${esc(txt)}</span></p>`).join("");
   const hero = () => {
-    const sid = $("#ov-spec", el).value, st = B.current[sid];
+    const sid = $("#ov-spec", el).value, v = currentView(sid);
     const t = theme();
-    const probs = st.probabilities_today, K = probs.length;
+    const probs = v.probs;
     const best = probs.indexOf(Math.max(...probs));
-    const lab = st.labels.map((l) => l.label);
-    const fc = st.forecast_state_probabilities;
-    const stressAt = (p) => p.reduce((s, x, k) => s + (st.stress_mask[k] ? x : 0), 0);
+    const stressAt = (p) => p.reduce((s, x, k) => s + (v.mask[k] ? x : 0), 0);
     $("#ov-hero", el).innerHTML = `
       <div class="grid g3">
-        <div class="tile"><div class="lab">Stress probability</div><div class="hero">${fmtPct(st.stress_probability_today, 0)}</div></div>
-        <div class="tile"><div class="lab">Most likely regime</div><div class="val">${esc(lab[best])}</div><div class="note">${fmt(st.equity_vol_ann_pct[best], 0)}% vol · ${fmtPct(probs[best], 0)}</div></div>
-        <div class="tile"><div class="lab">Expected stay</div><div class="val">${fmt(st.expected_duration_days[best], 0)} days</div><div class="note">1 / (1 - p<sub>kk</sub>)</div></div>
+        <div class="tile"><div class="lab">Stress probability</div><div class="hero">${fmtPct(v.stress, 0)}</div></div>
+        <div class="tile"><div class="lab">Most likely regime</div><div class="val">${esc(v.labels[best])}</div><div class="note">${fmt(v.vol[best], 0)}% vol · ${fmtPct(probs[best], 0)}</div></div>
+        <div class="tile"><div class="lab">Expected stay</div><div class="val">${fmt(v.dur[best], 0)} days</div><div class="note">1 / (1 - p<sub>kk</sub>)</div></div>
       </div>
-      <div class="bars" style="margin-top:10px">${probs.map((p, k) => `<div class="bar"><span><span class="swatch" style="background:${bandColour(t, st.equity_vol_ann_pct[k])}"></span>${esc(lab[k])} <span class="note">(${fmt(st.equity_vol_ann_pct[k], 0)}% vol)</span></span>
-        <span class="track"><span class="fill" style="display:block;width:${(100 * p).toFixed(1)}%;background:${bandColour(t, st.equity_vol_ann_pct[k])}"></span></span><span class="v">${fmtPct(p, 1)}</span></div>`).join("")}</div>
-      <p class="note">Forecast stress probability: ${["1", "5", "21", "63"].map((h) => `${h}d ${fmtPct(stressAt(fc[h]), 0)}`).join(" · ")}.
-      ${st.inputs_missing_on_last_day && st.inputs_missing_on_last_day.length ? `Not yet published for the last day (marginalised out): ${esc(st.inputs_missing_on_last_day.join(", "))}.` : ""}
+      <div class="bars" style="margin-top:10px">${probs.map((p, k) => `<div class="bar"><span><span class="swatch" style="background:${bandColour(t, v.vol[k])}"></span>${esc(v.labels[k])}${/% vol/.test(v.labels[k]) ? "" : ` <span class="note">(${fmt(v.vol[k], 0)}% vol)</span>`}</span>
+        <span class="track"><span class="fill" style="display:block;width:${(100 * p).toFixed(1)}%;background:${bandColour(t, v.vol[k])}"></span></span><span class="v">${fmtPct(p, 1)}</span></div>`).join("")}</div>
+      <p class="note">${v.live ? `Live reading: parameters estimated on ${esc(v.fit.date)} from data to ${esc(v.fit.train_end)}. ` : "Fit on all data to the last close. "}Forecast stress probability: ${["1", "5", "21", "63"].map((h) => `${h}d ${fmtPct(stressAt(v.fc[h]), 0)}`).join(" · ")}.
+      ${v.missing.length ? `Not yet published at this close (marginalised out): ${esc(v.missing.map((c) => INPUT_NAMES[c] || c).join(", "))}; the next run recomputes this close with them.` : ""}
       Labels are assigned after estimation from each regime's measured behaviour (rule table in the report).</p>`;
   };
   $("#ov-spec", el).addEventListener("change", hero);
   live(hero);
-  $("#ov-models", el).innerHTML = table(["Model", "Stress probability (full-sample)", "Most likely regime", "Stress probability (real-time)"],
+  const head = L ? [`Model`, `Stress, live (${esc(L.as_of)})`, "Most likely regime (live)", `Stress, real-time (${esc(regEnd)})`, `Stress, full-sample (${esc(regEnd)})`]
+    : ["Model", "Stress probability (full-sample)", "Most likely regime", "Stress probability (real-time)"];
+  $("#ov-models", el).innerHTML = table(head,
     specs.map((sid) => {
-      const st = B.current[sid], p = st.probabilities_today, k = p.indexOf(Math.max(...p));
-      return [esc(specLabel(sid)), fmtPct(st.stress_probability_today, 0), `${esc(st.labels[k].label)} (${fmt(st.equity_vol_ann_pct[k], 0)}% vol, ${fmtPct(p[k], 0)})`,
-        st.realtime_last ? fmtPct(st.realtime_last.stress, 0) : "-"];
-    }), [1, 3]);
+      const st = B.current[sid], v = views[sid], p = v.probs, k = p.indexOf(Math.max(...p));
+      const rt = st.realtime_last ? fmtPct(st.realtime_last.stress, 0) : "-";
+      const cells = [esc(specLabel(sid)), fmtPct(v.stress, 0), `${esc(labVol(v.labels[k], v.vol[k]))} · ${fmtPct(p[k], 0)}`, rt];
+      if (L) cells.push(fmtPct(st.stress_probability_today, 0));
+      return cells;
+    }), L ? [1, 3, 4] : [1, 3]);
   live(() => {
     const t = theme(), rt = B.realtime && B.realtime[main];
     if (!rt) return;
-    plot($("#ov-chart", el), [{ x: rt.dates, y: milli(rt.stress), type: "scatter", mode: "lines", name: "stress probability", line: { color: t.s[0], width: 1.5 }, hovertemplate: "%{y:.0%}<extra></extra>" }],
-      baseLayout(t, { yaxis: { range: [0, 1], tickformat: ".0%" }, showlegend: false, shapes: episodeShapes(t, `daily-${main}`) }));
+    const traces = [{ x: rt.dates, y: milli(rt.stress), type: "scatter", mode: "lines", name: "registered test", line: { color: t.s[0], width: 1.5 }, hovertemplate: "%{x}: %{y:.0%}<extra></extra>" }];
+    const lh = L && L.history && L.history.specs[main];
+    const shapes = episodeShapes(t, `daily-${main}`);
+    if (lh) {
+      const xs = [], ys = [];
+      L.history.dates.forEach((d, i) => { if (lh.stress[i] != null) { xs.push(d); ys.push(lh.stress[i] / 1000); } });
+      traces.push({ x: [rt.dates[rt.dates.length - 1], ...xs], y: [rt.stress[rt.stress.length - 1] / 1000, ...ys], type: "scatter", mode: "lines+markers", name: "live", marker: { size: 4 }, line: { color: t.s[1], width: 1.8 }, hovertemplate: "%{x}: %{y:.0%} (live)<extra></extra>" });
+      shapes.push({ type: "line", xref: "x", yref: "paper", x0: regEnd, x1: regEnd, y0: 0, y1: 1, line: { color: t.muted, width: 1, dash: "dot" } });
+    }
+    plot($("#ov-chart", el), traces, baseLayout(t, { yaxis: { range: [0, 1], tickformat: ".0%" }, showlegend: !!lh, shapes }));
   });
 }
 

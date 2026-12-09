@@ -7,13 +7,18 @@
   export                          standardised JSON/CSV exports, manifests, rts.yaml
   web                             build the terminal's data bundle (web/data)
   current [--spec CORE4-G6]       print today's regime probabilities from the exports
+  live init                       seed the live state from the registered walk-forward (once)
+  live refresh [--no-fetch] [--commit] [--push] [--log FILE]
+                                  fetch new closes, continue the walk-forward, write results/live and the exports
   serve [--port 8820]             run the HTTP API
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
+import traceback
 
 
 def main(argv=None) -> int:
@@ -31,6 +36,12 @@ def main(argv=None) -> int:
     sub.add_parser("web")
     c = sub.add_parser("current")
     c.add_argument("--spec")
+    lv = sub.add_parser("live")
+    lv.add_argument("action", choices=["init", "refresh"])
+    lv.add_argument("--no-fetch", action="store_true", help="use the data already in data/live")
+    lv.add_argument("--commit", action="store_true", help="commit the live files (only if main == origin/main)")
+    lv.add_argument("--push", action="store_true", help="push that commit")
+    lv.add_argument("--log", help="append progress to this file (for the scheduled task)")
     s = sub.add_parser("serve")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8820)
@@ -67,11 +78,52 @@ def main(argv=None) -> int:
             print(f"  state {p['state']}: {p['probability']:6.1%}  {p['label']}  (equity vol {p['equity_vol_ann_pct']:.0f}%, "
                   f"expected duration {p['expected_duration_days']:.0f} days)")
         return 0
+    if ns.cmd == "live":
+        return _live(ns)
     if ns.cmd == "serve":
         import uvicorn
         uvicorn.run("regime_oracle.api:app", host=ns.host, port=ns.port)
         return 0
     return 1
+
+
+def _live(ns) -> int:
+    from pathlib import Path
+
+    from . import live
+
+    def log(msg: str) -> None:
+        line = f"{dt.datetime.now().isoformat(timespec='seconds')} {msg}"
+        if sys.stdout is not None:
+            print(line, flush=True)
+        if ns.log:
+            Path(ns.log).parent.mkdir(parents=True, exist_ok=True)
+            with open(ns.log, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+
+    try:
+        if ns.action == "init":
+            st = live.init_state()
+            log("live state seeded: " + ", ".join(f"{k} (last registered fit {v['fits'][-1]['date']})"
+                                                  for k, v in st["specs"].items()))
+            return 0
+        status = live.refresh(fetch=not ns.no_fetch, log=log)
+        log(f"live refresh: as of {status['as_of']}, ledger rows added {status['ledger_rows_added']}, "
+            f"stress {json.dumps({k: round(v, 3) for k, v in status['stress'].items()})}")
+        if ns.commit or ns.push:
+            res = live.commit_and_push(push=ns.push)
+            log(f"git: {json.dumps(res)}")
+        return 0
+    except Exception as e:  # noqa: BLE001 - a scheduled run must leave a trace
+        log(f"live {ns.action} FAILED: {type(e).__name__}: {e}")
+        log(traceback.format_exc())
+        try:
+            from .live import _dump, _now, live_dir
+            _dump(live_dir() / "last_run.json", {"ok": False, "finished_at": _now(),
+                                                 "error": f"{type(e).__name__}: {e}"})
+        except Exception:  # noqa: BLE001
+            pass
+        return 1
 
 
 if __name__ == "__main__":

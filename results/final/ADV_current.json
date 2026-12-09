@@ -333,39 +333,39 @@
    "labels": [
     {
      "state": 0,
-     "label": "Low-volatility expansion (1)",
+     "label": "Low-volatility expansion (8% vol)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 1,
-     "label": "Low-volatility expansion (2)",
+     "label": "Low-volatility expansion (11% vol)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 2,
-     "label": "Normal / transitional (1)",
+     "label": "Normal / transitional (18% vol)",
      "base_label": "Normal / transitional",
-     "rule": "equity vol 13-20%"
+     "rule": "equity vol 13-21%"
     },
     {
      "state": 3,
-     "label": "Normal / transitional (2)",
+     "label": "Normal / transitional (19% vol)",
      "base_label": "Normal / transitional",
-     "rule": "equity vol 13-20%"
+     "rule": "equity vol 13-21%"
     },
     {
      "state": 4,
      "label": "Recovery",
      "base_label": "Recovery",
-     "rule": "equity vol 20-30%, mean >= 0, credit spreads tightening"
+     "rule": "equity vol 21-25%, mean >= 0, credit spreads tightening"
     },
     {
      "state": 5,
      "label": "Liquidity crisis",
      "base_label": "Liquidity crisis",
-     "rule": "equity vol >= 30% and mean < 0 and credit spreads widening > 100 bp/yr"
+     "rule": "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
     }
    ],
    "asset_performance_smoothed": {
@@ -157077,27 +157077,27 @@
    "labels": [
     {
      "state": 0,
-     "label": "Low-volatility expansion (1)",
+     "label": "Low-volatility expansion (10.6% vol)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 1,
-     "label": "Low-volatility expansion (2)",
+     "label": "Low-volatility expansion (11.3% vol)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 2,
      "label": "Recovery",
      "base_label": "Recovery",
-     "rule": "equity vol 20-30%, mean >= 0, credit spreads tightening"
+     "rule": "equity vol 21-25%, mean >= 0, credit spreads tightening"
     },
     {
      "state": 3,
-     "label": "Liquidity crisis",
+     "label": "Liquidity crisis (3-day spells)",
      "base_label": "Liquidity crisis",
-     "rule": "equity vol >= 30% and mean < 0 and credit spreads widening > 100 bp/yr"
+     "rule": "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
     }
    ],
    "asset_performance_smoothed": {
@@ -278775,39 +278775,39 @@
    "labels": [
     {
      "state": 0,
-     "label": "Low-volatility expansion (1)",
+     "label": "Low-volatility expansion (7% vol)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 1,
-     "label": "Low-volatility expansion (2)",
+     "label": "Low-volatility expansion (8% vol, 1-day spells)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 2,
-     "label": "Low-volatility expansion (3)",
+     "label": "Low-volatility expansion (10% vol, 2-day spells)",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 3,
-     "label": "Quiet drift lower",
+     "label": "Quiet drift lower (1-day spells)",
      "base_label": "Quiet drift lower",
-     "rule": "equity vol < 13% and mean < 0"
+     "rule": "equity vol < 13%, mean < 0"
     },
     {
      "state": 4,
-     "label": "Credit stress",
-     "base_label": "Credit stress",
-     "rule": "equity vol 20-30%, mean < 0, credit spreads widening"
+     "label": "Choppy, credit widening",
+     "base_label": "Choppy, credit widening",
+     "rule": "equity vol 21-25%, mean < 0, credit spreads widening"
     },
     {
      "state": 5,
      "label": "Liquidity crisis",
      "base_label": "Liquidity crisis",
-     "rule": "equity vol >= 30% and mean < 0 and credit spreads widening > 100 bp/yr"
+     "rule": "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
     }
    ],
    "asset_performance_smoothed": {
@@ -435340,19 +435340,19 @@
      "state": 0,
      "label": "Low-volatility expansion",
      "base_label": "Low-volatility expansion",
-     "rule": "equity vol < 13% and mean >= 0"
+     "rule": "equity vol < 13%, mean >= 0"
     },
     {
      "state": 1,
      "label": "Normal / transitional",
      "base_label": "Normal / transitional",
-     "rule": "equity vol 13-20%"
+     "rule": "equity vol 13-21%"
     },
     {
      "state": 2,
      "label": "Liquidity crisis",
      "base_label": "Liquidity crisis",
-     "rule": "equity vol >= 30% and mean < 0 and credit spreads widening > 100 bp/yr"
+     "rule": "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
     }
    ],
    "asset_performance_smoothed": {
@@ -539103,5 +539103,6 @@
     "stress": 0.7054405623027308
    }
   }
- }
+ },
+ "labels_revised": "2026-12-07: names re-derived from the stored profiles with the revised rule table"
 }

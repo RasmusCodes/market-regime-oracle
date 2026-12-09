@@ -1,0 +1,950 @@
+{
+ "schema": "regime-oracle.live/1",
+ "generated_at": "2026-12-09T12:05:51+00:00",
+ "package_version": "1.0.0",
+ "model_version": "regime-oracle-1.0.0",
+ "code_commit": "2b915fb5b2d7c3252fb06fd37d7f167108d24654",
+ "repository": "https://github.com/RasmusCodes/market-regime-oracle",
+ "as_of": "2026-12-08",
+ "registered_end": "2026-11-25",
+ "main_spec": "CORE4-G6",
+ "source": "https://raw.githubusercontent.com/RasmusCodes/market-regime-oracle/main/results/live/live.json",
+ "protocol": "Re-estimated on the first trading day of every month on all earlier data (warm start, full restarts every 12th refit); filtered probabilities at each close with the inputs published by then. Continues the pre-registered walk-forward, which ends at registered_end.",
+ "specs": {
+  "CORE4-G6": {
+   "as_of": "2026-12-08",
+   "n_states": 6,
+   "probabilities": [
+    0.43663,
+    0.03396,
+    0.34191,
+    0.18282,
+    0.00421,
+    0.00047
+   ],
+   "stress_probability": 0.00047,
+   "stress_mask": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "labels": [
+    "Low-volatility expansion (8% vol)",
+    "Low-volatility expansion (11% vol)",
+    "Normal / transitional (18% vol)",
+    "Normal / transitional (19% vol)",
+    "Recovery",
+    "Liquidity crisis"
+   ],
+   "rules": [
+    "equity vol < 13%, mean >= 0",
+    "equity vol < 13%, mean >= 0",
+    "equity vol 13-21%",
+    "equity vol 13-21%",
+    "equity vol 21-25%, mean >= 0, credit spreads tightening",
+    "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
+   ],
+   "equity_vol_ann_pct": [
+    7.918,
+    11.286,
+    18.445,
+    19.343,
+    23.205,
+    62.787
+   ],
+   "equity_mean_ann_pct": [
+    28.946,
+    24.165,
+    -40.186,
+    -9.27,
+    21.584,
+    -100.03
+   ],
+   "expected_duration_days": [
+    11.037,
+    33.38218,
+    3.57147,
+    19.61067,
+    14.4893,
+    3.46262
+   ],
+   "stationary": [
+    0.29199,
+    0.23487,
+    0.09141,
+    0.17952,
+    0.17637,
+    0.02583
+   ],
+   "transmat": [
+    [
+     0.9094,
+     0.00504,
+     0.08557,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.01549,
+     0.97004,
+     0.0026,
+     0.0012,
+     0.00715,
+     0.00351
+    ],
+    [
+     0.22233,
+     0.02223,
+     0.72,
+     0.02709,
+     0.0,
+     0.00834
+    ],
+    [
+     0.01389,
+     0.0,
+     0.0,
+     0.94901,
+     0.02991,
+     0.00719
+    ],
+    [
+     0.0,
+     0.01659,
+     0.0,
+     0.02645,
+     0.93098,
+     0.02597
+    ],
+    [
+     0.0,
+     0.02347,
+     0.0,
+     0.06699,
+     0.19834,
+     0.7112
+    ]
+   ],
+   "forecast_state_probabilities": {
+    "1": [
+     0.47615,
+     0.04282,
+     0.28362,
+     0.18294,
+     0.00973,
+     0.00473
+    ],
+    "5": [
+     0.51905,
+     0.06961,
+     0.18979,
+     0.17618,
+     0.03401,
+     0.01136
+    ],
+    "21": [
+     0.44599,
+     0.13904,
+     0.14273,
+     0.15771,
+     0.09693,
+     0.01759
+    ],
+    "63": [
+     0.33886,
+     0.21339,
+     0.10707,
+     0.16581,
+     0.15165,
+     0.02323
+    ]
+   },
+   "inputs_missing_on_last_day": [
+    "VIX_dlog",
+    "UST10Y_bp"
+   ],
+   "inputs": [
+    "SPY_ret",
+    "VIX_dlog",
+    "UST10Y_bp",
+    "BAA10Y_bp"
+   ],
+   "fit": {
+    "date": "2026-12-01",
+    "train_start": "1993-02-01",
+    "train_end": "2026-11-30",
+    "refit_index": 167,
+    "source": "live refit",
+    "full_restarts": false
+   },
+   "registered_last": {
+    "date": "2026-11-25",
+    "stress": 0.01199,
+    "filtered": [
+     0.01889,
+     0.29218,
+     0.00154,
+     0.4412,
+     0.2342,
+     0.01199
+    ]
+   }
+  },
+  "CORE4-G4": {
+   "as_of": "2026-12-08",
+   "n_states": 4,
+   "probabilities": [
+    0.60025,
+    0.38427,
+    0.01492,
+    0.00056
+   ],
+   "stress_probability": 0.00056,
+   "stress_mask": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "labels": [
+    "Low-volatility expansion",
+    "Normal / transitional (18% vol)",
+    "Normal / transitional (19% vol)",
+    "Liquidity crisis"
+   ],
+   "rules": [
+    "equity vol < 13%, mean >= 0",
+    "equity vol 13-21%",
+    "equity vol 13-21%",
+    "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
+   ],
+   "equity_vol_ann_pct": [
+    8.211,
+    17.78,
+    19.305,
+    52.703
+   ],
+   "equity_mean_ann_pct": [
+    29.989,
+    -27.138,
+    10.803,
+    -48.03
+   ],
+   "expected_duration_days": [
+    8.74747,
+    3.35422,
+    20.98145,
+    3.4802
+   ],
+   "stationary": [
+    0.44336,
+    0.16905,
+    0.34084,
+    0.04676
+   ],
+   "transmat": [
+    [
+     0.88568,
+     0.11234,
+     0.00145,
+     0.00054
+    ],
+    [
+     0.27582,
+     0.70187,
+     0.01546,
+     0.00685
+    ],
+    [
+     0.01191,
+     0.00043,
+     0.95234,
+     0.03533
+    ],
+    [
+     0.0,
+     0.00955,
+     0.27779,
+     0.71266
+    ]
+   ],
+   "forecast_state_probabilities": {
+    "1": [
+     0.6378,
+     0.33715,
+     0.02117,
+     0.00388
+    ],
+    "5": [
+     0.67292,
+     0.27145,
+     0.04547,
+     0.01016
+    ],
+    "21": [
+     0.6158,
+     0.23741,
+     0.12627,
+     0.02052
+    ],
+    "63": [
+     0.51785,
+     0.19858,
+     0.24815,
+     0.03543
+    ]
+   },
+   "inputs_missing_on_last_day": [
+    "VIX_dlog",
+    "UST10Y_bp"
+   ],
+   "inputs": [
+    "SPY_ret",
+    "VIX_dlog",
+    "UST10Y_bp",
+    "BAA10Y_bp"
+   ],
+   "fit": {
+    "date": "2026-12-01",
+    "train_start": "1993-02-01",
+    "train_end": "2026-11-30",
+    "refit_index": 167,
+    "source": "live refit",
+    "full_restarts": false
+   },
+   "registered_last": {
+    "date": "2026-11-25",
+    "stress": 0.03633,
+    "filtered": [
+     0.09024,
+     0.06761,
+     0.80581,
+     0.03633
+    ]
+   }
+  },
+  "EQ1-G6": {
+   "as_of": "2026-12-08",
+   "n_states": 6,
+   "probabilities": [
+    0.00389,
+    0.02855,
+    0.35602,
+    0.01257,
+    0.59562,
+    0.00335
+   ],
+   "stress_probability": 0.00335,
+   "stress_mask": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "labels": [
+    "Low-volatility expansion (7% vol)",
+    "Low-volatility expansion (8% vol, 1-day spells)",
+    "Low-volatility expansion (10% vol, 2-day spells)",
+    "Quiet drift lower (1-day spells)",
+    "Choppy, credit widening",
+    "Liquidity crisis"
+   ],
+   "rules": [
+    "equity vol < 13%, mean >= 0",
+    "equity vol < 13%, mean >= 0",
+    "equity vol < 13%, mean >= 0",
+    "equity vol < 13%, mean < 0",
+    "equity vol 21-25%, mean < 0, credit spreads widening",
+    "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
+   ],
+   "equity_vol_ann_pct": [
+    7.384,
+    7.831,
+    10.339,
+    10.789,
+    23.267,
+    59.242
+   ],
+   "equity_mean_ann_pct": [
+    29.431,
+    318.48,
+    56.444,
+    -250.027,
+    -0.877,
+    -94.325
+   ],
+   "expected_duration_days": [
+    14.91767,
+    1.0,
+    2.00821,
+    1.17043,
+    40.01731,
+    16.01257
+   ],
+   "stationary": [
+    0.41614,
+    0.04189,
+    0.16094,
+    0.08607,
+    0.26367,
+    0.03128
+   ],
+   "transmat": [
+    [
+     0.93297,
+     0.0,
+     0.0,
+     0.06703,
+     0.0,
+     0.0
+    ],
+    [
+     0.66595,
+     0.0,
+     0.33405,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.21435,
+     0.50204,
+     0.28361,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.08586,
+     0.70788,
+     0.14561,
+     0.05385,
+     0.00679
+    ],
+    [
+     0.0,
+     0.0,
+     0.0198,
+     0.0,
+     0.97501,
+     0.00519
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.06245,
+     0.93755
+    ]
+   ],
+   "forecast_state_probabilities": {
+    "1": [
+     0.02264,
+     0.07739,
+     0.20896,
+     0.10306,
+     0.58162,
+     0.00632
+    ],
+    "5": [
+     0.15447,
+     0.04459,
+     0.16794,
+     0.07014,
+     0.54524,
+     0.01762
+    ],
+    "21": [
+     0.29046,
+     0.03471,
+     0.13546,
+     0.06727,
+     0.43555,
+     0.03655
+    ],
+    "63": [
+     0.37388,
+     0.0392,
+     0.15138,
+     0.07939,
+     0.31919,
+     0.03696
+    ]
+   },
+   "inputs_missing_on_last_day": [],
+   "inputs": [
+    "SPY_ret"
+   ],
+   "fit": {
+    "date": "2026-12-01",
+    "train_start": "1993-02-01",
+    "train_end": "2026-11-30",
+    "refit_index": 167,
+    "source": "live refit",
+    "full_restarts": false
+   },
+   "registered_last": {
+    "date": "2026-11-25",
+    "stress": 0.22133,
+    "filtered": [
+     0.0,
+     7e-05,
+     0.03706,
+     0.00592,
+     0.73562,
+     0.22133
+    ]
+   }
+  },
+  "EQ1-G3": {
+   "as_of": "2026-12-08",
+   "n_states": 3,
+   "probabilities": [
+    0.10332,
+    0.88039,
+    0.01629
+   ],
+   "stress_probability": 0.01629,
+   "stress_mask": [
+    false,
+    false,
+    true
+   ],
+   "labels": [
+    "Low-volatility expansion",
+    "Normal / transitional",
+    "Liquidity crisis"
+   ],
+   "rules": [
+    "equity vol < 13%, mean >= 0",
+    "equity vol 13-21%",
+    "equity vol >= 40%, mean < 0, credit spreads widening > 100 bp/yr"
+   ],
+   "equity_vol_ann_pct": [
+    8.656,
+    18.644,
+    45.696
+   ],
+   "equity_mean_ann_pct": [
+    29.544,
+    -0.905,
+    -52.093
+   ],
+   "expected_duration_days": [
+    36.31295,
+    26.40773,
+    20.93471
+   ],
+   "stationary": [
+    0.48185,
+    0.44396,
+    0.07419
+   ],
+   "transmat": [
+    [
+     0.97246,
+     0.02753,
+     0.0
+    ],
+    [
+     0.02989,
+     0.96213,
+     0.00798
+    ],
+    [
+     0.0,
+     0.04777,
+     0.95223
+    ]
+   ],
+   "forecast_state_probabilities": {
+    "1": [
+     0.12679,
+     0.85067,
+     0.02254
+    ],
+    "5": [
+     0.20632,
+     0.7511,
+     0.04258
+    ],
+    "21": [
+     0.37778,
+     0.54625,
+     0.07597
+    ],
+    "63": [
+     0.47082,
+     0.45135,
+     0.07783
+    ]
+   },
+   "inputs_missing_on_last_day": [],
+   "inputs": [
+    "SPY_ret"
+   ],
+   "fit": {
+    "date": "2026-12-01",
+    "train_start": "1993-02-01",
+    "train_end": "2026-11-30",
+    "refit_index": 167,
+    "source": "live refit",
+    "full_restarts": false
+   },
+   "registered_last": {
+    "date": "2026-11-25",
+    "stress": 0.70544,
+    "filtered": [
+     0.01111,
+     0.28345,
+     0.70544
+    ]
+   }
+  }
+ },
+ "history": {
+  "dates": [
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08"
+  ],
+  "first_recorded_at": [
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-08T04:45:37+00:00",
+   "2026-12-09T12:05:51+00:00"
+  ],
+  "specs": {
+   "CORE4-G6": {
+    "stress": [
+     12,
+     20,
+     32,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "probs": [
+     [
+      3,
+      2,
+      59,
+      917,
+      7,
+      12
+     ],
+     [
+      1,
+      6,
+      64,
+      796,
+      114,
+      20
+     ],
+     [
+      1,
+      1,
+      488,
+      446,
+      33,
+      32
+     ],
+     [
+      257,
+      19,
+      263,
+      435,
+      25,
+      1
+     ],
+     [
+      749,
+      20,
+      48,
+      177,
+      6,
+      0
+     ],
+     [
+      45,
+      0,
+      771,
+      182,
+      0,
+      1
+     ],
+     [
+      25,
+      12,
+      698,
+      261,
+      3,
+      1
+     ],
+     [
+      437,
+      34,
+      342,
+      183,
+      4,
+      0
+     ]
+    ],
+    "fit_date": [
+     "2026-11-02",
+     "2026-11-02",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01"
+    ]
+   },
+   "CORE4-G4": {
+    "stress": [
+     51,
+     53,
+     10,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "probs": [
+     [
+      4,
+      823,
+      122,
+      51
+     ],
+     [
+      8,
+      778,
+      161,
+      53
+     ],
+     [
+      1,
+      980,
+      8,
+      10
+     ],
+     [
+      546,
+      437,
+      17,
+      1
+     ],
+     [
+      937,
+      57,
+      6,
+      0
+     ],
+     [
+      22,
+      977,
+      1,
+      1
+     ],
+     [
+      67,
+      917,
+      14,
+      1
+     ],
+     [
+      600,
+      384,
+      15,
+      1
+     ]
+    ],
+    "fit_date": [
+     "2026-11-02",
+     "2026-11-02",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01"
+    ]
+   },
+   "EQ1-G6": {
+    "stress": [
+     144,
+     59,
+     25,
+     9,
+     3,
+     5,
+     5,
+     3
+    ],
+    "probs": [
+     [
+      0,
+      39,
+      17,
+      0,
+      799,
+      144
+     ],
+     [
+      50,
+      5,
+      78,
+      1,
+      807,
+      59
+     ],
+     [
+      58,
+      40,
+      98,
+      2,
+      777,
+      25
+     ],
+     [
+      202,
+      2,
+      138,
+      21,
+      629,
+      9
+     ],
+     [
+      404,
+      3,
+      144,
+      26,
+      420,
+      3
+     ],
+     [
+      7,
+      0,
+      17,
+      313,
+      658,
+      5
+     ],
+     [
+      2,
+      0,
+      140,
+      146,
+      707,
+      5
+     ],
+     [
+      4,
+      29,
+      356,
+      13,
+      596,
+      3
+     ]
+    ],
+    "fit_date": [
+     "2026-11-02",
+     "2026-11-02",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01"
+    ]
+   },
+   "EQ1-G3": {
+    "stress": [
+     651,
+     422,
+     249,
+     104,
+     36,
+     52,
+     33,
+     16
+    ],
+    "probs": [
+     [
+      3,
+      346,
+      651
+     ],
+     [
+      32,
+      547,
+      422
+     ],
+     [
+      69,
+      682,
+      249
+     ],
+     [
+      191,
+      705,
+      104
+     ],
+     [
+      377,
+      587,
+      36
+     ],
+     [
+      34,
+      914,
+      52
+     ],
+     [
+      28,
+      939,
+      33
+     ],
+     [
+      103,
+      880,
+      16
+     ]
+    ],
+    "fit_date": [
+     "2026-11-02",
+     "2026-11-02",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01",
+     "2026-12-01"
+    ]
+   }
+  }
+ },
+ "disclaimer": "Research output, not investment advice. Probabilities are model estimates."
+}

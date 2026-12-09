@@ -5,8 +5,12 @@
 Endpoints (documented in docs/API.md; OpenAPI schema at /openapi.json):
   GET  /health                       liveness and data freshness
   GET  /v1/meta                      versions, specs, data provenance
-  GET  /v1/regime/current            latest regime state (schema regime-oracle.regime-state/1)
-  GET  /v1/regime/history            probabilities for a spec: kind=realtime|smoothed, start, end
+  GET  /v1/regime/current            latest regime state (schema regime-oracle.regime-state/1; live once
+                                     `regime-oracle live refresh` has run)
+  GET  /v1/regime/registered         the state on the last day of the registered test (same schema)
+  GET  /v1/regime/history            probabilities for a spec: kind=realtime|smoothed|live, start, end
+  GET  /v1/live                      the live file (schema regime-oracle.live/1)
+  GET  /v1/live/ledger               the append-only ledger of live readings (optional spec_id, start, end)
   GET  /v1/experiments               the pre-registered test table (schema regime-oracle.experiments/1)
   GET  /v1/models/{spec_id}          fitted parameters of a model
   POST /v1/filter                    online regime update: given observations, return filtered probabilities
@@ -41,12 +45,28 @@ if FastAPI is not None:
 EXPORTS = project_root() / "results" / "exports"
 
 
+def _live_dir() -> Path:
+    return EXPORTS.parent / "live"
+
+
 def _load(name: str):
     p = EXPORTS / name
     if not p.exists():
         raise FileNotFoundError(name)
     with open(p, encoding="utf-8") as f:
         return json.load(f)
+
+
+def _csv_rows(p: Path, start: str | None, end: str | None, key: str = "date", **eq) -> list[dict]:
+    rows = []
+    with open(p, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if (start and r[key] < start) or (end and r[key] > end):
+                continue
+            if any(v is not None and r.get(k) != v for k, v in eq.items()):
+                continue
+            rows.append(r)
+    return rows
 
 
 def create_app(exports_dir: Path | None = None):
@@ -82,21 +102,39 @@ def create_app(exports_dir: Path | None = None):
         except FileNotFoundError:
             raise HTTPException(404, "no regime state exported")
 
+    @app.get("/v1/regime/registered")
+    def registered():
+        try:
+            return _load("regime_state_registered.json")
+        except FileNotFoundError:
+            raise HTTPException(404, "no registered state exported")
+
     @app.get("/v1/regime/history")
     def history(spec_id: str, kind: str = "realtime", start: str | None = None, end: str | None = None,
                 limit: int = 5000):
-        if kind not in ("realtime", "smoothed"):
-            raise HTTPException(400, "kind must be realtime or smoothed")
-        p = EXPORTS / f"regime_history_{spec_id}_{kind}.csv"
+        if kind not in ("realtime", "smoothed", "live"):
+            raise HTTPException(400, "kind must be realtime, smoothed or live")
+        p = (_live_dir() / f"realtime_{spec_id}.csv" if kind == "live"
+             else EXPORTS / f"regime_history_{spec_id}_{kind}.csv")
         if not p.exists():
             raise HTTPException(404, f"no {kind} history for {spec_id}")
-        rows = []
-        with open(p, encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if (start and r["date"] < start) or (end and r["date"] > end):
-                    continue
-                rows.append(r)
+        rows = _csv_rows(p, start, end)
         return {"spec_id": spec_id, "kind": kind, "n": len(rows), "rows": rows[-limit:]}
+
+    @app.get("/v1/live")
+    def live_file():
+        p = _live_dir() / "live.json"
+        if not p.exists():
+            raise HTTPException(404, "no live readings yet (regime-oracle live refresh)")
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    @app.get("/v1/live/ledger")
+    def live_ledger(spec_id: str | None = None, start: str | None = None, end: str | None = None):
+        p = _live_dir() / "ledger.csv"
+        if not p.exists():
+            raise HTTPException(404, "no live ledger yet")
+        rows = _csv_rows(p, start, end, key="as_of", spec_id=spec_id)
+        return {"n": len(rows), "rows": rows}
 
     @app.get("/v1/experiments")
     def experiments(question: str | None = None, primary_only: bool = False):

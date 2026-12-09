@@ -79,7 +79,7 @@ def test_profile_and_label_regimes():
     n = 3000
     path = np.r_[np.zeros(1500, int), np.ones(1000, int), np.full(500, 2)]
     eq = np.where(path == 0, rng.normal(0.06, 0.6, n), np.where(path == 1, rng.normal(0.0, 1.1, n),
-                                                                   rng.normal(-0.3, 2.6, n)))
+                                                                   rng.normal(-0.3, 3.2, n)))   # ~50% a year
     credit = np.where(path == 2, rng.normal(1.0, 3.0, n), rng.normal(-0.05, 1.0, n))
     D = pd.DataFrame({"equity": eq, "credit": credit, "y10": rng.normal(0, 5, n)})
     prof = profile_regimes(path, D)
@@ -87,3 +87,18 @@ def test_profile_and_label_regimes():
     assert labels[0] == "Low-volatility expansion"
     assert labels[2] in ("Liquidity crisis", "Crash / risk-off")
     assert prof[0]["weight"] == pytest.approx(0.5)
+
+
+def test_label_names_match_the_stress_threshold_and_are_unique():
+    from regime_oracle.hmm.labeling import VOL_BANDS
+    from regime_oracle.research.specs import STRESS_VOL_ANN
+    assert VOL_BANDS["stress"] == STRESS_VOL_ANN      # stress-sounding names only for states in the stress mask
+    prof = [{"state": 0, "equity_vol_ann": 10.6, "equity_mean_ann": 12.0, "expected_duration_days": 30.0},
+            {"state": 1, "equity_vol_ann": 11.3, "equity_mean_ann": 9.0, "expected_duration_days": 1.2},
+            {"state": 2, "equity_vol_ann": 23.0, "equity_mean_ann": -5.0, "credit_mean_ann": 40.0,
+             "expected_duration_days": 40.0},
+            {"state": 3, "equity_vol_ann": 55.0, "equity_mean_ann": -80.0, "credit_mean_ann": 300.0,
+             "expected_duration_days": 3.0}]
+    labs = [x["label"] for x in label_regimes(prof)]
+    assert labs == ["Low-volatility expansion (10.6% vol)", "Low-volatility expansion (11.3% vol, 1-day spells)",
+                    "Choppy, credit widening", "Liquidity crisis"]

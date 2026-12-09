@@ -181,7 +181,12 @@ def export_all(root: Path | None = None) -> dict:
         state = {"schema": SCHEMA_STATE, **meta, "experiment_id": "ADV_current-final", "main_spec": main,
                  "as_of": cur["states"][main]["as_of"], "states": states, "data_provenance": prov,
                  "disclaimer": "Descriptive model output, not investment advice. Probabilities are model estimates."}
-        _dump(exports / "regime_state_latest.json", state)
+        # the last day of the registered test; regime_state_latest.json is the live reading once
+        # `regime-oracle live refresh` has run (regime_oracle.live), else this same file
+        _dump(exports / "regime_state_registered.json", state)
+        written.append("regime_state_registered.json")
+        if not (res / "live" / "live.json").exists():
+            _dump(exports / "regime_state_latest.json", state)
         written.append("regime_state_latest.json")
         # model parameters for the API's online filter
         for sid, st in cur["states"].items():
