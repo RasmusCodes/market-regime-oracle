@@ -20,6 +20,10 @@ labels between sweeps. We impose the identifiability constraint Var_1(x_f) < Var
 every sweep), which is adequate when the states differ clearly in volatility (check: posterior of the ordered
 variances should not pile up at the boundaries). Convergence: split R-hat and effective sample size, both
 implemented here (Gelman et al., Bayesian Data Analysis, 3rd ed., ch. 11).
+
+Multimodality: every kept draw records its log-likelihood and log posterior (log p(x | theta) + log p(theta), up to
+the constant log p(x)). :func:`group_chains` puts chains that agree (pairwise split R-hat) into one mode, so chains
+stuck in different modes can be told apart and compared by posterior density.
 """
 from __future__ import annotations
 
@@ -32,7 +36,8 @@ from . import kernels
 from .emissions import GaussianEmission, mvn_logpdf
 from .model import HiddenMarkovModel
 
-__all__ = ["GaussianHMMPrior", "BayesianGaussianHMM", "sample_invwishart", "split_rhat", "effective_sample_size"]
+__all__ = ["GaussianHMMPrior", "BayesianGaussianHMM", "sample_invwishart", "split_rhat", "effective_sample_size",
+           "group_chains"]
 
 
 def sample_invwishart(nu: float, S, rng) -> np.ndarray:
@@ -102,6 +107,25 @@ def effective_sample_size(chains) -> float:
     return float(C * N / max(tau, 1e-12))
 
 
+def group_chains(scalars: dict, logpost, rhat_max: float = 1.1) -> list[list[int]]:
+    """Group chains into posterior modes. The ungrouped chain with the highest mean log posterior seeds a mode; every
+    other ungrouped chain joins it when the split R-hat of the pair (seed, chain) is below ``rhat_max`` for every
+    scalar parameter. Repeat until all chains are grouped. Modes are returned by mean log posterior, highest first.
+    scalars: name -> (C, N) draws (e.g. :meth:`BayesianGaussianHMM.scalar_draws`); logpost: (C, N)."""
+    lp = np.asarray(logpost, float)
+    left = [int(c) for c in np.argsort(-lp.mean(axis=1), kind="stable")]
+    groups = []
+    while left:
+        seed = left.pop(0)
+        g = [seed]
+        for c in list(left):
+            if all(split_rhat(np.asarray(v)[[seed, c]]) < rhat_max for v in scalars.values()):
+                g.append(c)
+                left.remove(c)
+        groups.append(sorted(g))
+    return sorted(groups, key=lambda g: -lp[g].mean())
+
+
 @dataclass
 class GaussianHMMPrior:
     m0: np.ndarray
@@ -128,17 +152,40 @@ class GaussianHMMPrior:
                 "S0": np.asarray(self.S0).tolist(), "alpha": self.alpha, "kappa": self.kappa,
                 "alpha_pi": self.alpha_pi}
 
+    def log_density(self, A, pi, means, covs):
+        """log p(theta) under this prior, for one draw or a stack of draws (leading axes broadcast):
+        A (..., K, K), pi (..., K), means (..., K, d), covs (..., K, d, d)."""
+        from scipy.special import gammaln, multigammaln, xlogy
+        A, pi = np.asarray(A, float), np.asarray(pi, float)
+        means, covs = np.asarray(means, float), np.asarray(covs, float)
+        K, d = means.shape[-2], means.shape[-1]
+        a = self.alpha + self.kappa * np.eye(K)                       # Dirichlet parameters, one row per state
+        lp = (gammaln(a.sum(axis=1)) - gammaln(a).sum(axis=1)).sum() + xlogy(a - 1.0, A).sum(axis=(-2, -1))
+        ap = np.full(K, float(self.alpha_pi))
+        lp = lp + gammaln(ap.sum()) - gammaln(ap).sum() + xlogy(ap - 1.0, pi).sum(axis=-1)
+        V0 = np.atleast_2d(np.asarray(self.V0, float))
+        dm = means - np.asarray(self.m0, float)
+        quad = np.einsum("...ki,ij,...kj->...k", dm, np.linalg.inv(V0), dm)
+        lp = lp + (-0.5 * (d * np.log(2 * np.pi) + np.linalg.slogdet(V0)[1] + quad)).sum(axis=-1)
+        S0, nu = np.atleast_2d(np.asarray(self.S0, float)), float(self.nu0)
+        tr = np.einsum("ij,...kji->...k", S0, np.linalg.inv(covs))         # tr(S0 Sigma_k^-1)
+        liw = (0.5 * nu * np.linalg.slogdet(S0)[1] - 0.5 * nu * d * np.log(2.0) - multigammaln(0.5 * nu, d)
+               - 0.5 * (nu + d + 1) * np.linalg.slogdet(covs)[1] - 0.5 * tr)
+        return lp + liw.sum(axis=-1)
+
 
 class BayesianGaussianHMM:
     """Gibbs sampler for a K-state Gaussian HMM (full covariances)."""
 
     def __init__(self, n_states: int, prior: GaussianHMMPrior | None = None, n_iter: int = 3000, burn: int = 1000,
                  thin: int = 2, n_chains: int = 4, order_feature: int = 0, random_state=None,
-                 keep_state_probs: bool = True, relabel: str = "variance"):
+                 keep_state_probs: bool = True, relabel: str = "variance", em_starts: int = 0):
         """``relabel``: "variance" sorts states by the variance of ``order_feature`` after every sweep (an
         identifiability constraint); "pivot" permutes them to best match the EM solution (Hungarian assignment on
         standardised means and log variances; Marin, Mengersen and Robert 2005), which also separates regimes with
-        similar volatility."""
+        similar volatility. ``em_starts``: the last ``em_starts`` chains start exactly at separate single-start EM
+        fits (other local optima of the likelihood) instead of around the main EM solution; the other chains keep
+        their seeds, so they reproduce a run without them."""
         self.K = int(n_states)
         self.prior = prior
         self.n_iter, self.burn, self.thin = int(n_iter), int(burn), int(thin)
@@ -149,6 +196,9 @@ class BayesianGaussianHMM:
         if relabel not in ("variance", "pivot"):
             raise ValueError("relabel must be 'variance' or 'pivot'")
         self.relabel = relabel
+        if not 0 <= int(em_starts) <= self.n_chains:
+            raise ValueError("em_starts must be between 0 and n_chains")
+        self.em_starts = int(em_starts)
         self._pivot = None
         self.draws: dict | None = None
 
@@ -226,25 +276,57 @@ class BayesianGaussianHMM:
         out = {"A": np.empty((self.n_chains, S, self.K, self.K)), "pi": np.empty((self.n_chains, S, self.K)),
                "means": np.empty((self.n_chains, S, self.K, d)), "covs": np.empty((self.n_chains, S, self.K, d, d)),
                "loglik": np.empty((self.n_chains, S))}
+        # other EM local optima for the last em_starts chains, from a separate seed stream
+        alt = []
+        if self.em_starts:
+            base = int(self.random_state) if isinstance(self.random_state, (int, np.integer)) else 0
+            srng = np.random.default_rng([base, 7919])
+            for _ in range(self.em_starts):
+                alt.append(HiddenMarkovModel(GaussianEmission(self.K, d, "full"), n_init=1,
+                                             random_state=int(srng.integers(1 << 31)),
+                                             order_by=(self.order_feature, "var")).fit(X))
+        self.alt_em_fits_ = alt
+        self.start_kind_ = []
         state_probs = np.zeros((T, self.K)) if self.keep_state_probs else None
         for c in range(self.n_chains):
             crng = np.random.default_rng(rng.integers(1 << 63))
-            theta = self._initial(X, crng, c, em)
-            j = 0
+            a = c - (self.n_chains - self.em_starts)
+            if a >= 0:
+                theta = self._initial(X, crng, 0, alt[a])
+                self.start_kind_.append(f"EM restart {a + 1}")
+            else:
+                theta = self._initial(X, crng, c, em)
+                self.start_kind_.append("EM" if c == 0 else "around EM")
+            j, pending = 0, None
             for it in range(self.n_iter):
                 theta, s, ll = self._sweep(X, theta, crng)
+                if pending is not None:          # the forward pass of this sweep scored the draw kept last sweep
+                    out["loglik"][c, pending] = ll
+                    pending = None
                 if j < S and it == keep[j]:
                     out["A"][c, j], out["pi"][c, j], out["means"][c, j], out["covs"][c, j] = theta
-                    out["loglik"][c, j] = ll
                     if state_probs is not None:
                         state_probs[np.arange(T), s] += 1.0
+                    pending = j
                     j += 1
+            if pending is not None:
+                A_, pi_, m_, v_ = theta
+                out["loglik"][c, pending] = kernels.forward(self._logb(X, m_, v_), A_, pi_).loglik
+        out["logpost"] = out["loglik"] + self.prior.log_density(out["A"], out["pi"], out["means"], out["covs"])
         if state_probs is not None:
             state_probs /= state_probs.sum(axis=1, keepdims=True)
         self.draws = out
         self.state_probs_ = state_probs
         self.em_fit_ = em
         return self
+
+    def log_posterior(self, X, A, pi, means, covs) -> float:
+        """Unnormalised log posterior log p(x | theta) + log p(theta) of one parameter set."""
+        X = np.asarray(X, float)
+        X = X[:, None] if X.ndim == 1 else X
+        ll = kernels.forward(self._logb(X, np.asarray(means, float), np.asarray(covs, float)),
+                             np.asarray(A, float), np.asarray(pi, float)).loglik
+        return float(ll + self.prior.log_density(A, pi, means, covs))
 
     # --------------------------------------------------------------------------------------------- summaries
     def scalar_draws(self) -> dict:
@@ -279,20 +361,28 @@ class BayesianGaussianHMM:
         em = GaussianEmission(K, d, "full", means=D["means"].mean(axis=(0, 1)), covars=D["covs"].mean(axis=(0, 1)))
         return HiddenMarkovModel(em, transmat=A, startprob=np.full(K, 1.0 / K), order_by=None)
 
-    def filtered_bands(self, X, n_draws: int = 200, q=(0.05, 0.5, 0.95), rng=None) -> dict:
+    def filtered_bands(self, X, n_draws: int = 200, q=(0.05, 0.5, 0.95), rng=None, chains=None,
+                       return_draws: bool = False) -> dict:
         """Real-time (filtered) regime probabilities under parameter uncertainty: run the forward filter for
-        ``n_draws`` posterior draws and report quantiles of Pr(s_t = k | x_1..x_t) across draws."""
+        ``n_draws`` posterior draws (from ``chains`` only, if given) and report quantiles of Pr(s_t = k | x_1..x_t)
+        across draws. ``return_draws`` adds the per-draw probabilities and the (chain, draw) index of each."""
         X = np.asarray(X, float)
         X = X[:, None] if X.ndim == 1 else X
         rng = np.random.default_rng(rng)
         D = self.draws
         C, S = D["A"].shape[:2]
-        pick = rng.choice(C * S, size=min(n_draws, C * S), replace=False)
+        pool = np.arange(C * S) if chains is None else np.concatenate([np.arange(S) + c * S for c in chains])
+        pick = rng.choice(pool, size=min(n_draws, len(pool)), replace=False)
         probs = np.empty((len(pick), X.shape[0], self.K))
-        for n, idx in enumerate(pick):
-            c, s = divmod(int(idx), S)
+        idx = []
+        for n, flat in enumerate(pick):
+            c, s = divmod(int(flat), S)
+            idx.append((c, s))
             logb = self._logb(X, D["means"][c, s], D["covs"][c, s])
             pi = np.full(self.K, 1.0 / self.K)
             probs[n] = kernels.forward(logb, D["A"][c, s], pi).filtered
-        return {"quantiles": {f"q{int(100 * qq):02d}": np.quantile(probs, qq, axis=0) for qq in q},
-                "mean": probs.mean(axis=0), "n_draws": len(pick)}
+        out = {"quantiles": {f"q{int(100 * qq):02d}": np.quantile(probs, qq, axis=0) for qq in q},
+               "mean": probs.mean(axis=0), "n_draws": len(pick)}
+        if return_draws:
+            out["probs"], out["index"] = probs, idx
+        return out

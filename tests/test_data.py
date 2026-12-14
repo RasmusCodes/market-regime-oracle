@@ -94,6 +94,25 @@ def test_panel_marks_unpublished_changes_missing(tmp_path):
     assert len(man["SPY"]["sha256"]) == 64 and man["UST10Y"]["license"] == "open"
 
 
+def test_breadth6_features_are_derived_from_same_day_closes():
+    from regime_oracle.data import feature_matrix
+    from regime_oracle.data.panel import SECTORS9
+    rng = np.random.default_rng(3)
+    idx = cal(periods=12)
+    P = pd.DataFrame(rng.normal(0.0, 1.0, (12, 5)), index=idx,
+                     columns=["SPY_ret", "VIX_dlog", "UST10Y_bp", "BAA10Y_bp", "RSP_ret"])
+    sec = pd.DataFrame(rng.normal(0.0, 1.0, (12, 9)), index=idx, columns=[f"{s}_ret" for s in SECTORS9])
+    sec.iloc[0, 3] = np.nan            # a missing sector return must drop that row, not shrink the cross-section
+    sec.iloc[5, :] = 0.25              # identical sector returns: dispersion 0, clipped at 1e-3 before the log
+    X = feature_matrix(pd.concat([P, sec], axis=1), "BREADTH6")
+    assert list(X.columns) == ["SPY_ret", "VIX_dlog", "UST10Y_bp", "BAA10Y_bp", "EW_SPREAD", "SECTOR_LOGDISP"]
+    assert X.index[0] == idx[1]        # leading incomplete row trimmed
+    np.testing.assert_allclose(X["EW_SPREAD"], 3.0 * (P["RSP_ret"] - P["SPY_ret"]).iloc[1:])
+    np.testing.assert_allclose(X["SECTOR_LOGDISP"], 2.0 * np.log(sec.std(axis=1, ddof=1).clip(lower=1e-3)).iloc[1:])
+    assert X["SECTOR_LOGDISP"].loc[idx[5]] == pytest.approx(2.0 * np.log(1e-3))
+    np.testing.assert_allclose(X["VIX_dlog"], 0.2 * P["VIX_dlog"].iloc[1:])
+
+
 def test_synthetic_panel_shapes():
     P, s = synthetic_panel(800, seed=1)
     assert len(P) == 800 and set(np.unique(s)) <= {0, 1, 2}

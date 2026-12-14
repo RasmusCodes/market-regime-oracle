@@ -4,6 +4,7 @@ Writes results/final/ADV_*.json:
   ADV_current        today's regime state for the main and robustness specs (fits on all data)
   ADV_ksweep         full-sample fits of EQ1 and CORE4 for K = 2..10 (weekly probabilities, profiles) for the terminal
   ADV_bayes          Gibbs posterior of CORE4 at its BIC state count, filtered-probability bands
+  ADV_bayes_modes    exploratory: 16 longer chains of the same model grouped into posterior modes
   ADV_disagreement   real-time stress probabilities of alternative specifications on the test period
   ADV_change         rolling transition matrices and change tests
   ADV_fixed_lag      hindsight vs delay trade-off
@@ -111,6 +112,13 @@ def main(argv=None) -> int:
         res = advanced.bayesian(ctx.daily, bic_spec, relabel="pivot")
         ctx.save("ADV_bayes_pivot", {**ctx.header("ADV_bayes_pivot", {"exploratory": True}), **res})
         log("bayes (pivot relabelling) done")
+    if want("bayes_modes"):
+        # exploratory follow-up (not pre-registered): the registered chains settled in different posterior modes;
+        # run 16 longer chains (half started at other EM optima), score every draw, compare modes
+        res = advanced.bayesian_modes(ctx.daily, bic_spec)
+        ctx.save("ADV_bayes_modes", {**ctx.header("ADV_bayes_modes", {"exploratory": True}), **res})
+        log("bayes modes done: " + ", ".join(f"mode {m['mode']} chains {m['chains']} gap {m['gap_to_best']:.1f} "
+                                             f"R-hat {m['rhat_max']:.2f}" for m in res["modes"]))
     if want("disagreement"):
         ids = [f"EQ1-G2", f"EQ1-G{Kb.get('EQ1', 3)}", f"EQ1-G{Ks.get('EQ1', 6)}", "CORE4-G2", bic_spec, main_spec,
                "EQ1-GMM2", "EQ1-MSAR2"]

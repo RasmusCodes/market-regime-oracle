@@ -55,7 +55,7 @@ class ModelSpec:
         return asdict(self)
 
     def make(self, n_init: int = 3, seed: int = 0, max_iter: int = 300, tol: float = 1e-7) -> HiddenMarkovModel:
-        d = {"EQ1": 1, "FF1": 1, "CORE4": 4, "MACRO7": 7}[self.features]
+        d = {"EQ1": 1, "FF1": 1, "CORE4": 4, "MACRO7": 7, "BREADTH6": 6}[self.features]
         kw = dict(n_init=n_init, random_state=seed, max_iter=max_iter, tol=tol, sticky=self.sticky)
         if self.family in ("gaussian", "iid"):
             em = GaussianEmission(self.K, d, self.cov, min_covar=1e-4)
@@ -105,6 +105,7 @@ def _lib():
         out[f"CORE4-G{K}"] = ModelSpec(f"CORE4-G{K}", "CORE4", "gaussian", K)
         out[f"FF1-G{K}"] = ModelSpec(f"FF1-G{K}", "FF1", "gaussian", K)
         out[f"MACRO7-G{K}"] = ModelSpec(f"MACRO7-G{K}", "MACRO7", "gaussian", K)
+        out[f"BREADTH6-G{K}"] = ModelSpec(f"BREADTH6-G{K}", "BREADTH6", "gaussian", K)      # exploratory
         out[f"EQ1-IID{K}"] = ModelSpec(f"EQ1-IID{K}", "EQ1", "iid", K)
         out[f"CORE4-IID{K}"] = ModelSpec(f"CORE4-IID{K}", "CORE4", "iid", K)
         out[f"FF1-IID{K}"] = ModelSpec(f"FF1-IID{K}", "FF1", "iid", K)

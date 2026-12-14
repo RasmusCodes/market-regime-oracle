@@ -4,6 +4,7 @@
                      asset performance and correlations by regime (smoothed = description; real-time = what the
                      walk-forward filter knew)
 * bayesian           Gibbs posterior of the main model, credible intervals, filtered-probability bands
+* bayesian_modes     exploratory: 16 longer chains grouped into posterior modes by log posterior and R-hat
 * disagreement       stress probabilities of alternative specifications side by side
 * change_detection   rolling transition matrices, LR tests at pre-specified dates, sup-LR scan with bootstrap
 * fixed_lag          how much a few days of hindsight change the regime call (real data and synthetic truth)
@@ -16,13 +17,14 @@ import pandas as pd
 
 from ..data import feature_matrix, synthetic_panel
 from ..data.synthetic import SYNTHETIC_TRUTH
-from ..hmm import (BayesianGaussianHMM, OnlineRegimeFilter, fixed_lag_smoother, label_regimes, profile_regimes,
-                   rolling_transition_estimates, scan_transition_change, transition_change_test, walk_forward)
+from ..hmm import (BayesianGaussianHMM, GaussianEmission, HiddenMarkovModel, OnlineRegimeFilter, fixed_lag_smoother,
+                   label_regimes, profile_regimes, rolling_transition_estimates, scan_transition_change,
+                   transition_change_test, walk_forward)
 from .specs import get_spec
 from .stats import adjusted_rand_index
 
-__all__ = ["ASSET_UNIVERSE", "current_state", "bayesian", "disagreement", "change_detection", "fixed_lag",
-           "synthetic_check"]
+__all__ = ["ASSET_UNIVERSE", "current_state", "bayesian", "bayesian_modes", "disagreement", "change_detection",
+           "fixed_lag", "synthetic_check"]
 
 ASSET_UNIVERSE = ["SPY", "QQQ", "IWM", "DIA", "RSP", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY",
                   "XLRE", "XLC", "TLT", "IEF", "SHY", "LQD", "HYG", "GLD", "SLV", "USO", "DBC", "UUP"]
@@ -126,6 +128,95 @@ def bayesian(panel: pd.DataFrame, spec_id: str, n_iter: int = 1500, burn: int = 
             "summary": summ, "em_expected_durations": em_dur,
             "filtered_bands": {"dates": [str(d.date()) for d in tail.index], **q},
             "today_quantiles": {k: v[-1] for k, v in q.items()}}
+
+
+def bayesian_modes(panel: pd.DataFrame, spec_id: str, n_iter: int = 3000, burn: int = 1000, thin: int = 2,
+                   n_chains: int = 16, em_starts: int = 8, seed: int = 11, rhat_max: float = 1.1,
+                   n_band_draws: int = 200) -> dict:
+    """Exploratory follow-up to :func:`bayesian`: more and longer chains, half of them started at other EM local
+    optima; every draw scored by its log posterior; chains grouped into modes (:func:`group_chains`); convergence
+    and today's stress probability within each mode. Chains 0-3 repeat the registered run's chains (same seeds),
+    run for longer."""
+    from ..hmm import effective_sample_size, group_chains, split_rhat
+    from .specs import STRESS_VOL_ANN
+    spec = get_spec(spec_id)
+    X = feature_matrix(panel, spec.features)
+    Xc = X.dropna()
+    Xv = Xc.to_numpy(float)
+    b = BayesianGaussianHMM(spec.K, n_iter=n_iter, burn=burn, thin=thin, n_chains=n_chains, random_state=seed,
+                            relabel="variance", em_starts=em_starts)
+    b.fit(Xv)
+    K, D = spec.K, b.draws
+    scal = b.scalar_draws()
+    lp = D["logpost"]
+    C, S = lp.shape
+    groups = group_chains(scal, lp, rhat_max)
+    mode_of = {c: gi for gi, g in enumerate(groups) for c in g}
+    vol = np.sqrt(D["covs"][..., 0, 0]) * np.sqrt(252.0)                 # (C, S, K) annualised equity vol, %
+    dur = 1.0 / np.maximum(1.0 - np.diagonal(D["A"], axis1=2, axis2=3), 1e-12)
+    pair = np.ones((C, C))
+    for i in range(C):
+        for j in range(i + 1, C):
+            pair[i, j] = pair[j, i] = max(split_rhat(v[[i, j]]) for v in scal.values())
+    # reference points: the EM solutions the chains started from (log posterior at a point estimate, which sits
+    # above typical draws: draws average about n_params / 2 nats below the peak of their mode)
+    n_params = K * (K - 1) + (K - 1) + K * Xv.shape[1] + K * Xv.shape[1] * (Xv.shape[1] + 1) // 2
+
+    def em_point(m):
+        mu, cv = m.emission.moments()
+        return {"loglik": float(m.score(Xv)), "logpost": b.log_posterior(Xv, m.transmat_, m.startprob_, mu, cv),
+                "equity_vol_ann_pct": (np.sqrt(cv[:, 0, 0]) * np.sqrt(252.0)).round(2).tolist(),
+                "expected_duration_days": np.round(m.expected_durations(), 2).tolist()}
+
+    chains = [{"chain": c, "start": b.start_kind_[c], "mode": mode_of[c], "logpost_mean": float(lp[c].mean()),
+               "logpost_sd": float(lp[c].std(ddof=1)), "equity_vol_ann_pct": vol[c].mean(axis=0).round(2).tolist(),
+               "expected_duration_days_median": np.median(dur[c], axis=0).round(2).tolist()} for c in range(C)]
+    best = float(lp[groups[0]].mean())
+    modes, today = [], {}
+    for gi, g in enumerate(groups):
+        rows = []
+        for name, v in scal.items():
+            sub = v[g]
+            flat = sub.reshape(-1)
+            rows.append({"param": name, "mean": float(flat.mean()), "q05": float(np.quantile(flat, 0.05)),
+                         "q95": float(np.quantile(flat, 0.95)), "rhat": split_rhat(sub),
+                         "ess": effective_sample_size(sub)})
+        # EM started at the mode's posterior mean: the nearest local maximum of the likelihood
+        A_m = D["A"][g].mean(axis=(0, 1))
+        A_m /= A_m.sum(axis=1, keepdims=True)
+        start = HiddenMarkovModel(GaussianEmission(K, Xv.shape[1], "full", means=D["means"][g].mean(axis=(0, 1)),
+                                                   covars=D["covs"][g].mean(axis=(0, 1))),
+                                  transmat=A_m, startprob=np.full(K, 1.0 / K), order_by=None)
+        pol = spec.make(n_init=1, seed=0, max_iter=1000).fit(Xv, init_from=start)
+        spec.canonical_order(pol)
+        polished = {**em_point(pol), "n_iter": int(pol.fit_info_.n_iter), "converged": bool(pol.fit_info_.converged)}
+        bands = b.filtered_bands(X.to_numpy(float), n_draws=min(n_band_draws, len(g) * S), rng=seed + gi, chains=g,
+                                 return_draws=True)
+        stress = np.array([bands["probs"][n, -1][vol[c, s] >= STRESS_VOL_ANN].sum()
+                           for n, (c, s) in enumerate(bands["index"])])
+        modes.append({"mode": gi, "chains": g, "starts": [b.start_kind_[c] for c in g], "n_draws": len(g) * S,
+                      "logpost_mean": float(lp[g].mean()), "logpost_max": float(lp[g].max()),
+                      "gap_to_best": float(lp[g].mean() - best),
+                      "rhat_max": float(np.nanmax([r["rhat"] for r in rows])),
+                      "ess_min": float(np.nanmin([r["ess"] for r in rows])),
+                      "equity_vol_ann_pct": vol[g].mean(axis=(0, 1)).round(2).tolist(),
+                      "expected_duration_days_median": np.median(dur[g], axis=(0, 1)).round(2).tolist(),
+                      "stress_today": {"q05": float(np.quantile(stress, 0.05)), "q50": float(np.median(stress)),
+                                       "q95": float(np.quantile(stress, 0.95))},
+                      "state_probs_today": {k: np.round(v[-1], 4).tolist() for k, v in bands["quantiles"].items()},
+                      "em_from_mode": polished, "summary": rows})
+    pooled = b.filtered_bands(X.to_numpy(float), n_draws=n_band_draws, rng=seed, return_draws=True)
+    ps = np.array([pooled["probs"][n, -1][vol[c, s] >= STRESS_VOL_ANN].sum() for n, (c, s) in enumerate(pooled["index"])])
+    return {"spec": spec.to_dict(), "as_of": str(X.index[-1].date()), "n_obs": int(len(Xv)),
+            "settings": {"n_iter": n_iter, "burn": burn, "thin": thin, "n_chains": n_chains, "em_starts": em_starts,
+                         "seed": seed, "relabel": "variance", "rhat_max_for_grouping": rhat_max,
+                         "prior": b.prior.to_dict()},
+            "n_params": int(n_params), "chains": chains, "modes": modes,
+            "pairwise_rhat_max": np.round(pair, 3).tolist(),
+            "em_main": em_point(b.em_fit_), "em_restarts": [em_point(m) for m in b.alt_em_fits_],
+            "stress_today_pooled": {"q05": float(np.quantile(ps, 0.05)), "q50": float(np.median(ps)),
+                                    "q95": float(np.quantile(ps, 0.95))},
+            "stress_vol_ann": STRESS_VOL_ANN}
 
 
 def disagreement(runs: dict) -> dict:

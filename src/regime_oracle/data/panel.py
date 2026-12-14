@@ -43,6 +43,12 @@ FEATURE_SETS = {
                                              "GLD_ret"],
                "scale": [1.0, 0.2, 0.2, 0.5, 2.0, 0.5, 1.0],
                "description": "CORE4 plus dollar index (%x2), oil ETF (%/2) and gold ETF (%) returns; from 2006"},
+    # exploratory, added after the registered test (scales from pre-2013 standard deviations: 0.36 and 0.56)
+    "BREADTH6": {"panel": "daily", "columns": ["SPY_ret", "VIX_dlog", "UST10Y_bp", "BAA10Y_bp", "EW_SPREAD",
+                                               "SECTOR_LOGDISP"],
+                 "scale": [1.0, 0.2, 0.2, 0.5, 3.0, 2.0],
+                 "description": "CORE4 plus equal- minus cap-weighted S&P 500 return (RSP - SPY, %x3) and the log "
+                                "cross-sectional sd of the nine sector SPDR returns (x2); from 2003-05"},
     "FF1": {"panel": "french", "columns": ["FF_MKT"], "scale": [1.0],
             "description": "US total stock market daily return (%), Fama-French, 1926 onwards"},
 }
@@ -162,6 +168,10 @@ def feature_matrix(panel: pd.DataFrame, name: str, start=None, end=None) -> pd.D
     """Scaled model inputs for feature set ``name``; rows with any missing input are dropped (reported by caller)."""
     fs = FEATURE_SETS[name]
     cols = fs["columns"]
+    if name == "BREADTH6":                       # derived from same-day closes, so as point-in-time as SPY itself
+        sec = panel[[f"{s}_ret" for s in SECTORS9]]
+        panel = panel.assign(EW_SPREAD=panel["RSP_ret"] - panel["SPY_ret"],
+                             SECTOR_LOGDISP=np.log(sec.std(axis=1, ddof=1, skipna=False).clip(lower=1e-3)))
     X = panel[cols].copy()
     if name == "FF1":
         X["FF_MKT"] = panel["FF_MKT_logret"]
