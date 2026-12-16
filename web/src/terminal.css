@@ -55,11 +55,15 @@
 .mro .mro-tabs button:focus-visible, .mro button:focus-visible, .mro select:focus-visible, .mro input:focus-visible {
   outline: 2px solid var(--mro-accent); outline-offset: 2px; }
 .mro .panel[hidden] { display: none; }
+/* Breakpoints follow the terminal's own width (container queries), so it also lays out well inside a narrower page
+   column; the viewport rule is the fallback for browsers without container queries. */
+.mro { container-type: inline-size; }
 .mro .grid { display: grid; gap: 14px; }
 .mro .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mro .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mro .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
 .mro .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 860px) { .mro .g2, .mro .g3 { grid-template-columns: minmax(0, 1fr); } .mro .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .mro .g2 { grid-template-columns: minmax(0, 1fr); } .mro .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 860px) { .mro .g2 { grid-template-columns: minmax(0, 1fr); } .mro .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mro .card { background: var(--mro-surface); border: 1px solid var(--mro-rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
 .mro .card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 650; color: var(--mro-ink); }
 .mro .card p { margin: 4px 0; }
