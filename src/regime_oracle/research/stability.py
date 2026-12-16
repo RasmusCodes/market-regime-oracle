@@ -1,7 +1,7 @@
 """How stable are regimes across estimation windows?
 
-For rolling windows (e.g. 10 years, moving one year at a time) we fit K = 1..Kmax, record the BIC choice, the
-parameters of a fixed-K model in canonical (ascending volatility) order, and its Viterbi path. Stability is then
+For rolling windows (e.g. 10 years, moving one year at a time) K = 1..Kmax is fitted, the BIC choice is recorded, and the
+parameters of a fixed-K model (in canonical, ascending-volatility order) and its Viterbi path are stored. Stability is then
 measured by (a) the spread of state volatilities, means and persistence across windows, (b) the adjusted Rand
 index between the paths two overlapping windows assign to their common days, and (c) the BIC-selected K.
 """

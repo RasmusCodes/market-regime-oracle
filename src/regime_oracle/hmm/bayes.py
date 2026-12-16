@@ -16,7 +16,7 @@ One Gibbs sweep draws, in turn, from exact full conditionals:
     5. Sig_k | mu_k, s, x      InvWishart(nu0 + n_k, S0 + sum (x - mu_k)(x - mu_k)')
 
 Label switching: the likelihood is invariant to permuting state labels, so an unconstrained sampler can swap
-labels between sweeps. We impose the identifiability constraint Var_1(x_f) < Var_2(x_f) < ... (relabel after
+labels between sweeps. The identifiability constraint is imposed: Var_1(x_f) < Var_2(x_f) < ... (relabel after
 every sweep), which is adequate when the states differ clearly in volatility (check: posterior of the ordered
 variances should not pile up at the boundaries). Convergence: split R-hat and effective sample size, both
 implemented here (Gelman et al., Bayesian Data Analysis, 3rd ed., ch. 11).

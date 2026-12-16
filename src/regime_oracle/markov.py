@@ -196,7 +196,7 @@ def fit_mle(states, K: int | None = None, pseudo_count: float = 0.0) -> Transiti
 
 def sojourn_times(states) -> dict:
     """Run lengths per state. Returns {state: {"complete": array, "censored": array}}; the first and last runs
-    are censored (we do not see when they started or ended)."""
+    are censored (their start and end are not observed)."""
     s = np.asarray(states)
     if len(s) == 0:
         return {}

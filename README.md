@@ -5,9 +5,10 @@ NumPy, checked against hmmlearn and statsmodels, run on point-in-time market dat
 out-of-sample experiments.
 
 **Interactive terminal:** [rasmuscodes.github.io/projects/market-regime-oracle/](https://rasmuscodes.github.io/projects/market-regime-oracle/)
-- today's regime probabilities from four models, a state-count slider (2-10 regimes), a replay of what the model knew
-in real time against what it says with hindsight, the regime-aware portfolios with a live cost slider, every
-pre-registered test, and a math lab that runs the forward-backward, Viterbi and Baum-Welch algorithms in the browser.
+- the latest regime probabilities from four models (updated each weekday after the close), a state-count slider (2-10
+regimes), a replay of what the model knew in real time against what it says with hindsight, the regime-aware
+portfolios with a live cost slider, every pre-registered test, and a math lab that runs the forward-backward, Viterbi
+and Baum-Welch algorithms in the browser.
 
 ## What it found (test period 2013-2026; 1995-2026 for the 1926+ market series)
 
@@ -24,8 +25,13 @@ The hypotheses and decision rules were pushed to GitHub ([pre-registration](docs
 
 Out-of-sample likelihood keeps improving up to six states for daily data: what an HMM finds in returns is largely a
 discretised, persistent volatility state plus short-lived states for fat tails - useful for forecasting risk, not for
-timing crises. On the last day in the data (25 November 2026) the models disagree: the four-input models put the
-stress probability near 1%, the SPY-only models at 21-71%.
+timing crises. On the last day of the registered sample (25 November 2026) the models disagree: the four-input models
+put the stress probability near 1%, the SPY-only models at 21-71%. Since then a weekday job has continued the same
+walk-forward and recorded every new reading in an append-only ledger ([results/live/ledger.csv](results/live/ledger.csv)).
+
+Follow-ups after the test, labelled exploratory in the report (sections 10-12): the Gibbs sampler's failure to converge
+for the four-state model is two separate posterior modes, and the registered EM fit sits in the lower one; adding the
+dollar, oil and gold (MACRO7) or market breadth (BREADTH6) changes none of the answers above.
 
 ## What is implemented
 
@@ -37,17 +43,21 @@ stress probability near 1%, the SPY-only models at 21-71%.
   out-of-sample likelihood; transition-matrix change tests (LR, sup-LR with bootstrap, rolling Dirichlet, CUSUM);
   rule-based regime labelling. Compiled with numba, with a line-by-line NumPy reference.
 * **Checks**: brute-force path enumeration, identical answers to hmmlearn (1e-11) and statsmodels, a replication of
-  Hamilton (1989), a synthetic panel with known regimes, and a JavaScript port that matches Python on 29 checks.
+  Hamilton (1989), a synthetic panel with known regimes, and a TypeScript port that matches Python on 29 reference checks.
 * **Data** (`regime_oracle.data`): Yahoo, FRED and Kenneth French sources configured in YAML, a provenance manifest,
   availability rules for point-in-time panels ([docs/DATA.md](docs/DATA.md)).
 * **Research** (`regime_oracle.research`): walk-forward model runs, volatility forecasts against EWMA/HAR/GARCH/VIX,
   backtests with costs, turnover and a no-trade band against buy-and-hold, 60/40, volatility targeting and momentum,
-  stability across windows, crisis timing, Bayesian uncertainty, model disagreement.
+  stability across windows, crisis timing, Bayesian uncertainty, model disagreement; exploratory follow-ups
+  (posterior modes of the Gibbs sampler, wider input sets).
+* **Live record** (`regime_oracle.live`): after each weekday close the four primary models take the new data, refit on
+  the first trading day of each month exactly as in the test, and append one row per model to
+  `results/live/ledger.csv` (first write wins: a reading is never revised). The terminal reads the newest `live.json`.
 * **Tutorial** ([docs/tutorial](docs/tutorial/README.md)): eleven chapters deriving every algorithm, with figures of
   intermediate quantities.
 * **Interfaces** ([docs/API.md](docs/API.md)): Python, a `regime-oracle` command line, an optional FastAPI service with
   an online-filter endpoint, standardised JSON/CSV exports with schemas, `rts.yaml` and quant-research-os run
-  manifests.
+  manifests, and SQL over all of it with DuckDB (`regime-oracle sql`).
 
 ## Layout
 
@@ -57,31 +67,54 @@ tests/               pytest suite (synthetic data; no market data needed)
 scripts/             fetch_data.py, figure and golden-value generators
 docs/                PREREGISTRATION.md, tutorial/, DATA.md, API.md, ARCHITECTURE.md
 reports/             REPORT.md and figures
-results/             dev/ and final/ experiment outputs, exports/, manifests/
+results/             dev/ and final/ experiment outputs, exports/, manifests/, live/ (the weekday ledger)
 schemas/             JSON Schemas of the exported documents
-web/                 the terminal (vanilla JS, Plotly), js/hmm.js engine, test/ parity checks
+web/                 the terminal: React + TypeScript in src/ (engine port src/engine/hmm.ts), parity tests in
+                     tests/, data bundles in data/; scripts/build_web.py builds it into web/dist
 ```
 
 ## Reproduce
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install --no-deps -e .
-pytest -q                                                   # 73 tests, synthetic data only
+pytest -q                                                   # 87 tests, synthetic data only
 python scripts/fetch_data.py                                # download and build the panels
 python -m regime_oracle.research.run --phase dev            # development (train -> validation)
 python -m regime_oracle.research.run --phase final          # the pre-registered test (hours)
 python -m regime_oracle.research.run_advanced               # current regime, Bayes, disagreement, change tests
-regime-oracle export && regime-oracle web                   # exports and the terminal's data bundle
-python -m http.server -d web 8887                           # open http://127.0.0.1:8887/
+regime-oracle export && regime-oracle web                   # exports and the terminal's data bundles
+pip install mini-racer==0.14.1                              # the TypeScript compiler runs in V8: no Node needed
+python scripts/build_web.py --test                          # type check, 31 engine checks, build web/dist
+python -m http.server -d web/dist 8887                      # open http://127.0.0.1:8887/
+regime-oracle live init && regime-oracle live refresh       # continue the walk-forward to the latest close
+regime-oracle sql --list                                    # DuckDB views (pip install duckdb)
 ```
+
+The weekday job on Windows: `scripts/install_live_task.ps1` registers a scheduled task ("regime-oracle live refresh",
+Monday to Friday 18:45 local time) that runs `regime-oracle live refresh --commit --push`; it commits only the live
+files, and only when local `main` matches `origin/main`. Remove it with
+`powershell -ExecutionPolicy Bypass -File scripts\install_live_task.ps1 -Remove`.
+
+## Design choices
+
+* **The terminal is React + TypeScript, built without Node.** `scripts/build_web.py` runs the official TypeScript
+  compiler (5.6.3) inside V8 through [mini-racer](https://pypi.org/project/mini-racer/), type-checks in strict mode,
+  bundles the modules, and loads the published UMD builds of React 18 and the cartesian Plotly bundle, each pinned by
+  sha512 in `web/vendor.lock.json`. One Python environment builds and tests everything; CI repeats the type check with
+  Node and npm (`npm run typecheck`) to show the two toolchains agree. The data comes in three files - the core bundle
+  first, the state-count sweep and the backtests only when their tabs are opened - so the first load is about 0.8 MB
+  compressed instead of 2.4 MB.
+* **Files are the store; DuckDB is the query layer.** The research reads and writes Parquet, CSV and JSON, and those
+  files are what is committed and versioned. `regime_oracle.sql` puts DuckDB views over them (exports, the live
+  ledger, local panels) instead of keeping a database that would have to be kept in sync with the files.
 
 ## What is and isn't in this repository
 
 In: all code, tests, the tutorial, the report and its figures, experiment outputs (model parameters, probabilities,
-statistics, strategy performance), exports and the terminal with its derived-data bundle. Not in: market data. Yahoo
-prices, Cboe's VIX, Moody's spreads and the Fama-French returns are downloaded by the scripts for research and never
-redistributed row by row; `export.web.assert_policy` checks the terminal bundle. Backtests are historical simulations
-with estimated costs and nothing here is investment advice.
+statistics, strategy performance), exports, the live ledger and the terminal with its derived-data bundles. Not in:
+market data. Yahoo prices, Cboe's VIX, Moody's spreads and the Fama-French returns are downloaded by the scripts for
+research and never redistributed row by row; `export.web.assert_policy` checks every terminal bundle and `live.json`.
+Backtests are historical simulations with estimated costs and nothing here is investment advice.
 
 ## License
 

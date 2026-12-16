@@ -2,9 +2,9 @@
 
 ## Intuition
 
-In markets we never observe the regime; we observe returns, volatility, yields. A hidden Markov model (HMM) says: a
+In markets the regime is never observed; returns, volatility and yields are. A hidden Markov model (HMM) says: a
 Markov chain picks the regime, and the regime picks the distribution today's data come from. A calm regime draws small
-returns, a crisis regime large ones. The question "which regime are we in?" becomes Bayesian inference: combine what
+returns, a crisis regime large ones. The question "which regime is the market in?" becomes Bayesian inference: combine what
 the chain predicts from yesterday with how well each regime explains today's data.
 
 ## The model
@@ -52,8 +52,8 @@ out-of-sample predictive score used for model comparison (chapter 9).
 The unnormalised $\alpha_t$ is a product of $t$ densities and underflows to zero after a few hundred days. Two
 remedies, both implemented (`hmm/kernels.py`):
 
-* **Scaling** (Rabiner 1989): carry $\hat\alpha_t$ and $\log c_t$ instead. We additionally divide each row of
-  densities by its maximum before exponentiating, $\tilde b_t(k)=\exp(\log b_k(x_t)-m_t)$ with
+* **Scaling** (Rabiner 1989): carry $\hat\alpha_t$ and $\log c_t$ instead. Each row of
+  densities is additionally divided by its maximum before exponentiating, $\tilde b_t(k)=\exp(\log b_k(x_t)-m_t)$ with
   $m_t=\max_k\log b_k(x_t)$, so $\tilde b\in(0,1]$ and the shift is added back: $\log c_t = \log\tilde c_t + m_t$.
   This handles multivariate densities that are huge or tiny.
 * **Log space**: $\log\alpha_t(j) = \operatorname{logsumexp}_i(\log\alpha_{t-1}(i)+\log A_{ij}) + \log b_j(x_t)$.

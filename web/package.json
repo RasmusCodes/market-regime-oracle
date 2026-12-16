@@ -1,7 +1,20 @@
 {
   "name": "market-regime-oracle-terminal",
   "private": true,
-  "type": "module",
-  "description": "Static research terminal (no build step). Node is only used in CI to run web/test/run_node.mjs.",
-  "license": "MIT"
+  "version": "1.0.0",
+  "description": "Research terminal for the Market Regime Oracle (React + TypeScript). The canonical build is scripts/build_web.py, which needs no Node; with Node the same sources type-check with `npm run typecheck`.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "plotly.js-cartesian-dist-min": "2.35.2"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1"
+  }
 }

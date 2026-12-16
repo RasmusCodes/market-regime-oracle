@@ -20,6 +20,11 @@ predicts tomorrow's distribution clearly better than a model without memory, and
 competitive with the standard econometric ones. It does not see crises coming, its regimes are not uniquely defined,
 and trading on it did not beat simple risk-managed portfolios after costs in 2013-2026.
 
+After the test (exploratory, sections 10-12): the Gibbs sampler's failure to converge turned out to be two separate
+posterior modes, with the registered EM fit of the four-state model in the lower one; wider input sets (dollar, oil
+and gold; market breadth) improved nothing; and a weekday job keeps an append-only record of live readings from
+27 November 2026.
+
 ![Real-time vs hindsight stress probability](figures/realtime_vs_hindsight.png)
 
 ## 1. Data
@@ -51,16 +56,18 @@ Everything is implemented from scratch in NumPy (compiled with numba when availa
 reference): Markov chains, scaled and log-space forward-backward, Viterbi, FFBS, Baum-Welch for Gaussian,
 multivariate Gaussian, Gaussian-mixture and autoregressive emissions, Hamilton's switching-mean AR, a Gibbs sampler,
 online and fixed-lag filtering, walk-forward estimation, transition-change tests. The mathematics is derived in the
-[tutorial](../docs/tutorial/README.md). Checks (all in `tests/`, 73 tests, plus 29 JavaScript parity checks):
+[tutorial](../docs/tutorial/README.md). Checks (87 tests in `tests/`, plus 31 checks of the browser engine in
+`web/tests/`):
 
 * Forward, backward, smoothing, pair probabilities and Viterbi equal brute-force enumeration of every state path to
   1e-10; the compiled and reference implementations agree to 1e-12 on 4,000 days.
 * Same parameters, same answers as **hmmlearn** (log-likelihood to a relative 1e-11, posteriors to 1e-9, identical
   Viterbi paths, Gaussian-mixture emissions included); fitted optimum equal to hmmlearn's best of five restarts.
-* **Hamilton (1989)** replicated: our MLE of the switching-mean AR(4) on US GNP reproduces his Table I
+* **Hamilton (1989)** replicated: the MLE of the switching-mean AR(4) on US GNP reproduces his Table I
   (mu = -0.358 / 1.163, phi = 0.014, -0.058, -0.247, -0.213, sigma = 0.769, staying probabilities 0.755 / 0.904) and
   statsmodels' log-likelihood (-181.263).
-* The browser engine (JavaScript) matches the Python one on 29 reference checks to machine precision.
+* The browser engine (TypeScript) matches the Python one on 29 reference checks to machine precision; two more
+  checks cover its seeded simulation and default starting values.
 * **Synthetic panel with known regimes**: both BIC and out-of-sample likelihood choose the true three states; the
   transition matrix is recovered within 0.009 and volatilities within 7%; the real-time filter classifies 91.5% of
   days correctly (96.7% with hindsight smoothing) and detected all 17 crisis spells with a median delay of 2 days.
@@ -237,7 +244,93 @@ sweeps, 500 burn-in) on CORE4-G4:
 * Consequence: a single EM fit understates the uncertainty about these states, and today's posterior band for the
   recovery state's probability is wide (5-95%: 0.24-0.85, against 0.30 from the EM fit).
 
-## 11. What changed during development and what failed
+**Second follow-up (exploratory, December 2026): the EM fit is a local optimum.** The sampler now records the exact
+log posterior of every kept draw, and chains are grouped into modes by pairwise split R-hat (below 1.1 = same mode).
+Sixteen chains x 3,000 sweeps (1,000 burn-in, every second draw kept): chain 0 starts at the EM fit, chains 1-7 at
+over-dispersed points around it, chains 8-15 at eight further EM fits from independent k-means starts
+(`research.advanced.bayesian_modes`, `results/final/ADV_bayes_modes.json`).
+
+| Mode | Chains | Mean log posterior | Split R-hat / min ESS | Equity volatility of the four states | Expected stays (days) | Stress today (5-95%) |
+|---|---|---|---|---|---|---|
+| A | 6 (all from dispersed starts) | -48,202.8 | 1.011 / 663 | 8.2%, 17.7%, 19.3%, 52.5% | 8.8, 3.3, 19.9, 3.4 | 2.2-5.0% |
+| B | 10 (the EM start, one dispersed start, all eight EM restarts) | -48,281.7 (79 lower) | 1.004 / 1,871 | 10.6%, 11.4%, 21.1%, 53.6% | 26.6, 28.5, 19.8, 2.7 | 0.5-1.1% |
+
+* **Within a mode the sampler converges** (split R-hat 1.00-1.01); between modes the smallest pairwise R-hat is 9.8,
+  so no chain crossed in 3,000 sweeps. The "non-convergence" of the registered run was two well-separated modes.
+* **Mode A fits better.** EM started from mode A's posterior mean converges in 14 iterations to a log-likelihood of
+  -48,077.8, against -48,158.2 for the registered fit: 80 units higher with the same 71 parameters. Mode B is the
+  registered solution: EM from its posterior mean returns to it, and all eight independent EM restarts converge to it
+  (log-likelihoods within 0.0004 of each other). So restarting EM, the usual remedy, never finds the better optimum here; local
+  stochastic moves from near the EM fit do. A consistency check: draws in mode B sit on average 34.5 units of log
+  posterior below the EM point, close to the 35.5 (= parameters / 2) expected for a well-identified mode.
+* **What differs:** mode A replaces the two calm 11% states of the registered fit with one calmer 8% state and splits
+  the 18-21% range into a short-lived (3-day) and a persistent (20-day) state - more of the short "outlier state"
+  structure already seen in the six-state models (section 3).
+* **Today's reading does not depend on it:** both modes say "not stressed" (2-5% and 0.5-1%). The pooled band over all
+  chains (0.6-4.4%) mixes the modes by how many chains happened to land in each, which is not a posterior weight; a
+  proper weighting needs a marginal likelihood per mode, which was not computed.
+* **What it does not change:** the pre-registered tests used the registered estimation procedure, and their results
+  stand as results *of that procedure*. Whether better optimisation (mode A-type fits) would forecast better out of
+  sample was not tested.
+
+## 11. Exploratory: more inputs (dollar, oil, gold; market breadth)
+
+The registered models use one or four inputs. Two wider input sets, run after the registered results were known
+and therefore **exploratory** (no correction for the 32 tests that involve the new inputs; a nominal p < 0.05 or two
+is expected by chance):
+
+* **MACRO7** - CORE4 plus the dollar index, the oil ETF and the gold ETF (defined before registration but never fitted;
+  data from April 2006).
+* **BREADTH6** - CORE4 plus equal-weight minus cap-weight S&P 500 return (RSP - SPY) and the log cross-sectional
+  standard deviation of the nine sector SPDR returns (defined in December 2026; data from May 2003; scales fixed from
+  pre-2013 standard deviations).
+
+Same protocol as the registered models: walk-forward on the test period 2013-01-02 to 2026-11-25, monthly refits on
+all earlier data, compared with CORE4 at the same number of states (`research.run_explore`,
+`results/final/EXP_features.json`). The CORE4 rows reproduce the registered numbers. Note that the wider sets start
+with less training history (7 and 10 years at the first refit, against 20 for CORE4).
+
+| Model | QLIKE, 5 days | QLIKE, 21 days | R-RISK minus STATIC, Sharpe (p) | Crisis AUC (10% fall within 63 days) | Turned on before the peak |
+|---|---|---|---|---|---|
+| EWMA | 0.559 | 0.551 | | | |
+| 21-day realised volatility | | | | 0.638 | 0 of 4 |
+| CORE4-G4 | 0.576 | 0.492 | +0.09 (0.12) | 0.581 | 1 of 4 |
+| MACRO7-G4 | 0.613 | 0.538 | +0.04 (0.29) | 0.560 | 2 of 4 |
+| BREADTH6-G4 | 0.583 | 0.487 | +0.01 (0.39) | 0.559 | 1 of 4 |
+| CORE4-G6 | 0.516 | 0.442 | +0.07 (0.18) | 0.569 | 2 of 4 |
+| MACRO7-G6 | 0.604 | 0.538 | -0.00 (0.44) | 0.477 | 3 of 4 |
+| BREADTH6-G6 | 0.562 | 0.463 | -0.03 (0.60) | 0.663 | 3 of 4 |
+
+* **Volatility: worse, not better.** MACRO7 forecasts worse than CORE4 at the same K (six-state: Diebold-Mariano
+  +5.6 at 5 days and +4.1 at 21 days, p < 0.001; four-state: p = 0.03 at 5 days). BREADTH6-G6 is worse than
+  CORE4-G6 at 5 days (DM +3.1, p = 0.002) and level at 21 days; BREADTH6-G4 ties CORE4-G4. None of the four beats
+  EWMA (all p > 0.16). This repeats section 5, where the SPY-only model forecast volatility better than the
+  four-input one.
+* **Allocation: no gain.** The regime risk-switch's small edge over the static mix shrinks with the wider inputs (all
+  p >= 0.29); regime mean-variance still loses 0.57-0.92 of Sharpe ratio to the static mix.
+* **Crises.** BREADTH6-G6 has the highest crisis AUC of any regime model in this study (0.663, 90% interval
+  0.55-0.76) and the only one above realised volatility, but the difference is not significant (+0.025, one-sided
+  p = 0.27). It and MACRO7-G6 switched on before the peak in 3 of 4 drawdowns, partly because they are on more
+  often: their average stress probability is 10.6% and 7.5%, against 3.5% for CORE4-G6, and MACRO7-G6's AUC (0.48)
+  is no better than chance.
+* All four agree with CORE4 at the same K on "stress or not" on 91-97% of days.
+
+Adding the dollar, oil and gold or the breadth inputs fixes none of the failed hypotheses.
+
+## 12. Live readings after the registered sample
+
+Every number in sections 3-11 uses data to 25 November 2026 (30 September for the long history); the registered
+samples are frozen in code (`REGISTERED_END` in `research/specs.py`). After that date a weekday job
+(`regime-oracle live refresh`, run by `scripts/install_live_task.ps1` at 18:45 local time) fetches new data into a
+separate store, refits on the same monthly schedule as the walk-forward, filters each new day with the current fit,
+and appends one row per model and day to `results/live/ledger.csv`. A recorded row is never rewritten (first write
+wins), and each row carries the time it was recorded, the fit date, missing inputs and the code commit. The rows for
+27 November to 7 December were computed on 8 December from the data available on each date; from 8 December on each
+reading was recorded within a day of the close. Rows recorded before the label revision (section 13) keep the old
+duplicate labels "(1)"/"(2)". The terminal reads the latest reading from `results/live/live.json`. These readings are
+a running out-of-sample record, not part of the pre-registered tests.
+
+## 13. What changed during development and what failed
 
 * **State count at the boundary.** The pre-specified selection rule picked K = 6, the edge of its range; kept as
   primary, with the BIC choices as pre-registered robustness variants.
@@ -248,10 +341,15 @@ sweeps, 500 burn-in) on CORE4-G4:
 * **After registration** a bookkeeping error was found: the recorded EM objective added the variance regulariser of
   the unfitted template instead of the current model. It changed neither estimates nor stopping (for every research
   model that term was zero, so stopping and restart choice used the log-likelihood, as now documented); fixed.
+* **Labels revised after the test** (December 2026): states whose rule-table labels coincided were numbered "(1)",
+  "(2)"; they now carry their equity volatility ("Low-volatility expansion (8% vol)") and, for states that last under
+  three days on average, their typical spell ("(3-day spells)"). Labels are applied after estimation and changed no
+  estimate or test.
 * **Failed hypotheses:** Q3 (regime allocation), Q5 (anticipation), half of Q2 (CORE4 vs EWMA); the Gibbs sampler's
-  convergence on CORE4-G4; regime mean-variance in every configuration.
+  convergence on CORE4-G4 (explained afterwards as two posterior modes, section 10); regime mean-variance in every
+  configuration; wider input sets (section 11).
 
-## 12. Limitations
+## 14. Limitations
 
 * One test period per panel; 2013-2026 contains four large drawdowns, so crisis statistics rest on few episodes.
 * The analyst knew the broad history of 2013-2026; the pre-registration constrains choices, not knowledge.
@@ -261,15 +359,17 @@ sweeps, 500 burn-in) on CORE4-G4:
 * Costs are proportional estimates; ETF borrowing, taxes and market impact at size are not modelled.
 * Data are vendor data (Yahoo, Cboe via FRED, Moody's, Fama-French) used for research and not redistributed.
 
-## 13. Reproduce
+## 15. Reproduce
 
 ```bash
 python scripts/fetch_data.py                             # data and panels (about 2 minutes)
 python -m regime_oracle.research.run --phase dev         # development on train/validation
 python -m regime_oracle.research.run --phase final       # the pre-registered test (hours on a laptop)
-python -m regime_oracle.research.run_advanced            # sections 9-10
+python -m regime_oracle.research.run_advanced            # sections 9-10 (--only bayes_modes: the 16-chain run)
+python -m regime_oracle.research.run_explore             # section 11 (about 12 minutes)
 python scripts/make_report_figures.py
 regime-oracle export && regime-oracle web                # standardised exports and the terminal bundle
+regime-oracle live refresh                               # section 12: extend the live ledger to the last close
 ```
 
 Results: `results/dev/`, `results/final/` (JSON with provenance headers), `results/exports/` (standardised JSON/CSV),

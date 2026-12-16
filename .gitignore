@@ -15,3 +15,8 @@ __pycache__/
 /scratch/
 /pip_install.log
 /pip_install.err
+
+# web build intermediates and output (rebuilt by scripts/build_web.py)
+/web/.vendor-cache/
+/web/node_modules/
+/web/dist/

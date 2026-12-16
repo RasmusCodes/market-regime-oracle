@@ -171,7 +171,7 @@ def fig_hamilton():
     for a, b in [(1953.5, 1954.25), (1957.5, 1958.25), (1960.25, 1961.0), (1969.75, 1970.75), (1973.75, 1975.0),
                  (1980.0, 1980.5), (1981.5, 1982.75)]:
         ax.axvspan(a, b, color="k", alpha=0.08)
-    ax.set(title="Hamilton (1989) switching-mean AR(4) on US GNP growth, our MLE (NBER recessions shaded)",
+    ax.set(title="Hamilton (1989) switching-mean AR(4) on US GNP growth, maximum likelihood fit (NBER recessions shaded)",
            xlabel="year", ylim=(-0.03, 1.03))
     ax.legend(frameon=False)
     save(fig, "07_hamilton.png")

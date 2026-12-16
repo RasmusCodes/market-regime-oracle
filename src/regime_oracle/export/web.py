@@ -1,4 +1,5 @@
-"""Build the terminal's data bundle (web/data/bundle.json) from results/ - derived analytics only.
+"""Build the terminal's data bundle (web/data/bundle.json, plus bundle_ksweep.json and bundle_portfolio.json, which
+the terminal loads when their tabs open) from results/ - derived analytics only.
 
 Policy (same as the other public demos): no row-level vendor data (prices, returns, index levels, VIX, Moody's
 spreads). The bundle carries model outputs (probabilities, fitted parameters, regime statistics), experiment results
@@ -152,15 +153,16 @@ def build_bundle(root: Path | None = None, out: Path | None = None) -> dict:
     if e3:
         blocks = {}
         for b, blk in e3["blocks"].items():
-            blocks[b] = {"summary": _r(blk["summary"], 5), "wealth_weekly": blk.get("wealth_weekly")}
+            blocks[b] = {"summary": _r(blk["summary"], 5)}
             p = final / f"E3_returns_{b}.parquet"
             if p.exists():
+                # weekly net returns at the base cost and, as "<name>|high", at the high cost: the terminal's cost
+                # slider interpolates between the two (a "|high" series equal to the base one is left out)
                 R = pd.read_parquet(p)
-                base = [c for c in R.columns if "|" not in c]
-                wk = R[base].groupby(R.index.to_period("W-FRI"))
-                blocks[b]["weekly_net"] = {c: _r(((1 + R[c]).groupby(R.index.to_period("W-FRI")).prod() - 1).tolist(), 6)
-                                           for c in base}
-                blocks[b]["weeks"] = [str(p_.end_time.date()) for p_ in wk.size().index]
+                W = (1 + R).groupby(R.index.to_period("W-FRI")).prod() - 1
+                keep = [c for c in W.columns if "|" not in c or not np.allclose(W[c], W[c.split("|")[0]], atol=1e-9)]
+                blocks[b]["weekly_net"] = {c: _r(W[c].tolist(), 6) for c in keep}
+                blocks[b]["weeks"] = [str(p_.end_time.date()) for p_ in W.index]
         B["E3"] = {"blocks": blocks, "tests": _r(e3["tests"], 5), "primary_block": e3.get("primary_block"),
                    "costs_bps": e3.get("costs_bps"), "band": e3.get("band")}
     e4 = _load(final / "E4_stability.json")
@@ -188,6 +190,26 @@ def build_bundle(root: Path | None = None, out: Path | None = None) -> dict:
                                                                range(np.asarray(fb[q]).shape[1])]
                                                            for q in fb if q.startswith("q")}}
         B[f"adv_{name}"] = _r(d, 5)
+    # exploratory follow-ups (December 2026, after the registered test)
+    bm = _load(final / "ADV_bayes_modes.json")
+    if bm:
+        st = {k: v for k, v in bm["settings"].items() if k != "prior"}
+        B["adv_bayes_modes"] = _r({
+            "spec": bm["spec"]["id"], "as_of": bm["as_of"], "n_obs": bm["n_obs"], "n_params": bm["n_params"],
+            "settings": st, "chains": bm["chains"],
+            "modes": [{k: v for k, v in m.items() if k != "summary"} for m in bm["modes"]],
+            "pairwise_rhat_max": bm["pairwise_rhat_max"], "em_main": bm["em_main"],
+            "em_restarts_loglik": [r["loglik"] for r in bm["em_restarts"]],
+            "stress_today_pooled": bm["stress_today_pooled"]}, 5)
+    ex = _load(final / "EXP_features.json")
+    if ex:
+        keep = ("cagr", "vol", "sharpe_excess", "max_drawdown", "turnover_ann")
+        B["exp_features"] = _r({
+            "note": ex["note"], "specs": ex["specs"], "fits": ex["fits"], "volatility": ex["volatility"],
+            "allocation": {sid: {"tests": a["tests"],
+                                 "summary": {s: {k: v[k] for k in keep if k in v} for s, v in a["summary"].items()}}
+                           for sid, a in ex["allocation"].items()},
+            "crisis": ex["crisis"], "agreement": ex["agreement"]}, 4)
     # data provenance
     store = DataStore()
     B["data"] = {"provenance": provenance(store, ids=("SPY", "QQQ", "IWM", "IEF", "TLT", "GLD", "USO", "DXY", "VIX",
@@ -195,11 +217,24 @@ def build_bundle(root: Path | None = None, out: Path | None = None) -> dict:
                  "rules": {"same_day": "known at the close of its date", "next_day": "published the next business day",
                            "weekly_mon": "weekly release on the following Monday",
                            "weekly_wed": "weekly release on the following Wednesday"}}
+    # the two largest blocks are separate files that the terminal fetches when their tab is opened
+    parts = {"ksweep": B.pop("ksweep", None), "portfolio": B.pop("E3", None)}
+    if parts["portfolio"]:
+        B["E3_tests"] = parts["portfolio"]["tests"]          # the overview's verdict needs only the tests
+    B["parts"] = [k for k, v in parts.items() if v is not None]
     assert_policy(B)
     out.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(B, separators=(",", ":"), allow_nan=False)
     out.write_text(text, encoding="utf-8")
-    return {"path": str(out), "bytes": len(text), "sections": list(B)}
+    files = {out.name: len(text)}
+    for name, obj in parts.items():
+        if obj is None:
+            continue
+        assert_policy(obj)
+        t = json.dumps(obj, separators=(",", ":"), allow_nan=False)
+        (out.parent / f"bundle_{name}.json").write_text(t, encoding="utf-8")
+        files[f"bundle_{name}.json"] = len(t)
+    return {"path": str(out), "bytes": len(text), "files": files, "sections": list(B)}
 
 
 if __name__ == "__main__":

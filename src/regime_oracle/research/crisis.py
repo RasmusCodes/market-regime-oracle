@@ -2,7 +2,7 @@
 
 Episodes are defined mechanically from the total-return index: a drawdown episode starts at a running peak, is
 counted when the drawdown reaches ``threshold`` (default -15%), and ends when the index regains the peak (or the
-sample ends). For each episode and each signal we record the first day the signal fires in a window from
+sample ends). For each episode and each signal, the first day is recorded the signal fires in a window from
 ``lookback`` trading days before the peak to the trough, in trading days relative to (a) the peak and (b) the day
 the drawdown first reached -10% (when a crisis is usually obvious). Negative = before.
 

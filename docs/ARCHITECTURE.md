@@ -18,7 +18,10 @@ config/data.yaml ──> data.sources (Yahoo, FRED, French) ──> data.store (
                            research.run_advanced (current state, K sweep, Bayes, disagreement, change)
                                                               │
         export.platform (exports, schemas, rts.yaml, qros manifests) ── api (FastAPI)
-        export.web (derived-only bundle) ──> web/ (vanilla JS terminal, Plotly, js/hmm.js engine port)
+        export.web (derived-only bundles) ──> web/ (React + TypeScript terminal, Plotly, src/engine/hmm.ts port)
+        sql (DuckDB views over exports, ledger, local panels)
+                                                              │
+        live (weekday continuation: data/live store ──> same refit rule ──> results/live/ledger.csv, live.json)
 ```
 
 Design choices:
@@ -33,5 +36,13 @@ Design choices:
   unchanged); decisions execute one day later.
 * **Results carry provenance.** Each experiment JSON has a header with versions, data fetch times and periods; walk-
   forward runs are cached under a key that hashes the spec, the data and the model version.
-* **No build step for the web terminal**, as on the rest of rasmuscodes.github.io: ES modules, a vendored Plotly
-  bundle, site design tokens with standalone fallbacks.
+* **The live record cannot rewrite the test.** `live` keeps its own data store (`data/live`), starts from the
+  registered run's last refit, refits only on the first trading day of a month, and appends to the ledger with first
+  write wins; the registered results in `results/final` are never touched.
+* **A Python-only build for the web terminal.** `scripts/build_web.py` type-checks and transpiles the TypeScript with
+  the official compiler running in V8 (mini-racer), bundles the modules into one `js/app.js`, and ships the published
+  UMD builds of React and the cartesian Plotly bundle, each pinned by sha512 in `web/vendor.lock.json`; CI repeats the
+  type check with Node. The page keeps the site's contract (`#mro-terminal`, `data-base`, design tokens with
+  standalone fallbacks) and loads the state-count sweep and the backtests only when their tabs open.
+* **Files are the store.** Parquet, CSV and JSON are what the research writes and git versions; DuckDB is a query
+  layer over them, not a second copy.

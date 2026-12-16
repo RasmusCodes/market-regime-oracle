@@ -1,6 +1,6 @@
 """Describe and name the regimes a model found - after estimation, from their measured characteristics.
 
-The model never sees labels such as "bull" or "crisis": it finds K statistical states. We then profile each state
+The model never sees labels such as "bull" or "crisis": it finds K statistical states. Each state is then profiled
 with probability-weighted statistics of descriptive series (equity returns, volatility, yields, credit spreads,
 dollar, oil, ...) and apply a transparent rule table to name it. The rule that fired and the numbers behind it are
 returned with every label so a reader can disagree with the name.

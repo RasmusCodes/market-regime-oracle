@@ -3,7 +3,7 @@
 ## Intuition
 
 An HMM assumes the rules of the game are fixed: the probability of leaving a calm regime is the same in 1995 and in
-2025. Market structure, monetary policy and investor behaviour change, so we test that assumption directly for the
+2025. Market structure, monetary policy and investor behaviour change, so that assumption is tested directly for the
 transition probabilities - how often and how persistently the market switches - while holding fixed what each regime
 looks like.
 
@@ -18,8 +18,8 @@ segment. Then
 
 $$\mathrm{LR}=2\big(\ell_1-\ell_0\big)\ \overset{a}{\sim}\ \chi^2_{K(K-1)} .$$
 
-The approximation needs the true matrix away from the boundary (no zero entries) and long segments, so we also offer
-a **parametric bootstrap**: simulate data from the fitted $H_0$ model, recompute the statistic, and use the share of
+The approximation needs the true matrix away from the boundary (no zero entries) and long segments, so a
+**parametric bootstrap** is also offered: simulate data from the fitted $H_0$ model, recompute the statistic, and use the share of
 simulated statistics above the observed one.
 
 ## Unknown break date: the sup-LR scan

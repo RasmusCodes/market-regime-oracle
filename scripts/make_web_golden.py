@@ -1,6 +1,6 @@
-"""Reference values for the browser engine (web/js/hmm.js), computed with the Python implementation.
+"""Reference values for the browser engine (web/src/engine/hmm.ts), computed with the Python implementation.
 
-    python scripts/make_web_golden.py      # writes web/test/golden.json
+    python scripts/make_web_golden.py      # writes web/tests/golden.json (checked by scripts/build_web.py --test)
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import numpy as np
 from regime_oracle import markov
 from regime_oracle.hmm import GaussianEmission, HiddenMarkovModel, fixed_lag_smoother, kernels
 
-OUT = Path(__file__).resolve().parents[1] / "web" / "test" / "golden.json"
+OUT = Path(__file__).resolve().parents[1] / "web" / "tests" / "golden.json"
 
 
 def case(seed, A, pi, mu, v, T, em_init, n_iter=25):

@@ -42,7 +42,7 @@ Gibbs sampling draws each block from its distribution given everything else.
 ## Label switching
 
 The posterior is invariant to relabelling the states, so a long chain can visit all $K!$ relabelled copies and
-averages become meaningless. We impose an identifiability constraint after every sweep - states sorted by the
+averages become meaningless. An identifiability constraint is imposed after every sweep - states sorted by the
 variance of the first feature - which works when regimes differ clearly in volatility (they do here; check that the
 posteriors of neighbouring variances do not overlap heavily). Alternatives such as post-hoc relabelling (Stephens
 2000) are discussed in the report's limitations.
@@ -59,6 +59,6 @@ posteriors of neighbouring variances do not overlap heavily). Alternatives such 
 
 `filtered_bands` runs the forward filter once per posterior draw and reports quantiles of
 $\Pr(s_t=k\mid x_{1:t},\theta^{(m)})$ across draws: the spread is how much today's regime call depends on parameters
-we only know approximately. The report shows these bands for the last two years.
+that are only known approximately. The report shows these bands for the last two years.
 
 ![Gibbs sampler on synthetic data with known parameters](figures/08_bayes.png)

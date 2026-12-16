@@ -2,8 +2,8 @@
 
 ## Intuition
 
-If we knew the regime of every day, estimation would be easy: count transitions for $A$, take the mean and variance
-of each regime's days for the emissions. We do not know them, but the forward-backward pass tells us how *probable*
+If the regime of every day were known, estimation would be easy: count transitions for $A$, take the mean and variance
+of each regime's days for the emissions. The regimes are not known, but the forward-backward pass shows how *probable*
 each regime was on each day. EM alternates: (E) compute those probabilities with the current parameters, (M) re-estimate
 the parameters as if the probabilities were fractional counts. Each round provably does not lower the likelihood.
 
@@ -51,10 +51,10 @@ test suite asserts it on every model family (`tests/test_hmm_em.py::monotone`).
 
 ## Practicalities
 
-* **Local optima.** EM climbs the nearest hill. We start from k-means++ clusters (`hmm/kmeans.py`, matching
+* **Local optima.** EM climbs the nearest hill. Fits start from k-means++ clusters (`hmm/kmeans.py`, matching
   scikit-learn's inertia), add jittered restarts and keep the best. In walk-forward use each fit starts from the
   previous month's parameters, with full restarts once a year.
-* **Label switching.** Any permutation of the states gives the same likelihood. After fitting we order states by the
+* **Label switching.** Any permutation of the states gives the same likelihood. After fitting, states are ordered by the
   volatility of the first feature, so "state 0" always means the calmest regime.
 * **Stopping.** Relative change of the objective below $10^{-7}$-$10^{-8}$, or an iteration cap.
 * **Cost.** One iteration is one forward-backward pass, $O(TK^2)$, plus $O(TKd^2)$ for the emissions.
@@ -62,7 +62,7 @@ test suite asserts it on every model family (`tests/test_hmm_em.py::monotone`).
 ## Checks
 
 On 8,000 simulated days from a known three-state model, EM recovers the means within 0.12, variances within 20% and
-the persistence within 0.02, and its decoded path matches the truth on more than 80% of days. On the same data our
-optimum equals `hmmlearn`'s best of five restarts to 0.05 in log-likelihood, and the fitted means agree to 0.005.
+the persistence within 0.02, and its decoded path matches the truth on more than 80% of days. On the same data this
+implementation's optimum equals `hmmlearn`'s best of five restarts to 0.05 in log-likelihood, and the fitted means agree to 0.005.
 
 ![EM monotonicity and parameter paths](figures/05_em.png)

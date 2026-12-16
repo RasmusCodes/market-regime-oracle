@@ -31,25 +31,25 @@ tuples that agree on the overlapping regimes, with probability $P_{s_{t-1}s_t}$;
 The emission for tuple $z$ is
 $\mathcal N\big(y_t;\ \mu_{z_0}+\sum_l\phi_l(y_{t-l}-\mu_{z_l}),\ \sigma^2\big)$, and the initial distribution is
 the stationary probability of the tuple, $\pi_{z_p}\prod_{l=p}^{1}P_{z_l z_{l-1}}$ (`HamiltonMSM`). Because
-$\mu$ and $\phi$ enter the mean jointly, there is no closed-form M-step; we maximise the exact likelihood directly with
+$\mu$ and $\phi$ enter the mean jointly, there is no closed-form M-step; the exact likelihood is maximised directly with
 L-BFGS over an unconstrained parameterisation (rows of $P$ through a softmax, $\log\sigma^2$), from several starting
 points because the surface is multimodal.
 
 ## Replication: Hamilton (1989)
 
-On Hamilton's US GNP growth series (1951Q2-1984Q4, two regimes, AR(4)) our maximum likelihood estimate is
+On Hamilton's US GNP growth series (1951Q2-1984Q4, two regimes, AR(4)) the maximum likelihood estimate here is
 $\mu = (-0.358, 1.163)$, $\phi = (0.014, -0.058, -0.247, -0.213)$, $\sigma = 0.769$, staying probabilities 0.755
 (recession) and 0.904 (expansion) - Hamilton's Table I - with log-likelihood $-181.263$, equal to statsmodels'
-`MarkovAutoregression`. At statsmodels' parameters our filter gives its log-likelihood to $10^{-6}$
+`MarkovAutoregression`. At statsmodels' parameters this implementation's filter gives its log-likelihood to $10^{-6}$
 (`tests/test_compare_libraries.py::test_hamilton_1989_replication`).
 
 ## A cautionary tale: the unbounded likelihood
 
 Fit the switching-intercept model with *regime-specific variances* to the same GNP data with statsmodels'
 `MarkovRegression` and 20 random starts: it returns log-likelihood $-179.96$ with one regime's variance
-$1.9\times10^{-7}$ - a spike on a handful of quarters, not an economic regime. Our likelihood at those exact parameters
+$1.9\times10^{-7}$ - a spike on a handful of quarters, not an economic regime. The likelihood computed here at those exact parameters
 agrees with statsmodels' to $10^{-12}$, so this is not a coding difference: the likelihood of a model with
-switching variances goes to infinity as a regime's variance goes to zero around a few points. Our EM uses the variance
+switching variances goes to infinity as a regime's variance goes to zero around a few points. The EM here uses the variance
 prior of chapter 5 and returns the economically sensible optimum ($-186.14$, variances 0.56 and 1.11) from every one
 of 30 restarts. Report the regularisation whenever variances switch.
 

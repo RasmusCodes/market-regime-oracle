@@ -99,6 +99,5 @@ def test_rts_manifest_and_bundle_if_built():
     jsonschema.validate(json.loads(exp.read_text()), json.loads((ROOT / "schemas" / "experiments.schema.json").read_text()))
     state = ROOT / "results" / "exports" / "regime_state_latest.json"
     jsonschema.validate(json.loads(state.read_text()), json.loads((ROOT / "schemas" / "regime-state.schema.json").read_text()))
-    bundle = ROOT / "web" / "data" / "bundle.json"
-    if bundle.exists():
+    for bundle in (ROOT / "web" / "data").glob("bundle*.json"):
         assert_policy(json.loads(bundle.read_text()))

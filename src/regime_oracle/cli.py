@@ -11,6 +11,8 @@
   live refresh [--no-fetch] [--commit] [--push] [--log FILE]
                                   fetch new closes, continue the walk-forward, write results/live and the exports
   serve [--port 8820]             run the HTTP API
+  sql "QUERY" | --list [--format table|csv|json]
+                                  query the exports, live ledger and local panels with DuckDB (optional extra [sql])
 """
 from __future__ import annotations
 
@@ -45,6 +47,10 @@ def main(argv=None) -> int:
     s = sub.add_parser("serve")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8820)
+    q = sub.add_parser("sql", help="query the outputs with DuckDB")
+    q.add_argument("query", nargs="?")
+    q.add_argument("--list", action="store_true", help="list the tables and where they come from")
+    q.add_argument("--format", choices=["table", "csv", "json"], default="table")
     ns = ap.parse_args(argv)
 
     if ns.cmd == "data":
@@ -84,7 +90,31 @@ def main(argv=None) -> int:
         import uvicorn
         uvicorn.run("regime_oracle.api:app", host=ns.host, port=ns.port)
         return 0
+    if ns.cmd == "sql":
+        return _sql(ns)
     return 1
+
+
+def _sql(ns) -> int:
+    from . import sql
+
+    if ns.list or not ns.query:
+        for name, (_, desc) in sql.tables().items():
+            print(f"{name:28s} {desc}")
+        return 0
+    df = sql.query(ns.query)
+    if ns.format == "csv":
+        print(df.to_csv(index=False), end="")
+    elif ns.format == "json":
+        for c in df.columns:      # calendar dates print as YYYY-MM-DD, not as midnight timestamps
+            if str(df[c].dtype).startswith("datetime64") and (df[c].dropna().dt.normalize() == df[c].dropna()).all():
+                df[c] = df[c].dt.strftime("%Y-%m-%d")
+        print(df.to_json(orient="records", date_format="iso", indent=1))
+    else:
+        import pandas as pd
+        with pd.option_context("display.max_rows", 200, "display.max_columns", 30, "display.width", 200):
+            print(df.to_string(index=False) if len(df) <= 200 else df)
+    return 0
 
 
 def _live(ns) -> int:

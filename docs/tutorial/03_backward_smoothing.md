@@ -2,8 +2,8 @@
 
 ## Intuition
 
-The filter answers "given everything up to today, which regime are we in today?". Looking back at history we can do
-better: whether 3 March 2020 was the start of a crisis is clearer once we have seen 16 March. The backward pass
+The filter answers "given everything up to today, which regime is the market in today?". Looking back at history allows
+better: whether 3 March 2020 was the start of a crisis is clearer once 16 March has been seen. The backward pass
 collects the evidence that the *future* carries about each past day.
 
 ## Derivation

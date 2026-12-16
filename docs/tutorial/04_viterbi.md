@@ -2,14 +2,14 @@
 
 ## Intuition
 
-Smoothed probabilities answer a question about *each day separately*. Sometimes we want one coherent story: the
+Smoothed probabilities answer a question about *each day separately*. Sometimes one coherent story is wanted: the
 single most probable sequence of regimes. The day-by-day argmax of $\gamma_t$ is not that sequence - it can even be
 impossible (a jump the transition matrix forbids). Viterbi finds the best whole path with the same dynamic-programming
 trick as the forward algorithm, replacing the sum by a maximum.
 
 ## Derivation
 
-We want $\hat s_{1:T}=\arg\max_{s_{1:T}} p(s_{1:T}\mid x_{1:T}) = \arg\max_{s_{1:T}} p(x_{1:T},s_{1:T})$. Let
+The goal is $\hat s_{1:T}=\arg\max_{s_{1:T}} p(s_{1:T}\mid x_{1:T}) = \arg\max_{s_{1:T}} p(x_{1:T},s_{1:T})$. Let
 
 $$\delta_t(j)=\max_{s_{1:t-1}}\log p(x_{1:t},s_{1:t-1},s_t=j)$$
 
@@ -39,6 +39,6 @@ argmax found by enumerating all $K^T$ paths for small problems, and `hmmlearn`'s
 The Viterbi path is a *joint* estimate (best story), $\arg\max_k\gamma_t(k)$ a *marginal* one (best guess per day,
 maximising the expected number of correctly labelled days). In this project the Viterbi path is used for sojourn
 times and for comparing regime classifications across estimation windows (experiment E4), where a coherent path is
-what we want; probabilities are used everywhere else because they carry the uncertainty.
+what is wanted; probabilities are used everywhere else because they carry the uncertainty.
 
 ![delta differences and the decoded path](figures/04_viterbi.png)
