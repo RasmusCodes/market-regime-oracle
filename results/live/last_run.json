@@ -1,25 +1,23 @@
 {
- "started_at": "2026-12-17T04:19:43+00:00",
+ "started_at": "2026-12-17T23:45:25+00:00",
  "fetch": true,
- "failed_series": {
-  "SPY": "ERROR RuntimeError: download failed: https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=-2208988800&period2=1797567583&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTPSConnectionPool(host='query1.finance.yahoo.com', port=443): Max retries exceeded with url: /v8/finance/chart/SPY?period1=-2208988800&period2=1797567583&interval=1d&events=div%2Csplit&includeAdjustedClose=true (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))"
- },
+ "failed_series": {},
  "max_abs_input_diff_vs_registered": {
-  "SPY_ret": 0.00020960538117174854,
+  "SPY_ret": 0.00020611175812268456,
   "VIX_dlog": 0.0,
   "UST10Y_bp": 0.0,
   "BAA10Y_bp": 0.0
  },
- "data_last": "2026-12-15",
- "ledger_rows_added": 0,
- "finished_at": "2026-12-17T04:21:24+00:00",
- "as_of": "2026-12-15",
+ "data_last": "2026-12-17",
+ "ledger_rows_added": 8,
+ "finished_at": "2026-12-17T23:46:59+00:00",
+ "as_of": "2026-12-17",
  "ok": true,
  "stress": {
-  "CORE4-G6": 0.0012,
-  "CORE4-G4": 0.00287,
-  "EQ1-G6": 0.00705,
-  "EQ1-G3": 0.02897
+  "CORE4-G6": 0.01713,
+  "CORE4-G4": 0.07809,
+  "EQ1-G6": 0.03208,
+  "EQ1-G3": 0.21433
  },
  "n_fits": {
   "CORE4-G6": 2,
