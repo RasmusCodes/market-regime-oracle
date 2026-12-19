@@ -1,23 +1,27 @@
 {
- "started_at": "2026-12-17T23:45:25+00:00",
+ "started_at": "2026-12-19T03:27:30+00:00",
  "fetch": true,
- "failed_series": {},
+ "failed_series": {
+  "UST2Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+  "UST30Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30",
+  "USD_BROAD": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+ },
  "max_abs_input_diff_vs_registered": {
-  "SPY_ret": 0.00020611175812268456,
+  "SPY_ret": 0.00018700016147543685,
   "VIX_dlog": 0.0,
   "UST10Y_bp": 0.0,
   "BAA10Y_bp": 0.0
  },
- "data_last": "2026-12-17",
- "ledger_rows_added": 8,
- "finished_at": "2026-12-17T23:46:59+00:00",
- "as_of": "2026-12-17",
+ "data_last": "2026-12-18",
+ "ledger_rows_added": 4,
+ "finished_at": "2026-12-19T03:38:12+00:00",
+ "as_of": "2026-12-18",
  "ok": true,
  "stress": {
-  "CORE4-G6": 0.01713,
-  "CORE4-G4": 0.07809,
-  "EQ1-G6": 0.03208,
-  "EQ1-G3": 0.21433
+  "CORE4-G6": 0.01483,
+  "CORE4-G4": 0.06764,
+  "EQ1-G6": 0.02065,
+  "EQ1-G3": 0.17057
  },
  "n_fits": {
   "CORE4-G6": 2,
