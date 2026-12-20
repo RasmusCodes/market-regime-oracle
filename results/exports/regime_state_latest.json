@@ -1,9 +1,9 @@
 {
  "schema": "regime-oracle.regime-state/1",
- "generated_at": "2026-12-19T03:38:12+00:00",
+ "generated_at": "2026-12-20T23:47:14+00:00",
  "package_version": "1.0.0",
  "model_version": "regime-oracle-1.0.0",
- "code_commit": "043454599df8eec8121709c0c15d3d5b085f088d",
+ "code_commit": "260d6e4ddc157d4f67ec133e279454f061fa3f6a",
  "repository": "https://github.com/RasmusCodes/market-regime-oracle",
  "experiment_id": "live",
  "main_spec": "CORE4-G6",
@@ -515,8 +515,8 @@
    "availability_rule": "same_day",
    "first": "1993-01-29",
    "last": "2026-12-18",
-   "fetched_at": "2026-12-19T03:27:43+00:00",
-   "sha256": "f82db93066389624fc90df1e6bce824df570b0ddcba07156c7dac981389f0792",
+   "fetched_at": "2026-12-20T23:46:00+00:00",
+   "sha256": "fff118fe9a95d8a3c94604712044c0a1e66aa749365786c1820b0bb7790a58f9",
    "name": "SPDR S&P 500 ETF"
   },
   {
@@ -539,7 +539,7 @@
    "availability_rule": "same_day",
    "first": "1962-01-02",
    "last": "2026-12-17",
-   "fetched_at": "2026-12-19T03:37:40+00:00",
+   "fetched_at": "2026-12-20T23:46:53+00:00",
    "sha256": "ee34166a27496fc276ba3412461f5a6f223a42b54919951c970da48b6ef1911d",
    "name": "10-year Treasury CMT yield (%)"
   },
@@ -563,8 +563,8 @@
    "availability_rule": "same_day",
    "first": "2002-07-30",
    "last": "2026-12-18",
-   "fetched_at": "2026-12-19T03:36:59+00:00",
-   "sha256": "3bdf84361f84137b9dc299935da6fcb73b1f2209666d50c5b0c709cea112bbe0",
+   "fetched_at": "2026-12-20T23:46:34+00:00",
+   "sha256": "7e0b18d200f16cc0c07a377c05ccbb084d004a8d61118a06df5df1922a74a22f",
    "name": "7-10 year Treasury ETF"
   },
   {

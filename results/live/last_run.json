@@ -1,20 +1,26 @@
 {
- "started_at": "2026-12-19T03:27:30+00:00",
+ "started_at": "2026-12-20T23:45:58+00:00",
  "fetch": true,
  "failed_series": {
+  "VIX": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
   "UST2Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
   "UST30Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30",
-  "USD_BROAD": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+  "TBILL3M": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+  "BAA10Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+  "AAA10Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y",
+  "NFCI": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+  "STLFSI": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
+  "USREC": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=USRECD: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=USRECD"
  },
  "max_abs_input_diff_vs_registered": {
-  "SPY_ret": 0.00018700016147543685,
+  "SPY_ret": 0.0002013503164903785,
   "VIX_dlog": 0.0,
   "UST10Y_bp": 0.0,
   "BAA10Y_bp": 0.0
  },
  "data_last": "2026-12-18",
- "ledger_rows_added": 4,
- "finished_at": "2026-12-19T03:38:12+00:00",
+ "ledger_rows_added": 0,
+ "finished_at": "2026-12-20T23:47:14+00:00",
  "as_of": "2026-12-18",
  "ok": true,
  "stress": {
