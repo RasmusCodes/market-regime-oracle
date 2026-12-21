@@ -21,7 +21,7 @@ config/data.yaml ──> data.sources (Yahoo, FRED, French) ──> data.store (
         export.web (derived-only bundles) ──> web/ (React + TypeScript terminal, Plotly, src/engine/hmm.ts port)
         sql (DuckDB views over exports, ledger, local panels)
                                                               │
-        live (weekday continuation: data/live store ──> same refit rule ──> results/live/ledger.csv, live.json)
+        live (daily continuation: data/live store ──> same refit rule ──> results/live/ledger.csv, live.json)
 ```
 
 Design choices:

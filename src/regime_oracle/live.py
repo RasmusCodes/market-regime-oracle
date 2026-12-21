@@ -397,6 +397,19 @@ def _is_live_path(p: str) -> bool:
     return p in LIVE_FILES or (p.startswith("results/live/realtime_") and p.endswith(".csv"))
 
 
+def _commit_message(root: Path) -> str:
+    """'Live regime reading <date> (<main> stress x%)', or a data-refresh message when the run recorded no new close
+    (the job runs every day; weekends and holidays have no session)."""
+    lj = json.loads((live_dir(root) / "live.json").read_text(encoding="utf-8"))
+    run = live_dir(root) / "last_run.json"
+    added = json.loads(run.read_text(encoding="utf-8")).get("ledger_rows_added") if run.exists() else None
+    if added == 0:
+        return f"Live data refresh, no new close (latest reading {lj['as_of']})"
+    main = lj["main_spec"]
+    s = lj["specs"].get(main, {}).get("stress_probability")
+    return f"Live regime reading {lj['as_of']}" + (f" ({main} stress {s:.0%})" if s is not None else "")
+
+
 def commit_and_push(root: Path | None = None, push: bool = True) -> dict:
     """Commit ONLY the live files and push - and only when local main equals origin/main apart from earlier live
     commits that did not get pushed (a network failure), so a scheduled run never publishes unrelated local work.
@@ -426,11 +439,7 @@ def commit_and_push(root: Path | None = None, push: bool = True) -> dict:
                 return {"committed": False, "pushed": p.returncode == 0, "reason": "no changes; pushed earlier live commits"
                         if p.returncode == 0 else "no changes; push failed: " + p.stderr.strip()[:200]}
             return {"committed": False, "reason": "no changes"}
-        lj = json.loads((live_dir(root) / "live.json").read_text(encoding="utf-8"))
-        main = lj["main_spec"]
-        s = lj["specs"].get(main, {}).get("stress_probability")
-        msg = f"Live regime reading {lj['as_of']}" + (f" ({main} stress {s:.0%})" if s is not None else "")
-        c = _git(root, "commit", "--only", "-m", msg, "--", *paths)
+        c = _git(root, "commit", "--only", "-m", _commit_message(root), "--", *paths)
         if c.returncode != 0:
             return {"committed": False, "reason": "commit failed: " + (c.stderr or c.stdout).strip()[:200]}
         sha = _git(root, "rev-parse", "HEAD").stdout.strip()

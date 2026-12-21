@@ -129,6 +129,18 @@ def _sh(cwd, *args):
     return r.stdout.strip()
 
 
+def test_commit_message_says_when_no_close_was_added(tmp_path):
+    d = tmp_path / "results" / "live"
+    d.mkdir(parents=True)
+    (d / "live.json").write_text(json.dumps({"as_of": "2019-02-01", "main_spec": "X",
+                                             "specs": {"X": {"stress_probability": 0.2}}}))
+    assert live._commit_message(tmp_path) == "Live regime reading 2019-02-01 (X stress 20%)"
+    (d / "last_run.json").write_text(json.dumps({"ledger_rows_added": 4}))
+    assert live._commit_message(tmp_path) == "Live regime reading 2019-02-01 (X stress 20%)"
+    (d / "last_run.json").write_text(json.dumps({"ledger_rows_added": 0}))
+    assert live._commit_message(tmp_path) == "Live data refresh, no new close (latest reading 2019-02-01)"
+
+
 def test_commit_and_push_touches_only_live_files(tmp_path):
     """The scheduled job commits only the live files, refuses to publish other local work, and recovers from a
     push that failed on an earlier day."""

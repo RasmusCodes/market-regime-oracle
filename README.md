@@ -26,7 +26,7 @@ The hypotheses and decision rules were pushed to GitHub ([pre-registration](docs
 Out-of-sample likelihood keeps improving up to six states for daily data: what an HMM finds in returns is largely a
 discretised, persistent volatility state plus short-lived states for fat tails - useful for forecasting risk, not for
 timing crises. On the last day of the registered sample (25 November 2026) the models disagree: the four-input models
-put the stress probability near 1%, the SPY-only models at 21-71%. Since then a weekday job has continued the same
+put the stress probability near 1%, the SPY-only models at 21-71%. Since then a daily job has continued the same
 walk-forward and recorded every new reading in an append-only ledger ([results/live/ledger.csv](results/live/ledger.csv)).
 
 Follow-ups after the test, labelled exploratory in the report (sections 10-12): the Gibbs sampler's failure to converge
@@ -77,7 +77,7 @@ web/                 the terminal: React + TypeScript in src/ (engine port src/e
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install --no-deps -e .
-pytest -q                                                   # 87 tests, synthetic data only
+pytest -q                                                   # 90 tests, synthetic data only
 python scripts/fetch_data.py                                # download and build the panels
 python -m regime_oracle.research.run --phase dev            # development (train -> validation)
 python -m regime_oracle.research.run --phase final          # the pre-registered test (hours)
@@ -90,10 +90,18 @@ regime-oracle live init && regime-oracle live refresh       # continue the walk-
 regime-oracle sql --list                                    # DuckDB views (pip install duckdb)
 ```
 
-The weekday job on Windows: `scripts/install_live_task.ps1` registers a scheduled task ("regime-oracle live refresh",
-Monday to Friday 18:45 local time) that runs `regime-oracle live refresh --commit --push`; it commits only the live
-files, and only when local `main` matches `origin/main`. Remove it with
-`powershell -ExecutionPolicy Bypass -File scripts\install_live_task.ps1 -Remove`.
+The daily job on Windows: `scripts/install_live_task.ps1` registers a scheduled task ("regime-oracle live refresh",
+every day at 23:45 UTC, which is 18:45 in New York in winter and stays fixed when the machine changes time zone) that
+runs `regime-oracle live refresh --commit --push`; it commits only the live files, and only when local `main` matches
+`origin/main`. A run after a day without a US session records no reading and is committed as a data refresh. Remove
+the task with `powershell -ExecutionPolicy Bypass -File scripts\install_live_task.ps1 -Remove`.
+
+FRED's public CSV endpoint has refused some scripted downloads (HTTP 403) since December 2026. The job retries a
+refused series after a pause and once more at the end of the run; a series that still fails keeps its previous file,
+so its newest values are missing and the filter marginalises them out. With a free
+[FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) in the environment variable `FRED_API_KEY`, the job
+uses the official FRED API instead. The key is read from the environment only; every stored URL and error message
+shows `api_key=REDACTED`.
 
 ## Design choices
 

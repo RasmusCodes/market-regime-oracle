@@ -22,7 +22,7 @@ and trading on it did not beat simple risk-managed portfolios after costs in 201
 
 After the test (exploratory, sections 10-12): the Gibbs sampler's failure to converge turned out to be two separate
 posterior modes, with the registered EM fit of the four-state model in the lower one; wider input sets (dollar, oil
-and gold; market breadth) improved nothing; and a weekday job keeps an append-only record of live readings from
+and gold; market breadth) improved nothing; and a daily job keeps an append-only record of live readings from
 27 November 2026.
 
 ![Real-time vs hindsight stress probability](figures/realtime_vs_hindsight.png)
@@ -56,7 +56,7 @@ Everything is implemented from scratch in NumPy (compiled with numba when availa
 reference): Markov chains, scaled and log-space forward-backward, Viterbi, FFBS, Baum-Welch for Gaussian,
 multivariate Gaussian, Gaussian-mixture and autoregressive emissions, Hamilton's switching-mean AR, a Gibbs sampler,
 online and fixed-lag filtering, walk-forward estimation, transition-change tests. The mathematics is derived in the
-[tutorial](../docs/tutorial/README.md). Checks (87 tests in `tests/`, plus 31 checks of the browser engine in
+[tutorial](../docs/tutorial/README.md). Checks (90 tests in `tests/`, plus 31 checks of the browser engine in
 `web/tests/`):
 
 * Forward, backward, smoothing, pair probabilities and Viterbi equal brute-force enumeration of every state path to
@@ -320,15 +320,16 @@ Adding the dollar, oil and gold or the breadth inputs fixes none of the failed h
 ## 12. Live readings after the registered sample
 
 Every number in sections 3-11 uses data to 25 November 2026 (30 September for the long history); the registered
-samples are frozen in code (`REGISTERED_END` in `research/specs.py`). After that date a weekday job
-(`regime-oracle live refresh`, run by `scripts/install_live_task.ps1` at 18:45 local time) fetches new data into a
+samples are frozen in code (`REGISTERED_END` in `research/specs.py`). After that date a daily job
+(`regime-oracle live refresh`, registered by `scripts/install_live_task.ps1` for 23:45 UTC) fetches new data into a
 separate store, refits on the same monthly schedule as the walk-forward, filters each new day with the current fit,
 and appends one row per model and day to `results/live/ledger.csv`. A recorded row is never rewritten (first write
 wins), and each row carries the time it was recorded, the fit date, missing inputs and the code commit. The rows for
-27 November to 7 December were computed on 8 December from the data available on each date; from 8 December on each
-reading was recorded within a day of the close. Rows recorded before the label revision (section 13) keep the old
-duplicate labels "(1)"/"(2)". The terminal reads the latest reading from `results/live/live.json`. These readings are
-a running out-of-sample record, not part of the pre-registered tests.
+27 November to 7 December were computed on 8 December from the data available on each date. Of the nine closes from
+8 to 18 December, seven were recorded within 16 hours; 9 December (no run that evening) and 16 December (a failed
+download) were recorded the next evening, 27-31 hours after the close. Rows recorded before the label revision
+(section 13) keep the old duplicate labels "(1)"/"(2)". The terminal reads the latest reading from
+`results/live/live.json`. These readings are a running out-of-sample record, not part of the pre-registered tests.
 
 ## 13. What changed during development and what failed
 

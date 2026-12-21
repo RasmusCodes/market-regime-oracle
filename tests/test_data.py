@@ -73,6 +73,77 @@ def test_parse_fred_and_french():
     assert fr["Mkt-RF"].tolist() == [0.09, 0.45]
 
 
+class _Resp:
+    def __init__(self, status, text="", ctype="text/html"):
+        self.status_code, self.text, self.headers = status, text, {"Content-Type": ctype}
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class _Session:
+    """Answers GETs from a list (an exception in the list is raised) and records the URLs asked for."""
+    def __init__(self, answers):
+        self.answers, self.urls = list(answers), []
+
+    def get(self, url, headers=None, timeout=None):
+        self.urls.append(url)
+        a = self.answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+
+def test_fred_api_key_is_used_and_never_shown(monkeypatch):
+    """With FRED_API_KEY set the official API is used; the key reaches FRED and appears in no returned URL or error.
+    A refusal (HTTP 403) is retried; without a key the public CSV is used."""
+    import requests
+
+    from regime_oracle.data import sources
+    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    monkeypatch.setenv("FRED_API_KEY", "k3y-secret")
+    obs = {"observations": [{"date": "2026-12-16", "value": "20.1"}, {"date": "2026-12-17", "value": "."},
+                            {"date": "2026-12-18", "value": "19.5"}]}
+    s = _Session([_Resp(403), _Resp(200, json.dumps(obs), "application/json")])
+    df, url = sources.fetch_fred("VIXCLS", session=s)
+    assert df["value"].tolist() == [20.1, 19.5] and str(df["date"].iloc[-1].date()) == "2026-12-18"
+    assert all(u.startswith("https://api.stlouisfed.org/fred/series/observations?series_id=VIXCLS&") for u in s.urls)
+    assert s.urls[-1].endswith("api_key=k3y-secret") and url.endswith("api_key=REDACTED") and len(s.urls) == 2
+    # an API error keeps FRED's message; a network error that quotes the URL is redacted
+    msg = {"error_code": 400, "error_message": "The value for variable api_key is not registered."}
+    bad = _Resp(400, json.dumps(msg), "application/json")
+    with pytest.raises(RuntimeError) as e:
+        sources.fetch_fred("VIXCLS", session=_Session([bad]))
+    assert "HTTP 400" in str(e.value) and "not registered" in str(e.value) and "k3y-secret" not in str(e.value)
+    net = requests.ConnectionError("Max retries exceeded with url: "
+                                   "/fred/series/observations?series_id=X&api_key=k3y-secret")
+    with pytest.raises(RuntimeError) as e:
+        sources.fetch_fred("X", session=_Session([net, net, net]))
+    assert "k3y-secret" not in str(e.value) and "api_key=REDACTED" in str(e.value)
+    monkeypatch.delenv("FRED_API_KEY")
+    s = _Session([_Resp(403), _Resp(200, "observation_date,VIXCLS\n2026-12-18,19.5\n", "text/csv")])
+    df, url = sources.fetch_fred("VIXCLS", session=s)
+    assert url == "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS" and df["value"].tolist() == [19.5]
+
+
+def test_fetch_all_gives_failed_fred_series_one_more_try(tmp_path, monkeypatch):
+    import regime_oracle.data as data
+    calls = []
+
+    def fake_fred(symbol, tries=3):
+        calls.append((symbol, tries))
+        if symbol == "BAD" or (symbol == "FLAKY" and calls.count(("FLAKY", 3)) == 1 and tries == 3):
+            raise RuntimeError(f"download failed: {symbol}: HTTP 403")
+        return pd.DataFrame({"date": pd.to_datetime(["2026-12-17", "2026-12-18"]), "value": [1.0, 2.0]}), f"u/{symbol}"
+
+    monkeypatch.setattr(data, "fetch_fred", fake_fred)
+    monkeypatch.setattr(data.time, "sleep", lambda s: None)
+    cfg = {"series": {k: {"source": "fred", "symbol": k} for k in ("OK", "FLAKY", "BAD")}}
+    res = data.fetch_all(DataStore(tmp_path), cfg, log=lambda m: None)
+    assert res["OK"]["rows"] == 2 and res["FLAKY"]["last"] == "2026-12-18" and res["BAD"].startswith("ERROR")
+    assert calls == [("OK", 3), ("FLAKY", 3), ("BAD", 3), ("FLAKY", 1), ("BAD", 1)]
+
+
 def test_panel_marks_unpublished_changes_missing(tmp_path):
     """After a series' last observation, its changes are unknown (NaN), not zero."""
     store = DataStore(tmp_path)

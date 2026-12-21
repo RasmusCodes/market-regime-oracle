@@ -1,6 +1,7 @@
 # Data
 
-All sources are free and need no API key. `src/regime_oracle/config/data.yaml` lists every series; edit it (or point
+All sources are free and need no API key (with a free FRED API key in `FRED_API_KEY`, FRED series come from the
+official API instead of the public graph CSV). `src/regime_oracle/config/data.yaml` lists every series; edit it (or point
 `REGIME_ORACLE_CONFIG` at your own copy) to add or swap series. `python scripts/fetch_data.py` downloads them into
 `data/raw/<source>/<id>.csv` and records each file in `data/raw/manifest.json` (URL, UTC fetch time, rows, first and
 last date, SHA-256, licence class, availability rule), then builds `data/processed/panel_daily.parquet` and

@@ -1,8 +1,10 @@
-"""Fetchers for free data sources (no API keys). Each returns (DataFrame, url).
+"""Fetchers for free data sources. Each returns (DataFrame, url).
 
 * Yahoo Finance chart API - ETF and index daily bars (adjusted close = total-return price). Vendor data: used for
   research, never re-published row by row.
-* FRED graph CSV - Treasury yields, T-bills, Moody's spreads, VIX, dollar index, oil, stress indices.
+* FRED - Treasury yields, T-bills, Moody's spreads, VIX, dollar index, oil, stress indices. The public graph CSV needs
+  no key; with a free FRED API key in the environment variable ``FRED_API_KEY`` the official API is used instead. The
+  key is read from the environment only and never stored: URLs and error messages show ``api_key=REDACTED``.
 * Kenneth French data library - daily US market and risk-free returns since 1926.
 
 Network access is isolated here so the rest of the package (and the tests) run offline on cached or synthetic data.
@@ -10,6 +12,8 @@ Network access is isolated here so the rest of the package (and the tests) run o
 from __future__ import annotations
 
 import io
+import os
+import re
 import time
 import zipfile
 from urllib.parse import quote
@@ -19,27 +23,45 @@ import pandas as pd
 import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; regime-oracle research client)"}
+FRED_KEY_ENV = "FRED_API_KEY"
+RETRY_STATUS = (429, 500, 502, 503, 504)
+# fred.stlouisfed.org has refused some scripted requests with HTTP 403 since December 2026 while answering the same
+# request seconds later, so for FRED a 403 is retried too (after a pause, with the same honest user agent)
+FRED_RETRY_STATUS = (403, *RETRY_STATUS)
+_KEY_RE = re.compile(r"(api_key=)[^&\s'\"]+")
 
-__all__ = ["fetch_yahoo", "fetch_fred", "fetch_french", "parse_french_csv", "parse_yahoo_json", "parse_fred_csv"]
+__all__ = ["fetch_yahoo", "fetch_fred", "fetch_french", "parse_french_csv", "parse_yahoo_json", "parse_fred_csv",
+           "parse_fred_json", "redact"]
 
 
-def _get(url: str, timeout: float = 45.0, tries: int = 4, session=None) -> requests.Response:
+def redact(text, secret: str | None = None) -> str:
+    """``text`` with any ``api_key=...`` value (and ``secret`` itself) replaced by REDACTED."""
+    out = _KEY_RE.sub(r"\1REDACTED", str(text))
+    return out.replace(secret, "REDACTED") if secret else out
+
+
+def _get(url: str, timeout: float = 45.0, tries: int = 4, session=None, retry_status=RETRY_STATUS,
+         secret: str | None = None) -> requests.Response:
+    """GET with retries (2, 8, 18 s apart) on network errors and on the statuses in ``retry_status``. The error
+    raised never contains an API key."""
     s = session or requests
     last = None
     for i in range(tries):
+        if i:
+            time.sleep(2.0 * i ** 2)
         try:
             r = s.get(url, headers=UA, timeout=timeout)
-            if r.status_code == 200:
-                return r
-            last = RuntimeError(f"HTTP {r.status_code} for {url}")
-            if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(2.0 * (i + 1) ** 2)
-                continue
-            break
         except requests.RequestException as e:  # network hiccup: back off and retry
             last = e
-            time.sleep(2.0 * (i + 1))
-    raise RuntimeError(f"download failed: {url}: {last}")
+            continue
+        if r.status_code == 200:
+            return r
+        last = f"HTTP {r.status_code}"
+        if "json" in (r.headers.get("Content-Type") or ""):
+            last += " " + r.text[:200]           # an API's own error message (bad key, unknown series)
+        if r.status_code not in retry_status:
+            break
+    raise RuntimeError(redact(f"download failed: {url}: {last}", secret))
 
 
 def parse_yahoo_json(js: dict, now: float | None = None) -> pd.DataFrame:
@@ -98,9 +120,27 @@ def parse_fred_csv(text: str) -> pd.DataFrame:
     return out.dropna().reset_index(drop=True)
 
 
-def fetch_fred(series_id: str, session=None) -> tuple[pd.DataFrame, str]:
+def parse_fred_json(js: dict) -> pd.DataFrame:
+    """Observations from the FRED API (a value of "." is missing)."""
+    obs = js.get("observations") or []
+    out = pd.DataFrame({"date": pd.to_datetime([o["date"] for o in obs]),
+                        "value": pd.to_numeric(pd.Series([o.get("value") for o in obs], dtype=object),
+                                               errors="coerce").to_numpy()})
+    return out.dropna().reset_index(drop=True)
+
+
+def fetch_fred(series_id: str, session=None, tries: int = 3) -> tuple[pd.DataFrame, str]:
+    """A FRED series: the official API when ``FRED_API_KEY`` is set, else the public graph CSV. The URL returned (and
+    stored in the manifest) never contains the key."""
+    key = os.environ.get(FRED_KEY_ENV, "").strip()
+    if key:
+        url = (f"https://api.stlouisfed.org/fred/series/observations?series_id={quote(series_id)}"
+               "&file_type=json&api_key=")
+        r = _get(url + quote(key, safe=""), timeout=60, tries=tries, session=session,
+                 retry_status=FRED_RETRY_STATUS, secret=key)
+        return parse_fred_json(r.json()), url + "REDACTED"
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={quote(series_id)}"
-    r = _get(url, timeout=60, session=session)
+    r = _get(url, timeout=60, tries=tries, session=session, retry_status=FRED_RETRY_STATUS)
     return parse_fred_csv(r.text), url
 
 
