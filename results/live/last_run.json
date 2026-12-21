@@ -1,33 +1,23 @@
 {
- "started_at": "2026-12-20T23:45:58+00:00",
+ "started_at": "2026-12-21T23:45:53+00:00",
  "fetch": true,
- "failed_series": {
-  "VIX": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
-  "UST2Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
-  "UST30Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30",
-  "TBILL3M": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
-  "BAA10Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
-  "AAA10Y": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y",
-  "NFCI": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
-  "STLFSI": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
-  "USREC": "ERROR RuntimeError: download failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=USRECD: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=USRECD"
- },
+ "failed_series": {},
  "max_abs_input_diff_vs_registered": {
-  "SPY_ret": 0.0002013503164903785,
+  "SPY_ret": 0.00018544336945330864,
   "VIX_dlog": 0.0,
   "UST10Y_bp": 0.0,
   "BAA10Y_bp": 0.0
  },
- "data_last": "2026-12-18",
- "ledger_rows_added": 0,
- "finished_at": "2026-12-20T23:47:14+00:00",
- "as_of": "2026-12-18",
+ "data_last": "2026-12-21",
+ "ledger_rows_added": 4,
+ "finished_at": "2026-12-21T23:48:14+00:00",
+ "as_of": "2026-12-21",
  "ok": true,
  "stress": {
-  "CORE4-G6": 0.01483,
-  "CORE4-G4": 0.06764,
-  "EQ1-G6": 0.02065,
-  "EQ1-G3": 0.17057
+  "CORE4-G6": 0.00478,
+  "CORE4-G4": 0.03791,
+  "EQ1-G6": 0.00988,
+  "EQ1-G3": 0.08049
  },
  "n_fits": {
   "CORE4-G6": 2,
