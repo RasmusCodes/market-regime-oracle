@@ -1,13 +1,13 @@
-"""Standardised outputs for the wider research platform (RTS quant terminal, quant-research-os) and for humans.
+"""Standardised outputs for the wider research platform (quant terminal, quant-research-os) and for humans.
 
 Writes (all derived analytics; no vendor rows):
   results/exports/regime_state_latest.json       schema regime-oracle.regime-state/1
   results/exports/regime_history_<spec>.csv      real-time (walk-forward) and hindsight (smoothed) probabilities
   results/exports/experiments.json / .csv        schema regime-oracle.experiments/1 (one row per test)
   results/exports/*.csv                          model selection, volatility losses, portfolio summaries, crisis timing
-  results/rts_experiments.json                   RTS quant terminal SDK format (quant-terminal/sdk/rts_sdk.py)
+  results/terminal_experiments.json                   Quant terminal SDK format (quant-terminal/sdk/terminal_sdk.py)
   results/manifests/<experiment>.json            quant-research-os run manifests (qros.run-manifest/1)
-  rts.yaml                                       project manifest read by the RTS quant terminal
+  quant-terminal.yaml                                       project manifest read by the quant terminal
 Every file carries generated_at, package and model versions, experiment ids and data provenance.
 """
 from __future__ import annotations
@@ -249,8 +249,8 @@ def export_all(root: Path | None = None) -> dict:
         trow = [{"block": k, **r} for k, rows_ in e5["timing"].items() for r in rows_]
         _write_csv(exports / "crisis_timing.csv", trow)
         written.append("crisis_timing.csv")
-    # ---- RTS quant terminal: rts.yaml + results/rts_experiments.json
-    rts = ["# RTS quant terminal manifest (see quant-terminal/sdk/rts_sdk.py). Written by regime_oracle.export.",
+    # ---- Quant terminal: quant-terminal.yaml + results/terminal_experiments.json
+    qt = ["# Quant terminal manifest (see quant-terminal/sdk/terminal_sdk.py). Written by regime_oracle.export.",
            'name: "Market Regime Oracle"', 'category: "quant_trading"',
            "summary: " + json.dumps("Hidden Markov regime models from scratch (forward-backward, Viterbi, Baum-Welch, "
                                     "Markov-switching AR, Gibbs sampling) on point-in-time market data; pre-registered "
@@ -259,10 +259,10 @@ def export_all(root: Path | None = None) -> dict:
            "data_sources: " + _yaml_list(["Yahoo Finance (ETFs, indices)", "FRED (VIX, Treasury yields, Moody's spreads)",
                                           "Kenneth French data library"]),
            "outputs: " + _yaml_list(["results/exports/regime_state_latest.json", "results/exports/experiments.json",
-                                     "results/exports/regime_history_*.csv", "results/rts_experiments.json",
+                                     "results/exports/regime_history_*.csv", "results/terminal_experiments.json",
                                      "results/manifests/*.json"]),
            'repository: "' + REPO + '"', 'demo: "https://rasmuscodes.github.io/projects/market-regime-oracle/"']
-    (root / "rts.yaml").write_text("\n".join(rts) + "\n", encoding="utf-8", newline="\n")
+    (root / "quant-terminal.yaml").write_text("\n".join(qt) + "\n", encoding="utf-8", newline="\n")
     sdk_rows = []
     for r in rows:
         if not r["primary"]:
@@ -273,8 +273,8 @@ def export_all(root: Path | None = None) -> dict:
                          "stated" if r["question"].startswith("Q3") else None, "result_kind": "pre-registered test",
                          "period": "test", "hypothesis": r["question"], "verdict": r["verdict"],
                          "dataset": "Yahoo/FRED/French point-in-time panel"})
-    _dump(res / "rts_experiments.json", sdk_rows)
-    written.append("rts_experiments.json")
+    _dump(res / "terminal_experiments.json", sdk_rows)
+    written.append("terminal_experiments.json")
     # ---- quant-research-os run manifests
     data_entries = [{"dataset": p["series"], "role": "input", "sha256": p["sha256"], "source": p["source"],
                      "license": p["license"], "licensed": p["license"] != "open", "knowledge_time": p["fetched_at"],

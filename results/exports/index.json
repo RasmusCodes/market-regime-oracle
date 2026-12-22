@@ -20,7 +20,7 @@
   "experiments.csv",
   "portfolio_summary.csv",
   "crisis_timing.csv",
-  "rts_experiments.json",
+  "terminal_experiments.json",
   "manifests/E0_model_selection.json",
   "manifests/E1_persistence.json",
   "manifests/E2_volatility.json",

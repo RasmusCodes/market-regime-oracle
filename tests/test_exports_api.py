@@ -89,12 +89,12 @@ def test_web_bundle_policy_refuses_raw_series():
 
 def test_rts_manifest_and_bundle_if_built():
     """When the exports have been built locally, check the platform files are well formed (skipped in CI)."""
-    rts = ROOT / "rts.yaml"
+    qt = ROOT / "quant-terminal.yaml"
     exp = ROOT / "results" / "exports" / "experiments.json"
-    if not rts.exists() or not exp.exists():
+    if not qt.exists() or not exp.exists():
         pytest.skip("exports not built")
     import yaml
-    man = yaml.safe_load(rts.read_text())
+    man = yaml.safe_load(qt.read_text())
     assert man["category"] == "quant_trading" and man["name"]
     jsonschema.validate(json.loads(exp.read_text()), json.loads((ROOT / "schemas" / "experiments.schema.json").read_text()))
     state = ROOT / "results" / "exports" / "regime_state_latest.json"

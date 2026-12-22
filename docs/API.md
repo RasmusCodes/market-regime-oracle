@@ -86,8 +86,8 @@ enter.
 
 ## Platform integration
 
-* **RTS quant terminal**: `rts.yaml` at the repository root (name, category, summary, data sources, outputs) and
-  `results/rts_experiments.json` (the SDK's experiment format, primary tests only).
+* **Quant terminal**: `quant-terminal.yaml` at the repository root (name, category, summary, data sources, outputs) and
+  `results/terminal_experiments.json` (the SDK's experiment format, primary tests only).
 * **quant-research-os**: `results/manifests/<experiment>.json` follow `qros.run-manifest/1` (experiment, model
   version, code commit, command to re-run, periods, input datasets with SHA-256 and licence, metrics, artifacts with
   hashes) and can be ingested with `qros ingest`.

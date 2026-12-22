@@ -56,7 +56,7 @@ dollar, oil and gold (MACRO7) or market breadth (BREADTH6) changes none of the a
 * **Tutorial** ([docs/tutorial](docs/tutorial/README.md)): eleven chapters deriving every algorithm, with figures of
   intermediate quantities.
 * **Interfaces** ([docs/API.md](docs/API.md)): Python, a `regime-oracle` command line, an optional FastAPI service with
-  an online-filter endpoint, standardised JSON/CSV exports with schemas, `rts.yaml` and quant-research-os run
+  an online-filter endpoint, standardised JSON/CSV exports with schemas, `quant-terminal.yaml` and quant-research-os run
   manifests, and SQL over all of it with DuckDB (`regime-oracle sql`).
 
 ## Layout

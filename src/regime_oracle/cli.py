@@ -4,7 +4,7 @@
   data build                      rebuild panels from the raw cache
   research --phase dev|final      run the experiments (see docs/PREREGISTRATION.md)
   advanced [--only ...]           descriptive analyses after the tests
-  export                          standardised JSON/CSV exports, manifests, rts.yaml
+  export                          standardised JSON/CSV exports, manifests, quant-terminal.yaml
   web                             build the terminal's data bundle (web/data)
   current [--spec CORE4-G6]       print today's regime probabilities from the exports
   live init                       seed the live state from the registered walk-forward (once)

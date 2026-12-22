@@ -17,7 +17,7 @@ config/data.yaml ──> data.sources (Yahoo, FRED, French) ──> data.store (
                            research.stats (HAC, Diebold-Mariano, stationary bootstrap, Holm, ARI, AUC)
                            research.run_advanced (current state, K sweep, Bayes, disagreement, change)
                                                               │
-        export.platform (exports, schemas, rts.yaml, qros manifests) ── api (FastAPI)
+        export.platform (exports, schemas, quant-terminal.yaml, qros manifests) ── api (FastAPI)
         export.web (derived-only bundles) ──> web/ (React + TypeScript terminal, Plotly, src/engine/hmm.ts port)
         sql (DuckDB views over exports, ledger, local panels)
                                                               │
