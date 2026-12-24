@@ -1,24 +1,24 @@
 {
  "schema": "regime-oracle.regime-state/1",
- "generated_at": "2026-12-23T23:47:10+00:00",
+ "generated_at": "2026-12-24T23:47:00+00:00",
  "package_version": "1.0.0",
  "model_version": "regime-oracle-1.0.0",
- "code_commit": "14b904f771dec5737ee8bc11edabe2b96df49ebf",
+ "code_commit": "c87410370ba0b0a11a329eaa404568060debe5bf",
  "repository": "https://github.com/RasmusCodes/market-regime-oracle",
  "experiment_id": "live",
  "main_spec": "CORE4-G6",
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "states": {
   "CORE4-G6": {
    "spec_id": "CORE4-G6",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "n_states": 6,
    "kind": "live: filtered probabilities at the last close; parameters re-estimated monthly on earlier data",
    "probabilities": [
     {
      "state": 0,
      "label": "Low-volatility expansion (8% vol)",
-     "probability": 0.127785,
+     "probability": 0.343655,
      "equity_vol_ann_pct": 7.918,
      "equity_mean_ann_pct": 28.946,
      "expected_duration_days": 11.036998,
@@ -27,7 +27,7 @@
     {
      "state": 1,
      "label": "Low-volatility expansion (11% vol)",
-     "probability": 0.004817,
+     "probability": 0.006712,
      "equity_vol_ann_pct": 11.286,
      "equity_mean_ann_pct": 24.165,
      "expected_duration_days": 33.382181,
@@ -36,7 +36,7 @@
     {
      "state": 2,
      "label": "Normal / transitional (18% vol)",
-     "probability": 0.003487,
+     "probability": 0.032992,
      "equity_vol_ann_pct": 18.445,
      "equity_mean_ann_pct": -40.186,
      "expected_duration_days": 3.571466,
@@ -45,7 +45,7 @@
     {
      "state": 3,
      "label": "Normal / transitional (19% vol)",
-     "probability": 0.839961,
+     "probability": 0.600051,
      "equity_vol_ann_pct": 19.343,
      "equity_mean_ann_pct": -9.27,
      "expected_duration_days": 19.610671,
@@ -54,7 +54,7 @@
     {
      "state": 4,
      "label": "Recovery",
-     "probability": 0.023773,
+     "probability": 0.016084,
      "equity_vol_ann_pct": 23.205,
      "equity_mean_ann_pct": 21.584,
      "expected_duration_days": 14.489302,
@@ -63,46 +63,46 @@
     {
      "state": 5,
      "label": "Liquidity crisis",
-     "probability": 0.000178,
+     "probability": 0.000507,
      "equity_vol_ann_pct": 62.787,
      "equity_mean_ann_pct": -100.03,
      "expected_duration_days": 3.462622,
      "is_stress": true
     }
    ],
-   "stress_probability": 0.000178,
+   "stress_probability": 0.000507,
    "forecast_state_probabilities": {
     "1": [
-     0.128721,
-     0.005792,
-     0.013462,
-     0.79787,
-     0.047326,
-     0.006829
+     0.32829,
+     0.009254,
+     0.053181,
+     0.570814,
+     0.03307,
+     0.005391
     ],
     "5": [
-     0.142434,
-     0.015908,
-     0.033764,
-     0.66076,
-     0.125443,
-     0.021692
+     0.305299,
+     0.024705,
+     0.084602,
+     0.478251,
+     0.090211,
+     0.016932
     ],
     "21": [
-     0.190004,
-     0.08744,
-     0.056168,
-     0.385616,
-     0.24672,
-     0.034052
+     0.292954,
+     0.100403,
+     0.090949,
+     0.299365,
+     0.188666,
+     0.027663
     ],
     "63": [
-     0.244607,
-     0.202241,
-     0.075544,
-     0.225962,
-     0.221125,
-     0.030522
+     0.281839,
+     0.205102,
+     0.087999,
+     0.203084,
+     0.194273,
+     0.027702
     ]
    },
    "transmat": [
@@ -155,7 +155,10 @@
      0.711202
     ]
    ],
-   "inputs_missing_on_last_day": [],
+   "inputs_missing_on_last_day": [
+    "VIX_dlog",
+    "UST10Y_bp"
+   ],
    "fit": {
     "date": "2026-12-01",
     "train_end": "2026-11-30",
@@ -164,14 +167,14 @@
   },
   "CORE4-G4": {
    "spec_id": "CORE4-G4",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "n_states": 4,
    "kind": "live: filtered probabilities at the last close; parameters re-estimated monthly on earlier data",
    "probabilities": [
     {
      "state": 0,
      "label": "Low-volatility expansion",
-     "probability": 0.710763,
+     "probability": 0.823076,
      "equity_vol_ann_pct": 8.211,
      "equity_mean_ann_pct": 29.989,
      "expected_duration_days": 8.747472,
@@ -180,7 +183,7 @@
     {
      "state": 1,
      "label": "Normal / transitional (18% vol)",
-     "probability": 0.064521,
+     "probability": 0.133964,
      "equity_vol_ann_pct": 17.78,
      "equity_mean_ann_pct": -27.138,
      "expected_duration_days": 3.354215,
@@ -189,7 +192,7 @@
     {
      "state": 2,
      "label": "Normal / transitional (19% vol)",
-     "probability": 0.223922,
+     "probability": 0.042498,
      "equity_vol_ann_pct": 19.305,
      "equity_mean_ann_pct": 10.803,
      "expected_duration_days": 20.981447,
@@ -198,38 +201,38 @@
     {
      "state": 3,
      "label": "Liquidity crisis",
-     "probability": 0.000794,
+     "probability": 0.000461,
      "equity_vol_ann_pct": 52.703,
      "equity_mean_ann_pct": -48.03,
      "expected_duration_days": 3.480204,
      "is_stress": true
     }
    ],
-   "stress_probability": 0.000794,
+   "stress_probability": 0.000461,
    "forecast_state_probabilities": {
     "1": [
-     0.649971,
-     0.125233,
-     0.215497,
-     0.009299
+     0.766439,
+     0.186508,
+     0.043864,
+     0.003189
     ],
     "5": [
-     0.565322,
-     0.201313,
-     0.207937,
-     0.025429
+     0.680935,
+     0.249234,
+     0.059386,
+     0.010444
     ],
     "21": [
-     0.523922,
-     0.200979,
-     0.240605,
-     0.034493
+     0.608922,
+     0.234678,
+     0.134833,
+     0.021567
     ],
     "63": [
-     0.478157,
-     0.182842,
-     0.297537,
-     0.041465
+     0.514874,
+     0.197398,
+     0.251849,
+     0.035879
     ]
    },
    "transmat": [
@@ -258,7 +261,10 @@
      0.712661
     ]
    ],
-   "inputs_missing_on_last_day": [],
+   "inputs_missing_on_last_day": [
+    "VIX_dlog",
+    "UST10Y_bp"
+   ],
    "fit": {
     "date": "2026-12-01",
     "train_end": "2026-11-30",
@@ -267,14 +273,14 @@
   },
   "EQ1-G6": {
    "spec_id": "EQ1-G6",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "n_states": 6,
    "kind": "live: filtered probabilities at the last close; parameters re-estimated monthly on earlier data",
    "probabilities": [
     {
      "state": 0,
      "label": "Low-volatility expansion (7% vol)",
-     "probability": 0.005311,
+     "probability": 0.032508,
      "equity_vol_ann_pct": 7.384,
      "equity_mean_ann_pct": 29.431,
      "expected_duration_days": 14.917667,
@@ -283,7 +289,7 @@
     {
      "state": 1,
      "label": "Low-volatility expansion (8% vol, 1-day spells)",
-     "probability": 0.007383,
+     "probability": 0.050476,
      "equity_vol_ann_pct": 7.831,
      "equity_mean_ann_pct": 318.48,
      "expected_duration_days": 1.0,
@@ -292,7 +298,7 @@
     {
      "state": 2,
      "label": "Low-volatility expansion (10% vol, 2-day spells)",
-     "probability": 0.100447,
+     "probability": 0.147342,
      "equity_vol_ann_pct": 10.339,
      "equity_mean_ann_pct": 56.444,
      "expected_duration_days": 2.008206,
@@ -301,7 +307,7 @@
     {
      "state": 3,
      "label": "Quiet drift lower (1-day spells)",
-     "probability": 0.003937,
+     "probability": 0.002566,
      "equity_vol_ann_pct": 10.789,
      "equity_mean_ann_pct": -250.027,
      "expected_duration_days": 1.170432,
@@ -310,7 +316,7 @@
     {
      "state": 4,
      "label": "Choppy, credit widening",
-     "probability": 0.877491,
+     "probability": 0.763762,
      "equity_vol_ann_pct": 23.267,
      "equity_mean_ann_pct": -0.877,
      "expected_duration_days": 40.017309,
@@ -319,46 +325,46 @@
     {
      "state": 5,
      "label": "Liquidity crisis",
-     "probability": 0.005431,
+     "probability": 0.003347,
      "equity_vol_ann_pct": 59.242,
      "equity_mean_ann_pct": -94.325,
      "expected_duration_days": 16.012569,
      "is_stress": true
     }
    ],
-   "stress_probability": 0.005431,
+   "stress_probability": 0.003347,
    "forecast_state_probabilities": {
     "1": [
-     0.009872,
-     0.021869,
-     0.073052,
-     0.029417,
-     0.856114,
-     0.009676
+     0.063942,
+     0.031803,
+     0.107769,
+     0.04434,
+     0.745024,
+     0.007122
     ],
     "5": [
-     0.055418,
-     0.020567,
-     0.085727,
-     0.031186,
-     0.783299,
-     0.023803
+     0.116124,
+     0.026859,
+     0.107639,
+     0.043976,
+     0.685212,
+     0.020189
     ],
     "21": [
-     0.182167,
-     0.027432,
-     0.109727,
-     0.049648,
-     0.584105,
-     0.046922
+     0.228395,
+     0.030405,
+     0.120268,
+     0.056998,
+     0.521758,
+     0.042177
     ],
     "63": [
-     0.335559,
-     0.036754,
-     0.14268,
-     0.073324,
-     0.369301,
-     0.042383
+     0.351774,
+     0.03779,
+     0.146364,
+     0.075892,
+     0.348112,
+     0.040068
     ]
    },
    "transmat": [
@@ -420,14 +426,14 @@
   },
   "EQ1-G3": {
    "spec_id": "EQ1-G3",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "n_states": 3,
    "kind": "live: filtered probabilities at the last close; parameters re-estimated monthly on earlier data",
    "probabilities": [
     {
      "state": 0,
      "label": "Low-volatility expansion",
-     "probability": 0.155451,
+     "probability": 0.242658,
      "equity_vol_ann_pct": 8.656,
      "equity_mean_ann_pct": 29.544,
      "expected_duration_days": 36.312948,
@@ -436,7 +442,7 @@
     {
      "state": 1,
      "label": "Normal / transitional",
-     "probability": 0.810247,
+     "probability": 0.74582,
      "equity_vol_ann_pct": 18.644,
      "equity_mean_ann_pct": -0.905,
      "expected_duration_days": 26.407729,
@@ -445,34 +451,34 @@
     {
      "state": 2,
      "label": "Liquidity crisis",
-     "probability": 0.034302,
+     "probability": 0.011522,
      "equity_vol_ann_pct": 45.696,
      "equity_mean_ann_pct": -52.093,
      "expected_duration_days": 20.934708,
      "is_stress": true
     }
    ],
-   "stress_probability": 0.034302,
+   "stress_probability": 0.011522,
    "forecast_state_probabilities": {
     "1": [
-     0.175388,
-     0.785484,
-     0.039129
+     0.258268,
+     0.724809,
+     0.016923
     ],
     "5": [
-     0.243081,
-     0.702435,
-     0.054484
+     0.310836,
+     0.654582,
+     0.034582
     ],
     "21": [
-     0.390114,
-     0.53098,
-     0.078905
+     0.421283,
+     0.511657,
+     0.06706
     ],
     "63": [
-     0.471741,
-     0.450512,
-     0.077747
+     0.476445,
+     0.448151,
+     0.075404
     ]
    },
    "transmat": [
@@ -508,9 +514,9 @@
    "license": "vendor",
    "availability_rule": "same_day",
    "first": "1993-01-29",
-   "last": "2026-12-23",
-   "fetched_at": "2026-12-23T23:45:33+00:00",
-   "sha256": "ace4690e133a8fc7c37d8522e65517d368005d3f0a5077599bd2412914a655b8",
+   "last": "2026-12-24",
+   "fetched_at": "2026-12-24T23:45:32+00:00",
+   "sha256": "3d3b17fba5202d76f0c4a40c2cc0fc75b8d65dd07ecb20f02b08992939aa9c1f",
    "name": "SPDR S&P 500 ETF"
   },
   {
@@ -520,9 +526,9 @@
    "license": "vendor",
    "availability_rule": "same_day",
    "first": "1990-01-02",
-   "last": "2026-12-22",
-   "fetched_at": "2026-12-23T23:46:16+00:00",
-   "sha256": "f20b9662c7c6cd159b9228691cc5a825192239e42fc874dbc8a99625d84ae0ab",
+   "last": "2026-12-23",
+   "fetched_at": "2026-12-24T23:46:17+00:00",
+   "sha256": "d8cb047aff132c7f57b82f06468b4aecda9d2580f33ad5c048e4fc69c0e016e0",
    "name": "Cboe VIX close (via FRED)"
   },
   {
@@ -533,7 +539,7 @@
    "availability_rule": "same_day",
    "first": "1962-01-02",
    "last": "2026-12-22",
-   "fetched_at": "2026-12-23T23:46:25+00:00",
+   "fetched_at": "2026-12-24T23:46:25+00:00",
    "sha256": "8b02139f0ea708c70759e43127148d688826798ff2ba9a806edfd56b45b0db11",
    "name": "10-year Treasury CMT yield (%)"
   },
@@ -544,9 +550,9 @@
    "license": "vendor",
    "availability_rule": "next_day",
    "first": "1986-01-02",
-   "last": "2026-12-22",
-   "fetched_at": "2026-12-23T23:46:35+00:00",
-   "sha256": "4673985140c0e8da26d3151bea0f8a3627ead40587c77e8378048266b40efa07",
+   "last": "2026-12-23",
+   "fetched_at": "2026-12-24T23:46:34+00:00",
+   "sha256": "fc48623e0325df4cd8aeb632f0c8a2503a5ce6db1fe975e318f311c15feb099a",
    "name": "Moody's Baa yield minus 10-year Treasury (pp)"
   },
   {
@@ -556,9 +562,9 @@
    "license": "vendor",
    "availability_rule": "same_day",
    "first": "2002-07-30",
-   "last": "2026-12-23",
-   "fetched_at": "2026-12-23T23:46:02+00:00",
-   "sha256": "94d6b9477b86b9b2953e626e9234e8443bc0561836abc6d5877781288d227394",
+   "last": "2026-12-24",
+   "fetched_at": "2026-12-24T23:46:01+00:00",
+   "sha256": "ee22d0a975d1da9a771c0eca67dedc552b1fc781cace1b3bef15a7236efb293b",
    "name": "7-10 year Treasury ETF"
   },
   {
@@ -569,7 +575,7 @@
    "availability_rule": "same_day",
    "first": "1954-01-04",
    "last": "2026-12-22",
-   "fetched_at": "2026-12-23T23:46:31+00:00",
+   "fetched_at": "2026-12-24T23:46:31+00:00",
    "sha256": "5cb92f6fc1f07d92d064ce3920215a211db0b0543ef9e4e1b7192daa54000751",
    "name": "3-month T-bill, secondary market (%)"
   }
