@@ -1,16 +1,16 @@
 {
- "started_at": "2026-12-25T23:45:19+00:00",
+ "started_at": "2026-12-26T23:45:23+00:00",
  "fetch": true,
  "failed_series": {},
  "max_abs_input_diff_vs_registered": {
-  "SPY_ret": 0.0002032121049047042,
+  "SPY_ret": 0.00020097273785896208,
   "VIX_dlog": 0.0,
   "UST10Y_bp": 0.0,
   "BAA10Y_bp": 0.0
  },
  "data_last": "2026-12-24",
  "ledger_rows_added": 0,
- "finished_at": "2026-12-25T23:46:37+00:00",
+ "finished_at": "2026-12-26T23:46:43+00:00",
  "as_of": "2026-12-24",
  "ok": true,
  "stress": {
