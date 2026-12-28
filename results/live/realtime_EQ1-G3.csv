@@ -19,3 +19,4 @@ date,spec_id,kind,p_0,p_1,p_2,stress,fit_date,inputs_missing,model_version
 2026-12-22,EQ1-G3,filtered_live,0.121266,0.842628,0.036105,0.036105,2026-12-01,,regime-oracle-1.0.0
 2026-12-23,EQ1-G3,filtered_live,0.179313,0.801243,0.019444,0.019444,2026-12-01,,regime-oracle-1.0.0
 2026-12-24,EQ1-G3,filtered_live,0.242658,0.74582,0.011522,0.011522,2026-12-01,,regime-oracle-1.0.0
+2026-12-28,EQ1-G3,filtered_live,0.388964,0.60517,0.005866,0.005866,2026-12-01,,regime-oracle-1.0.0
