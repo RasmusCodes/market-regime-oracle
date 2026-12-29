@@ -19,4 +19,5 @@ date,spec_id,kind,p_0,p_1,p_2,p_3,stress,fit_date,inputs_missing,model_version
 2026-12-22,CORE4-G4,filtered_live,0.754621,0.045441,0.199525,0.000413,0.000413,2026-12-01,,regime-oracle-1.0.0
 2026-12-23,CORE4-G4,filtered_live,0.784604,0.158119,0.056727,0.000549,0.000549,2026-12-01,,regime-oracle-1.0.0
 2026-12-24,CORE4-G4,filtered_live,0.942546,0.042041,0.015367,4.5e-05,4.5e-05,2026-12-01,,regime-oracle-1.0.0
-2026-12-28,CORE4-G4,filtered_live,0.907511,0.082974,0.009231,0.000284,0.000284,2026-12-01,VIX_dlog;UST10Y_bp;BAA10Y_bp,regime-oracle-1.0.0
+2026-12-28,CORE4-G4,filtered_live,0.974593,0.022648,0.002747,1.2e-05,1.2e-05,2026-12-01,,regime-oracle-1.0.0
+2026-12-29,CORE4-G4,filtered_live,0.912447,0.084716,0.002656,0.000181,0.000181,2026-12-01,VIX_dlog;UST10Y_bp;BAA10Y_bp,regime-oracle-1.0.0

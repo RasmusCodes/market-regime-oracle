@@ -1,23 +1,23 @@
 {
- "started_at": "2026-12-28T23:46:03+00:00",
+ "started_at": "2026-12-29T23:46:26+00:00",
  "fetch": true,
  "failed_series": {},
  "max_abs_input_diff_vs_registered": {
-  "SPY_ret": 0.00018833931589734565,
+  "SPY_ret": 0.00020321549203783373,
   "VIX_dlog": 0.0,
   "UST10Y_bp": 0.0,
   "BAA10Y_bp": 0.0
  },
- "data_last": "2026-12-28",
+ "data_last": "2026-12-29",
  "ledger_rows_added": 4,
- "finished_at": "2026-12-28T23:48:07+00:00",
- "as_of": "2026-12-28",
+ "finished_at": "2026-12-29T23:49:38+00:00",
+ "as_of": "2026-12-29",
  "ok": true,
  "stress": {
-  "CORE4-G6": 0.00079,
-  "CORE4-G4": 0.00028,
-  "EQ1-G6": 0.00246,
-  "EQ1-G3": 0.00587
+  "CORE4-G6": 0.00024,
+  "CORE4-G4": 0.00018,
+  "EQ1-G6": 0.002,
+  "EQ1-G3": 0.00353
  },
  "n_fits": {
   "CORE4-G6": 2,
