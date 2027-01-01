@@ -1,9 +1,9 @@
 {
  "schema": "regime-oracle.live/1",
- "generated_at": "2026-12-31T23:54:02+00:00",
+ "generated_at": "2027-01-01T23:47:51+00:00",
  "package_version": "1.0.0",
  "model_version": "regime-oracle-1.0.0",
- "code_commit": "c63fd32e6d093cb28bebf41b4f24dd6b0bc8276f",
+ "code_commit": "15cb478e48ea3ce5b4f6de70066917a6ec824397",
  "repository": "https://github.com/RasmusCodes/market-regime-oracle",
  "as_of": "2026-12-31",
  "registered_end": "2026-11-25",

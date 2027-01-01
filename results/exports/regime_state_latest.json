@@ -1,9 +1,9 @@
 {
  "schema": "regime-oracle.regime-state/1",
- "generated_at": "2026-12-31T23:54:02+00:00",
+ "generated_at": "2027-01-01T23:47:51+00:00",
  "package_version": "1.0.0",
  "model_version": "regime-oracle-1.0.0",
- "code_commit": "c63fd32e6d093cb28bebf41b4f24dd6b0bc8276f",
+ "code_commit": "15cb478e48ea3ce5b4f6de70066917a6ec824397",
  "repository": "https://github.com/RasmusCodes/market-regime-oracle",
  "experiment_id": "live",
  "main_spec": "CORE4-G6",
@@ -515,8 +515,8 @@
    "availability_rule": "same_day",
    "first": "1993-01-29",
    "last": "2026-12-31",
-   "fetched_at": "2026-12-31T23:48:16+00:00",
-   "sha256": "b9548d41bdabac578d8fb8adac03d910437f8517a028b0b748c641df8693aaf2",
+   "fetched_at": "2027-01-01T23:45:47+00:00",
+   "sha256": "1c1322f46fa62d8670b9f8ea6c7ad8075fe9bc75b386c4c97f45b8e9ee3f2ee9",
    "name": "SPDR S&P 500 ETF"
   },
   {
@@ -527,7 +527,7 @@
    "availability_rule": "same_day",
    "first": "1990-01-02",
    "last": "2026-12-30",
-   "fetched_at": "2026-12-31T23:51:17+00:00",
+   "fetched_at": "2027-01-01T23:46:58+00:00",
    "sha256": "a704296b2fb7b9c98715c866614f0dacc4541545acbc15d9b76bfd1131af5c95",
    "name": "Cboe VIX close (via FRED)"
   },
@@ -539,7 +539,7 @@
    "availability_rule": "same_day",
    "first": "1962-01-02",
    "last": "2026-12-30",
-   "fetched_at": "2026-12-31T23:51:48+00:00",
+   "fetched_at": "2027-01-01T23:47:08+00:00",
    "sha256": "1a70dcb563510f108a5a5ce60c8251739ff00e8c177408a7c452c368ab626eb2",
    "name": "10-year Treasury CMT yield (%)"
   },
@@ -551,7 +551,7 @@
    "availability_rule": "next_day",
    "first": "1986-01-02",
    "last": "2026-12-30",
-   "fetched_at": "2026-12-31T23:52:21+00:00",
+   "fetched_at": "2027-01-01T23:47:18+00:00",
    "sha256": "7901aad9c5bf646deb020cb2ea613aa1f033e9dfbeacc431d6b97fc8345debcb",
    "name": "Moody's Baa yield minus 10-year Treasury (pp)"
   },
@@ -563,8 +563,8 @@
    "availability_rule": "same_day",
    "first": "2002-07-30",
    "last": "2026-12-31",
-   "fetched_at": "2026-12-31T23:50:12+00:00",
-   "sha256": "92b6ce49ccee316214db03b17196240c7ad4844ff9fdfbaf22e41f79bd55edb5",
+   "fetched_at": "2027-01-01T23:46:37+00:00",
+   "sha256": "5b11d5ea3137c343d87732c2d4460a20c0f80449fb1459f4f4852c2c6c600d13",
    "name": "7-10 year Treasury ETF"
   },
   {
@@ -575,7 +575,7 @@
    "availability_rule": "same_day",
    "first": "1954-01-04",
    "last": "2026-12-30",
-   "fetched_at": "2026-12-31T23:52:11+00:00",
+   "fetched_at": "2027-01-01T23:47:15+00:00",
    "sha256": "6b351262fff9c3073ef81d1998bf8beae0c01a449dcda71de0a0934d961fb405",
    "name": "3-month T-bill, secondary market (%)"
   }
